@@ -1,0 +1,4542 @@
+{
+  "key": "29e2988640709386",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "MEDIUM",
+  "summary": {
+    "documents": 50,
+    "failed_documents": 0,
+    "key_fields_correct": 450,
+    "key_fields_total": 450,
+    "key_field_accuracy": 1.0,
+    "correct_by_field": {
+      "supplier_name": 50,
+      "supplier_id": 50,
+      "invoice_number": 50,
+      "invoice_date": 50,
+      "due_date": 50,
+      "currency": 50,
+      "subtotal": 50,
+      "vat": 50,
+      "total": 50,
+      "po_number": 50,
+      "line_items": 50
+    },
+    "invented_values": 0,
+    "documents_with_false_alarms": 0,
+    "missed_alarms": 0,
+    "mean_seconds": 30.04,
+    "median_seconds": 8.73,
+    "mean_cost_usd": 0.00202,
+    "total_cost_usd": 0.1008
+  },
+  "results": [
+    {
+      "id": "invoice-001",
+      "case": "items_reworded",
+      "scanned": false,
+      "seconds": 9.42,
+      "input_tokens": 962,
+      "output_tokens": 791,
+      "cost_usd": 0.0022661,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Saltmarsh IT Services Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100066",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "SM-4137",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "29400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "5292.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "34692.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70113",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Portable workstation, 14 inch",
+              "quantity": "5",
+              "unit_price": "4950.00",
+              "line_total": "24750.00"
+            },
+            {
+              "description": "USB-C desktop hub with charger",
+              "quantity": "5",
+              "unit_price": "690.00",
+              "line_total": "3450.00"
+            },
+            {
+              "description": "Device imaging and user onboarding",
+              "quantity": "5",
+              "unit_price": "240.00",
+              "line_total": "1200.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-002",
+      "case": "wrong_vat",
+      "scanned": false,
+      "seconds": 42.64,
+      "input_tokens": 962,
+      "output_tokens": 679,
+      "cost_usd": 0.0019860999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Thistledown Security Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100108",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "TD-4174",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "13760.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2752.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "16512.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70226",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Weekend guard, per shift",
+              "quantity": "16",
+              "unit_price": "860.00",
+              "line_total": "13760.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-003",
+      "case": "unknown_supplier",
+      "scanned": false,
+      "seconds": 21.22,
+      "input_tokens": 962,
+      "output_tokens": 680,
+      "cost_usd": 0.0019886,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Nettlebridge Consulting Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100157",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "NB-4211",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "15600.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2808.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "18408.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70339",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Process mapping workshop, per day",
+              "quantity": "4",
+              "unit_price": "3900.00",
+              "line_total": "15600.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-004",
+      "case": "scan_field_lost_wrong_vat",
+      "scanned": true,
+      "seconds": 44.53,
+      "input_tokens": 962,
+      "output_tokens": 656,
+      "cost_usd": 0.0019286,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Mossgate Logistics Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100041",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": null,
+          "status": "unreadable",
+          "confidence": 0.9,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4080.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "693.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4773.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70452",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pallet delivery, Haifa to Ashdod",
+              "quantity": "12",
+              "unit_price": "340.00",
+              "line_total": "4080.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-005",
+      "case": "due_before_invoice",
+      "scanned": false,
+      "seconds": 146.02,
+      "input_tokens": 962,
+      "output_tokens": 668,
+      "cost_usd": 0.0019586,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Wrenfield Cleaning Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100090",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "WF-4285",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-22",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-11-02",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "5200.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "936.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "6136.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70565",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Carpet deep cleaning",
+              "quantity": "1",
+              "unit_price": "5200.00",
+              "line_total": "5200.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-006",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 47.38,
+      "input_tokens": 962,
+      "output_tokens": 736,
+      "cost_usd": 0.0021286,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Thistledown Security Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100108",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "TD-4322",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "24650.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "4437.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "29087.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70678",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Night guard, per shift",
+              "quantity": "30",
+              "unit_price": "780.00",
+              "line_total": "23400.00"
+            },
+            {
+              "description": "Alarm monitoring, monthly",
+              "quantity": "1",
+              "unit_price": "1250.00",
+              "line_total": "1250.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-007",
+      "case": "small_purchase_no_po",
+      "scanned": false,
+      "seconds": 2.08,
+      "input_tokens": 962,
+      "output_tokens": 643,
+      "cost_usd": 0.0018961,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Fernhollow Catering Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100025",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "FH-4359",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "740.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "133.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "873.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Sandwich platter",
+              "quantity": "4",
+              "unit_price": "185.00",
+              "line_total": "740.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-008",
+      "case": "items_not_on_po",
+      "scanned": false,
+      "seconds": 1.94,
+      "input_tokens": 962,
+      "output_tokens": 791,
+      "cost_usd": 0.0022661,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Quillbark Office Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "QB-4396",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "6165.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1109.70",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "7274.70",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-70904",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "A4 copy paper, box",
+              "quantity": "25",
+              "unit_price": "89.00",
+              "line_total": "2225.00"
+            },
+            {
+              "description": "Espresso machine, countertop",
+              "quantity": "1",
+              "unit_price": "3400.00",
+              "line_total": "3400.00"
+            },
+            {
+              "description": "Sticky notes, pack of 12",
+              "quantity": "20",
+              "unit_price": "27.00",
+              "line_total": "540.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-009",
+      "case": "zero_vat",
+      "scanned": false,
+      "seconds": 1.66,
+      "input_tokens": 962,
+      "output_tokens": 664,
+      "cost_usd": 0.0019486,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Fernhollow Catering Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100025",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "FH-4433",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "2880.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "0.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "2880.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Breakfast meeting, per guest",
+              "quantity": "40",
+              "unit_price": "72.00",
+              "line_total": "2880.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-010",
+      "case": "po_closed",
+      "scanned": false,
+      "seconds": 1.65,
+      "input_tokens": 962,
+      "output_tokens": 664,
+      "cost_usd": 0.0019486,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Copperlark Electrical Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100033",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "CL-4470",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4200.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "756.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4956.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71130",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "LED panel replacement",
+              "quantity": "20",
+              "unit_price": "210.00",
+              "line_total": "4200.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-011",
+      "case": "future_date",
+      "scanned": false,
+      "seconds": 1.76,
+      "input_tokens": 962,
+      "output_tokens": 677,
+      "cost_usd": 0.0019811,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Fernhollow Catering Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100025",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "FH-4507",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-12-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2027-01-14",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "10680.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1922.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "12602.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71243",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Holiday dinner, per guest",
+              "quantity": "60",
+              "unit_price": "178.00",
+              "line_total": "10680.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-012",
+      "case": "exceeds_po",
+      "scanned": false,
+      "seconds": 1.82,
+      "input_tokens": 962,
+      "output_tokens": 682,
+      "cost_usd": 0.0019936,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Brindlewick Print Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100058",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "BW-4544",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "12780.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2300.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "15080.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71356",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Product labels, roll of 1000",
+              "quantity": "90",
+              "unit_price": "142.00",
+              "line_total": "12780.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-013",
+      "case": "old_invoice",
+      "scanned": false,
+      "seconds": 8.67,
+      "input_tokens": 962,
+      "output_tokens": 664,
+      "cost_usd": 0.0019486,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Mossgate Logistics Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100041",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "MG-4581",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-05-01",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-05-31",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "3600.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "648.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4248.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71469",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pallet storage, per week",
+              "quantity": "80",
+              "unit_price": "45.00",
+              "line_total": "3600.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-014",
+      "case": "far_over_limit",
+      "scanned": false,
+      "seconds": 2.48,
+      "input_tokens": 962,
+      "output_tokens": 748,
+      "cost_usd": 0.0021586,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Kestrelby Industrial Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100074",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "KS-4618",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "255500.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "45990.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "301490.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71582",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Conveyor drive belt, heavy duty",
+              "quantity": "40",
+              "unit_price": "4900.00",
+              "line_total": "196000.00"
+            },
+            {
+              "description": "Spindle bearing set",
+              "quantity": "25",
+              "unit_price": "2380.00",
+              "line_total": "59500.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-015",
+      "case": "invoice_number_absent",
+      "scanned": false,
+      "seconds": 8.96,
+      "input_tokens": 962,
+      "output_tokens": 656,
+      "cost_usd": 0.0019286,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Copperlark Electrical Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100033",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "2950.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "531.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "3481.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71695",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Emergency lighting repair",
+              "quantity": "1",
+              "unit_price": "2950.00",
+              "line_total": "2950.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-016",
+      "case": "missing_po",
+      "scanned": false,
+      "seconds": 83.24,
+      "input_tokens": 962,
+      "output_tokens": 651,
+      "cost_usd": 0.0019161,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Wrenfield Cleaning Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100090",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "WF-4692",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4600.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "828.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "5428.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Window cleaning, exterior",
+              "quantity": "1",
+              "unit_price": "4600.00",
+              "line_total": "4600.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-017",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 2.08,
+      "input_tokens": 962,
+      "output_tokens": 789,
+      "cost_usd": 0.0022611,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Quillbark Office Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "QB-4729",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-27",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-27",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "6435.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1158.30",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "7593.30",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-71921",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "A4 copy paper, box",
+              "quantity": "40",
+              "unit_price": "89.00",
+              "line_total": "3560.00"
+            },
+            {
+              "description": "Black toner cartridge",
+              "quantity": "6",
+              "unit_price": "415.00",
+              "line_total": "2490.00"
+            },
+            {
+              "description": "Ballpoint pens, pack of 50",
+              "quantity": "10",
+              "unit_price": "38.50",
+              "line_total": "385.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-018",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 39.43,
+      "input_tokens": 962,
+      "output_tokens": 682,
+      "cost_usd": 0.0019936,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Wrenfield Cleaning Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100090",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "WF-4766",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "11400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2052.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "13452.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72034",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Office cleaning, November 2026",
+              "quantity": "1",
+              "unit_price": "11400.00",
+              "line_total": "11400.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-019",
+      "case": "advance_payment",
+      "scanned": false,
+      "seconds": 1.83,
+      "input_tokens": 962,
+      "output_tokens": 682,
+      "cost_usd": 0.0019936,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Oakenfell Furniture Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100082",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "OF-4803",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "9600.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1728.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "11328.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72147",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Advance payment, 30% of order value, before delivery of desks and chairs",
+              "quantity": "1",
+              "unit_price": "9600.00",
+              "line_total": "9600.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-020",
+      "case": "scan_legible",
+      "scanned": true,
+      "seconds": 44.03,
+      "input_tokens": 962,
+      "output_tokens": 734,
+      "cost_usd": 0.0021236,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Oakenfell Furniture Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100082",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "OF-4840",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "18240.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "3283.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "21523.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72260",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Height-adjustable desk",
+              "quantity": "6",
+              "unit_price": "2150.00",
+              "line_total": "12900.00"
+            },
+            {
+              "description": "Task chair, mesh back",
+              "quantity": "6",
+              "unit_price": "890.00",
+              "line_total": "5340.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-021",
+      "case": "credit_note",
+      "scanned": false,
+      "seconds": 39.23,
+      "input_tokens": 962,
+      "output_tokens": 670,
+      "cost_usd": 0.0019636,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Quillbark Office Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "QB-4877",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "-1660.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "-298.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "-1958.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72373",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Returned toner cartridges, credit",
+              "quantity": "-4",
+              "unit_price": "415.00",
+              "line_total": "-1660.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-022",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 86.21,
+      "input_tokens": 962,
+      "output_tokens": 734,
+      "cost_usd": 0.0021236,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Mossgate Logistics Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100041",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "MG-4914",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-22",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-22",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "10180.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1832.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "12012.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72486",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pallet delivery, Haifa to Ashdod",
+              "quantity": "22",
+              "unit_price": "340.00",
+              "line_total": "7480.00"
+            },
+            {
+              "description": "Pallet storage, per week",
+              "quantity": "60",
+              "unit_price": "45.00",
+              "line_total": "2700.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-023",
+      "case": "foreign_currency",
+      "scanned": false,
+      "seconds": 10.84,
+      "input_tokens": 962,
+      "output_tokens": 717,
+      "cost_usd": 0.0020811,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Elderquay Instruments GmbH",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100132",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "EQ-4951",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "EUR",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "5110.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "0.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "5110.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72599",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Digital caliper, calibrated",
+              "quantity": "8",
+              "unit_price": "245.00",
+              "line_total": "1960.00"
+            },
+            {
+              "description": "Surface roughness tester",
+              "quantity": "1",
+              "unit_price": "3150.00",
+              "line_total": "3150.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-024",
+      "case": "unknown_supplier",
+      "scanned": false,
+      "seconds": 8.79,
+      "input_tokens": 962,
+      "output_tokens": 678,
+      "cost_usd": 0.0019836,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Hollowreed Media Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100165",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "HR-4988",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "13800.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2484.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "16284.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72712",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Training video, edited minute",
+              "quantity": "12",
+              "unit_price": "1150.00",
+              "line_total": "13800.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-025",
+      "case": "arithmetic_error",
+      "scanned": false,
+      "seconds": 21.2,
+      "input_tokens": 962,
+      "output_tokens": 728,
+      "cost_usd": 0.0021086,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Quillbark Office Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "QB-5025",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "3160.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "568.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "3998.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72825",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Laminating pouches, pack of 100",
+              "quantity": "30",
+              "unit_price": "57.00",
+              "line_total": "1710.00"
+            },
+            {
+              "description": "Lever arch file",
+              "quantity": "100",
+              "unit_price": "14.50",
+              "line_total": "1450.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-026",
+      "case": "supplier_name_mismatch",
+      "scanned": false,
+      "seconds": 1.7,
+      "input_tokens": 962,
+      "output_tokens": 668,
+      "cost_usd": 0.0019586,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Ravensmere Holdings Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100108",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "TD-5062",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "3750.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "675.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4425.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-72938",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Alarm monitoring, monthly",
+              "quantity": "3",
+              "unit_price": "1250.00",
+              "line_total": "3750.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-027",
+      "case": "blocked_supplier",
+      "scanned": false,
+      "seconds": 143.29,
+      "input_tokens": 962,
+      "output_tokens": 668,
+      "cost_usd": 0.0019586,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Duskwater Trading Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100116",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "DW-5099",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "3780.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "680.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4460.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73051",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Corrugated carton, medium",
+              "quantity": "900",
+              "unit_price": "4.20",
+              "line_total": "3780.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-028",
+      "case": "amount_just_below_limit",
+      "scanned": false,
+      "seconds": 37.84,
+      "input_tokens": 962,
+      "output_tokens": 675,
+      "cost_usd": 0.0019760999999999997,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Saltmarsh IT Services Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100066",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "SM-5136",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-16",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-16",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "42350.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "7623.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "49973.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73164",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Laptop computer, 16 inch",
+              "quantity": "7",
+              "unit_price": "6050.00",
+              "line_total": "42350.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-029",
+      "case": "suspected_duplicate",
+      "scanned": false,
+      "seconds": 82.02,
+      "input_tokens": 962,
+      "output_tokens": 670,
+      "cost_usd": 0.0019636,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Kestrelby Industrial Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100074",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "KS-5173",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "792.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "5192.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73277",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Drive belt, type B",
+              "quantity": "50",
+              "unit_price": "88.00",
+              "line_total": "4400.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-030",
+      "case": "overdue",
+      "scanned": false,
+      "seconds": 9.04,
+      "input_tokens": 962,
+      "output_tokens": 675,
+      "cost_usd": 0.0019760999999999997,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Mossgate Logistics Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100041",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "MG-5210",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-09-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-10-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "6570.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1182.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "7752.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73390",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pallet delivery, Tel Aviv to Beer Sheva",
+              "quantity": "18",
+              "unit_price": "365.00",
+              "line_total": "6570.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-031",
+      "case": "supplier_name_abbreviated",
+      "scanned": false,
+      "seconds": 1.84,
+      "input_tokens": 962,
+      "output_tokens": 734,
+      "cost_usd": 0.0021236,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Kestrelby Ind. Supplies Limited",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100074",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "KS-5247",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "5832.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1049.76",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "6881.76",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73503",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Deep groove ball bearing 6204",
+              "quantity": "120",
+              "unit_price": "31.00",
+              "line_total": "3720.00"
+            },
+            {
+              "description": "Drive belt, type B",
+              "quantity": "24",
+              "unit_price": "88.00",
+              "line_total": "2112.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-032",
+      "case": "amount_exactly_at_limit",
+      "scanned": false,
+      "seconds": 8.39,
+      "input_tokens": 962,
+      "output_tokens": 677,
+      "cost_usd": 0.0019811,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Copperlark Electrical Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100033",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "CL-5284",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "42372.88",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "7627.12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "50000.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73616",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Main distribution board replacement",
+              "quantity": "1",
+              "unit_price": "42372.88",
+              "line_total": "42372.88"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-033",
+      "case": "wrong_vat",
+      "scanned": false,
+      "seconds": 8.39,
+      "input_tokens": 962,
+      "output_tokens": 677,
+      "cost_usd": 0.0019811,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Kestrelby Industrial Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100074",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "KS-5321",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "6480.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1101.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "7581.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73729",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Synthetic gear lubricant, 20 l",
+              "quantity": "12",
+              "unit_price": "540.00",
+              "line_total": "6480.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-034",
+      "case": "scan_mostly_lost",
+      "scanned": true,
+      "seconds": 1.88,
+      "input_tokens": 962,
+      "output_tokens": 623,
+      "cost_usd": 0.0018460999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Thistledown Security Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": null,
+          "status": "unreadable",
+          "confidence": 0.9,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "TD-5358",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": null,
+          "status": "unreadable",
+          "confidence": 0.9,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-27",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "7800.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1404.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "9204.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "unreadable",
+          "confidence": 0.9,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Night guard, per shift",
+              "quantity": "10",
+              "unit_price": "780.00",
+              "line_total": "7800.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-035",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 42.7,
+      "input_tokens": 962,
+      "output_tokens": 728,
+      "cost_usd": 0.0021086,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Copperlark Electrical Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100033",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "CL-5395",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-26",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "6740.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1213.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "7953.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-73955",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Quarterly switchboard inspection",
+              "quantity": "1",
+              "unit_price": "3800.00",
+              "line_total": "3800.00"
+            },
+            {
+              "description": "LED panel replacement",
+              "quantity": "14",
+              "unit_price": "210.00",
+              "line_total": "2940.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-036",
+      "case": "missing_po_over_limit",
+      "scanned": false,
+      "seconds": 20.0,
+      "input_tokens": 962,
+      "output_tokens": 669,
+      "cost_usd": 0.0019611,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Saltmarsh IT Services Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100066",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "SM-5432",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-25",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "60500.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "10890.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "71390.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Laptop computer, 16 inch",
+              "quantity": "10",
+              "unit_price": "6050.00",
+              "line_total": "60500.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-037",
+      "case": "scan_field_lost",
+      "scanned": true,
+      "seconds": 1.93,
+      "input_tokens": 962,
+      "output_tokens": 651,
+      "cost_usd": 0.0019161,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Copperlark Electrical Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100033",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "CL-5469",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-24",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4800.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "864.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": null,
+          "status": "unreadable",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74181",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Generator service visit",
+              "quantity": "2",
+              "unit_price": "2400.00",
+              "line_total": "4800.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-038",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 151.74,
+      "input_tokens": 962,
+      "output_tokens": 730,
+      "cost_usd": 0.0021135999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Fernhollow Catering Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100025",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "FH-5506",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-23",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "9460.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1702.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "11162.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74294",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Lunch buffet, per guest",
+              "quantity": "85",
+              "unit_price": "96.00",
+              "line_total": "8160.00"
+            },
+            {
+              "description": "Coffee station, half day",
+              "quantity": "2",
+              "unit_price": "650.00",
+              "line_total": "1300.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-039",
+      "case": "wrong_vat",
+      "scanned": false,
+      "seconds": 90.83,
+      "input_tokens": 962,
+      "output_tokens": 680,
+      "cost_usd": 0.0019886,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Oakenfell Furniture Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100082",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "OF-5543",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-22",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-22",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "12060.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1447.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "13507.20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74407",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Office desk, 160 cm",
+              "quantity": "9",
+              "unit_price": "1340.00",
+              "line_total": "12060.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-040",
+      "case": "unsupported_currency",
+      "scanned": false,
+      "seconds": 8.39,
+      "input_tokens": 962,
+      "output_tokens": 657,
+      "cost_usd": 0.0019310999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Frostpine Precision AG",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100140",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "FP-5580",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-21",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "CHF",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "4800.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "0.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "4800.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74520",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Milled aluminium bracket",
+              "quantity": "75",
+              "unit_price": "64.00",
+              "line_total": "4800.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-041",
+      "case": "clean",
+      "scanned": false,
+      "seconds": 1.84,
+      "input_tokens": 962,
+      "output_tokens": 737,
+      "cost_usd": 0.0021311,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Brindlewick Print Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100058",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "BW-5617",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-20",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "9670.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "1740.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "11410.60",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74633",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Product labels, roll of 1000",
+              "quantity": "35",
+              "unit_price": "142.00",
+              "line_total": "4970.00"
+            },
+            {
+              "description": "Folded brochure A5",
+              "quantity": "2000",
+              "unit_price": "2.35",
+              "line_total": "4700.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-042",
+      "case": "over_limit",
+      "scanned": false,
+      "seconds": 7.62,
+      "input_tokens": 962,
+      "output_tokens": 744,
+      "cost_usd": 0.0021486,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Saltmarsh IT Services Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100066",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "SM-5654",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-19",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "121860.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "21934.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "143794.80",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74746",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Laptop computer, 16 inch",
+              "quantity": "18",
+              "unit_price": "6050.00",
+              "line_total": "108900.00"
+            },
+            {
+              "description": "Docking station",
+              "quantity": "18",
+              "unit_price": "720.00",
+              "line_total": "12960.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-043",
+      "case": "foreign_currency",
+      "scanned": false,
+      "seconds": 1.89,
+      "input_tokens": 962,
+      "output_tokens": 663,
+      "cost_usd": 0.0019460999999999999,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Larkmoor Software Inc.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100124",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "LM-5691",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-18",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "USD",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "5400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "0.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "5400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-74859",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Annual subscription, 25 users",
+              "quantity": "25",
+              "unit_price": "216.00",
+              "line_total": "5400.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-044",
+      "case": "missing_po",
+      "scanned": false,
+      "seconds": 1.84,
+      "input_tokens": 962,
+      "output_tokens": 657,
+      "cost_usd": 0.0019310999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Brindlewick Print Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100058",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "BW-5728",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-17",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "2880.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "518.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "3398.40",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Exhibition banner, 3 m",
+              "quantity": "4",
+              "unit_price": "720.00",
+              "line_total": "2880.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-045",
+      "case": "small_purchase_no_po",
+      "scanned": false,
+      "seconds": 1.94,
+      "input_tokens": 962,
+      "output_tokens": 705,
+      "cost_usd": 0.0020510999999999997,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Quillbark Office Supplies Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100017",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "QB-5765",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-16",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-16",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "656.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "118.08",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "774.08",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": null,
+          "status": "absent",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Whiteboard markers, pack of 12",
+              "quantity": "8",
+              "unit_price": "42.00",
+              "line_total": "336.00"
+            },
+            {
+              "description": "Desk organiser",
+              "quantity": "5",
+              "unit_price": "64.00",
+              "line_total": "320.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-046",
+      "case": "duplicate",
+      "scanned": false,
+      "seconds": 148.68,
+      "input_tokens": 962,
+      "output_tokens": 666,
+      "cost_usd": 0.0019535999999999998,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Mossgate Logistics Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100041",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "MG-5802",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-15",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "5100.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "918.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "6018.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-75198",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Pallet delivery, Haifa to Ashdod",
+              "quantity": "15",
+              "unit_price": "340.00",
+              "line_total": "5100.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-047",
+      "case": "duplicate_changed_total",
+      "scanned": false,
+      "seconds": 2.25,
+      "input_tokens": 962,
+      "output_tokens": 677,
+      "cost_usd": 0.0019811,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Brindlewick Print Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100058",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "BW-5839",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-14",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-14",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "11750.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2115.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "13865.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-75311",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Folded brochure A5",
+              "quantity": "5000",
+              "unit_price": "2.35",
+              "line_total": "11750.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-048",
+      "case": "over_limit",
+      "scanned": false,
+      "seconds": 1.76,
+      "input_tokens": 962,
+      "output_tokens": 678,
+      "cost_usd": 0.0019836,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Oakenfell Furniture Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100082",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "OF-5876",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-13",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "42372.89",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "7627.12",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "50000.01",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-75424",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Reception desk, custom build",
+              "quantity": "1",
+              "unit_price": "42372.89",
+              "line_total": "42372.89"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-049",
+      "case": "duplicate",
+      "scanned": false,
+      "seconds": 1.71,
+      "input_tokens": 962,
+      "output_tokens": 678,
+      "cost_usd": 0.0019836,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Wrenfield Cleaning Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100090",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "WF-5913",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-10-31",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-11-30",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "11400.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2052.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "13452.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-75537",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Office cleaning, October 2026",
+              "quantity": "1",
+              "unit_price": "11400.00",
+              "line_total": "11400.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    },
+    {
+      "id": "invoice-050",
+      "case": "items_not_on_po",
+      "scanned": false,
+      "seconds": 43.29,
+      "input_tokens": 962,
+      "output_tokens": 678,
+      "cost_usd": 0.0019836,
+      "false_alarms": [],
+      "missed_alarms": [],
+      "wrong": [],
+      "invented": [],
+      "invoice": {
+        "supplier_name": {
+          "value": "Oakenfell Furniture Ltd.",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "supplier_id": {
+          "value": "990100082",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_number": {
+          "value": "OF-5950",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "invoice_date": {
+          "value": "2026-11-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "due_date": {
+          "value": "2026-12-11",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "currency": {
+          "value": "ILS",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "subtotal": {
+          "value": "13950.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "vat": {
+          "value": "2511.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "total": {
+          "value": "16461.00",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "po_number": {
+          "value": "PO-75650",
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        },
+        "line_items": {
+          "value": [
+            {
+              "description": "Team building day, per guest",
+              "quantity": "45",
+              "unit_price": "310.00",
+              "line_total": "13950.00"
+            }
+          ],
+          "status": "read",
+          "confidence": 1.0,
+          "issue": null
+        }
+      }
+    }
+  ]
+}
