@@ -1,0 +1,27 @@
+"""Embed the policy sections and store them in Postgres. Unchanged sections are skipped.
+
+Run: uv run --env-file .env python -m scripts.index_policies
+"""
+
+import os
+from pathlib import Path
+
+import psycopg
+
+from app.gemini import create_client
+from app.rag.policies import load_sections
+from app.rag.store import index_sections
+
+POLICIES = Path(__file__).parent.parent / "data/policies"
+
+
+def main() -> None:
+    sections = load_sections(POLICIES)
+    client = create_client()
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        embedded = index_sections(conn, client, sections)
+    print(f"{len(sections)} sections in the index, {embedded} embedded now")
+
+
+if __name__ == "__main__":
+    main()
