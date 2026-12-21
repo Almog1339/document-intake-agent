@@ -1,16 +1,18 @@
 import os
+import secrets
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
 import httpx2
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, Header, HTTPException
 
 from app.decision.registers import load_registers
 from app.gemini import create_client
 from app.integrations.erp import TIMEOUT_SECONDS, ErpClient
-from app.pipeline import Pipeline
+from app.models.invoice import Invoice
+from app.pipeline import Pipeline, Result
 
 MAX_PDF_BYTES = 5 * 1024 * 1024
 REGISTERS = Path(__file__).parent.parent.parent / "data/registers"
@@ -32,22 +34,41 @@ def get_pipeline() -> Pipeline:
     )
 
 
-@router.post("/invoices")
+def check_api_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
+    """Required whenever INTAKE_API_KEY is set, as it must be anywhere but on localhost."""
+    expected = os.environ.get("INTAKE_API_KEY")
+    if expected and not secrets.compare_digest((x_api_key or "").encode(), expected.encode()):
+        raise HTTPException(401, "A valid X-Api-Key header is required.")
+
+
+@router.post("/invoices", dependencies=[Depends(check_api_key)])
 def process_invoice(
     pdf: Annotated[bytes, Body(media_type="application/pdf")],
     pipeline: Annotated[Pipeline, Depends(get_pipeline)],
 ) -> dict:
     if len(pdf) > MAX_PDF_BYTES:
         raise HTTPException(413, "The file is larger than 5 MB.")
-    result = pipeline.process(pdf)
+    return describe(pipeline.process(pdf))
+
+
+@router.post("/invoices/fields", dependencies=[Depends(check_api_key)])
+def process_fields(invoice: Invoice, pipeline: Annotated[Pipeline, Depends(get_pipeline)]) -> dict:
+    """Decide on an invoice given as fields, without a PDF. Used to try out edited samples."""
+    return describe(pipeline.process(invoice))
+
+
+def describe(result: Result) -> dict:
     decision = result.decision
     return {
         "correlation_id": result.correlation_id,
         "status": result.status,
         "reason": result.reason,
         "document_number": result.document_number,
+        "erp_attempts": result.erp_attempts,
         "invoice": result.invoice.model_dump(mode="json") if result.invoice else None,
         "checked_facts": result.facts.statements() if result.facts else [],
+        # The first of the checked facts are the problems; the rest are in order.
+        "problem_count": len(result.facts.problems) if result.facts else 0,
         "retrieved_sections": [
             {"section_id": s.section_id, "title": s.title, "similarity": round(s.similarity, 3)}
             for s in result.sections
@@ -57,5 +78,6 @@ def process_invoice(
             "decision": decision.decision,
             "section_id": decision.section_id,
             "quote": decision.quote,
+            "override": decision.override,
         },
     }

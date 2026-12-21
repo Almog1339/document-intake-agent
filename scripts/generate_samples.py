@@ -269,6 +269,7 @@ def draw(values, layout):
         pdf.drawRightString(380, y, line["quantity"])
         pdf.drawRightString(460, y, amount(line["unit_price"]))
         pdf.drawRightString(545, y, amount(line["line_total"]))
+        boxes[f"line_{len(boxes)}"] = (50, y - 3, 545, y + 9)
 
     y -= 40
     pdf.line(330, y + 18, 545, y + 18)
@@ -286,7 +287,10 @@ def draw(values, layout):
 
 
 def scan(pdf_bytes, boxes, destroyed, rng):
-    """Turn the page into an image-only PDF, with the destroyed fields fully covered."""
+    """Turn the page into an image-only PDF, with the destroyed fields fully covered.
+
+    Returns its bytes and the angle by which the page was turned.
+    """
     scale = SCAN_DPI / 72
     with pypdfium2.PdfDocument(pdf_bytes) as pdf:
         page = pdf[0].render(scale=scale).to_pil().convert("L")
@@ -302,7 +306,8 @@ def scan(pdf_bytes, boxes, destroyed, rng):
             x, y, r = rng.uniform(left, right), rng.choice((top, bottom)), rng.uniform(1.5, 3)
             pen.ellipse((x - r * 2, y - r, x + r * 2, y + r), fill=25)
 
-    page = page.rotate(rng.uniform(-1.6, 1.6), Image.Resampling.BICUBIC, fillcolor=255)
+    angle = rng.uniform(-1.6, 1.6)
+    page = page.rotate(angle, Image.Resampling.BICUBIC, fillcolor=255)
     page = page.filter(ImageFilter.GaussianBlur(0.6)).point(lambda p: 45 + p * 0.72)
     noise = Image.frombytes("L", page.size, rng.randbytes(page.width * page.height))
     page = ImageChops.add(page, noise.point(lambda p: p * 0.22), offset=-28)
@@ -315,7 +320,7 @@ def scan(pdf_bytes, boxes, destroyed, rng):
     pdf.setTitle("Scan")
     pdf.drawImage(ImageReader(jpeg), 0, 0, PAGE_W, PAGE_H)
     pdf.save()
-    return buffer.getvalue()
+    return buffer.getvalue(), angle
 
 
 def order_for(case, values):
@@ -374,20 +379,24 @@ def write_json(path, content):
     path.write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n")
 
 
+def shuffled_cases():
+    # Shuffled so that neither the file number nor the PO number gives the answer away.
+    return random.Random(2026).sample(CASES, len(CASES))
+
+
 def generate(data_dir=DATA):
     samples, registers = data_dir / "samples", data_dir / "registers"
     samples.mkdir(parents=True, exist_ok=True)
     registers.mkdir(parents=True, exist_ok=True)
 
-    # Shuffled so that neither the file number nor the PO number gives the answer away.
-    cases = random.Random(2026).sample(CASES, len(CASES))
+    cases = shuffled_cases()
     orders, history = [], []
     for index, case in enumerate(cases, start=1):
         sample_id = f"invoice-{index:03d}"
         values = build(index, case)
         pdf, boxes = draw(values, LAYOUTS[index % len(LAYOUTS)])
         if case.get("scan"):
-            pdf = scan(pdf, boxes, case.get("destroyed", []), random.Random(index))
+            pdf, _ = scan(pdf, boxes, case.get("destroyed", []), random.Random(index))
         (samples / f"{sample_id}.pdf").write_bytes(pdf)
         write_json(samples / f"{sample_id}.json", ground_truth(sample_id, case, values))
         if values["po_number"]:

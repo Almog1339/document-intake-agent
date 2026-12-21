@@ -61,13 +61,15 @@ class Pipeline:
     database_url: str
     processing_date: date
 
-    def process(self, pdf: bytes) -> Result:
+    def process(self, source: bytes | Invoice) -> Result:
+        """Process a PDF, or an invoice whose fields are already known."""
         result = Result(correlation_id=str(uuid.uuid4()))
         token = correlation_id.set(result.correlation_id)
         try:
-            logger.info("invoice_received", extra={"size_bytes": len(pdf)})
+            size = len(source) if isinstance(source, bytes) else None
+            logger.info("invoice_received", extra={"size_bytes": size})
             try:
-                self._run(pdf, result)
+                self._run(source, result)
             except ExtractionError as error:
                 result.reason = f"The document could not be read: {error}."
             except ErpError as error:
@@ -89,17 +91,20 @@ class Pipeline:
         finally:
             correlation_id.reset(token)
 
-    def _run(self, pdf: bytes, result: Result) -> None:
+    def _run(self, source: bytes | Invoice, result: Result) -> None:
         # Logs carry statuses, rule IDs and counts, not the invoice's contents. An error message
         # from the ERP can name the supplier ID or the invoice number.
-        with _stage("extraction") as log:
-            extraction = extract(pdf, self.gemini)
-            result.invoice = extraction.invoice
-            log["uncertain_fields"] = extraction.invoice.uncertain_key_fields()
-            log["fields_read"] = sum(
-                getattr(extraction.invoice, name).status == "read" for name in KEY_FIELDS
-            )
-            log["tokens"] = extraction.input_tokens + extraction.output_tokens
+        if isinstance(source, Invoice):
+            result.invoice = source
+        else:
+            with _stage("extraction") as log:
+                extraction = extract(source, self.gemini)
+                result.invoice = extraction.invoice
+                log["uncertain_fields"] = extraction.invoice.uncertain_key_fields()
+                log["fields_read"] = sum(
+                    getattr(extraction.invoice, name).status == "read" for name in KEY_FIELDS
+                )
+                log["tokens"] = extraction.input_tokens + extraction.output_tokens
 
         with _stage("retrieval") as log:
             result.facts = compute_facts(result.invoice, self.registers, self.processing_date)

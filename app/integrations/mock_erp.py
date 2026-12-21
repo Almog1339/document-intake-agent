@@ -3,6 +3,8 @@
 Run: uvicorn app.integrations.mock_erp:app --port 8001
 """
 
+import itertools
+import os
 import time
 from decimal import Decimal
 from threading import Lock
@@ -37,12 +39,15 @@ class Simulation(BaseModel):
     blocked_suppliers: list[str] = []
 
 
-def create_app() -> FastAPI:
+def create_app(keep_seconds: float | None = None) -> FastAPI:
+    """With keep_seconds, old invoices are forgotten, so a public demo can post a sample again."""
     app = FastAPI(title="Mock ERP")
     lock = Lock()
     simulation = Simulation()
     # shortcut: kept in memory and lost on restart, fine for a mock with one process.
     posted: dict[str, tuple[ErpInvoice, str]] = {}  # Idempotency key -> invoice, document number.
+    posted_at: dict[str, float] = {}
+    numbers = itertools.count(5100000001)
 
     @app.put("/simulation")
     def simulate(new: Simulation) -> Simulation:
@@ -62,6 +67,9 @@ def create_app() -> FastAPI:
             return _error(503, "UNAVAILABLE", "The ERP took too long.")
 
         with lock:
+            if keep_seconds is not None:
+                for key in [k for k, t in posted_at.items() if time.time() - t > keep_seconds]:
+                    del posted[key], posted_at[key]
             if idempotency_key in posted:
                 earlier, document_number = posted[idempotency_key]
                 if earlier != invoice:
@@ -80,8 +88,9 @@ def create_app() -> FastAPI:
                     409, "DUPLICATE_INVOICE", f"Invoice {invoice.invoice_number} already exists."
                 )
             else:
-                document_number = f"ERP-{5100000001 + len(posted)}"
+                document_number = f"ERP-{next(numbers)}"
                 posted[idempotency_key] = (invoice, document_number)
+                posted_at[idempotency_key] = time.time()
         if fault == "lost_reply":
             return _error(503, "UNAVAILABLE", "The connection to the ERP was lost.")
         return {"document_number": document_number}
@@ -101,4 +110,5 @@ def _error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"code": code, "message": message}, status_code=status)
 
 
-app = create_app()
+_keep = os.environ.get("MOCK_ERP_KEEP_SECONDS")
+app = create_app(float(_keep) if _keep else None)

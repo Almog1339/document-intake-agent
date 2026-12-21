@@ -16,7 +16,7 @@ from app.integrations.mock_erp import create_app
 from app.logs import JsonFormatter
 from app.main import app
 from app.pipeline import Pipeline
-from tests.helpers import REGISTERS, ROOT, by_case
+from tests.helpers import REGISTERS, ROOT, by_case, invoice_from
 from tests.test_decision import SECTIONS, answer
 from tests.test_extraction import client_returning, perfect_answer
 
@@ -208,3 +208,38 @@ def test_endpoint_returns_every_stage(run):
     assert body["invoice"]["total"]["value"] == truth["fields"]["total"]["value"]
     assert body["checked_facts"]
     assert too_large.status_code == 413
+
+
+def test_endpoint_requires_the_key_when_one_is_set(monkeypatch):
+    monkeypatch.setenv("INTAKE_API_KEY", "expected-key")
+    app.dependency_overrides[get_pipeline] = lambda: None
+    try:
+        client = TestClient(app)
+        big = b"x" * (MAX_PDF_BYTES + 1)  # Refused by size, so no pipeline is needed.
+        for headers, status in (({}, 401), ({"X-Api-Key": "no"}, 401)):
+            assert client.post("/invoices", content=big, headers=headers).status_code == status
+        allowed = client.post("/invoices", content=big, headers={"X-Api-Key": "expected-key"})
+        assert allowed.status_code == 413
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_invoice_given_as_fields_skips_extraction(run):
+    truth = by_case("clean")
+    gemini = ScriptedGemini(answer("approve", "AP-01 §1.1"))
+    pipeline = Pipeline(
+        gemini,
+        ErpClient(run.erp_http),
+        REGISTERS,
+        os.environ["DATABASE_URL"],
+        date(2026, 12, 1),
+    )
+    app.dependency_overrides[get_pipeline] = lambda: pipeline
+    try:
+        fields = invoice_from(truth).model_dump(mode="json")
+        body = TestClient(app).post("/invoices/fields", json=fields).json()
+        run.ids.append(body["correlation_id"])
+    finally:
+        app.dependency_overrides.clear()
+    assert (body["status"], body["problem_count"]) == ("posted", 0)
+    assert not [line for line in run.lines if line["event"].startswith("extraction")]

@@ -104,3 +104,10 @@ def test_rejected_request_is_not_retried():
     with pytest.raises(ErpTechnicalError, match="401"):
         ErpClient(http, sleep=lambda _: None).post_invoice(INVOICE, "key-1")
     assert len(calls) == 1
+
+
+def test_mock_can_forget_old_invoices():
+    http = TestClient(create_app(keep_seconds=0))
+    client = ErpClient(http, sleep=lambda _: None)
+    first, second = (client.post_invoice(INVOICE, key) for key in ("key-1", "key-2"))
+    assert first.document_number != second.document_number

@@ -38,6 +38,9 @@ services:
   erp:
     build: .
     command: [".venv/bin/uvicorn", "app.integrations.mock_erp:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      # Set for a public demo, so that a sample can be posted again. Empty keeps every invoice.
+      MOCK_ERP_KEEP_SECONDS: ${MOCK_ERP_KEEP_SECONDS:-}
     ports:
       - "127.0.0.1:8001:8001"
 

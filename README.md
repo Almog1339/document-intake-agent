@@ -4,7 +4,7 @@ Reads supplier invoices, extracts structured data, finds the internal policy tha
 
 All data is synthetic. See [docs/scope.md](docs/scope.md) for the problem, the schema, the decision rules and the success criteria.
 
-**Status:** stage 5 of 8. The pipeline runs from a PDF to a document number in a mock ERP. Extraction, retrieval and decisions are measured; two of the 50 decisions are still to be run. The demo page is not built yet.
+**Status:** stage 6 of 8. The pipeline runs from a PDF to a document number in a mock ERP. Extraction, retrieval and decisions are measured; two of the 50 decisions are still to be run. The demo page is built in the website's repository and not published yet. This service is not deployed yet.
 
 ## Run it
 
@@ -47,6 +47,16 @@ Make the mock ERP fail, to watch the retries. `fail_next` accepts `error_500`, `
 ```bash
 curl -X PUT http://localhost:8001/simulation -H "Content-Type: application/json" -d '{"fail_next": ["timeout", "lost_reply"]}'
 ```
+
+## Ask it from an AI assistant (MCP)
+
+A Model Context Protocol server gives an assistant four read-only tools: `search_policies`, `get_policy_section`, `check_invoice` and `list_decisions`. With the database running and the policies indexed, connect it to Claude Code from this folder:
+
+```bash
+claude mcp add document-intake -- uv run --env-file .env python -m app.mcp_server
+```
+
+A question to `search_policies` is sent to Google to be embedded, so the free-tier data rule applies to it as well.
 
 ## Develop
 
@@ -120,6 +130,7 @@ uv run ruff check . && uv run ruff format --check .
 | `app/decision` | Computed facts, decision engine and verification |
 | `app/integrations` | ERP client with retries, and the mock ERP |
 | `app/pipeline.py` | Joins the stages, logs them and records the outcome |
+| `app/mcp_server.py` | Read-only tools for AI assistants |
 | `app/models` | Shared Pydantic schemas |
 | `data/policies` | Synthetic internal policies |
 | `data/samples` | 50 synthetic invoices (PDF), each with its ground truth (JSON) |
@@ -200,6 +211,10 @@ How to read these numbers:
 - **Whatever breaks, the invoice reaches a person.** Any failure ends in the `human_review` status with a reason. Technical details go to the log only.
 - **Logs hold statuses, rule IDs, durations and token counts, not invoice contents.** An ERP error message can still name a supplier ID or invoice number.
 - **The API retries Gemini for about 15 seconds, batch runs for minutes.** A real run after the daily quota ran out kept the caller waiting 147 seconds, which showed that one setting cannot serve both.
-- **`POST /invoices` has no login.** It listens on localhost only. Access control and a rate limit must come before it is public.
+- **`POST /invoices` is open only on localhost.** When `INTAKE_API_KEY` is set, callers must send it in the `X-Api-Key` header. The website's server holds the key, limits runs per visitor and per day, and sends only the published samples or a sample with edited fields (`POST /invoices/fields`), so there is no public file upload.
+- **The demo repeats the fact checks in the browser,** so that an edited invoice is checked at once and without the service. The Python code stays the source: `scripts/export_demo.py` exports 150 random cases, and the website's tests fail if the two disagree.
+- **The demo page plays recorded runs by default.** They are exported from the saved measurements by `scripts/export_demo.py`, and only the ERP step runs during the export. A visitor always gets an answer, and the free quota is kept for live runs.
+- **The MCP server cannot act.** There is no tool to approve, reject or post, and its database connection is read-only as well. An assistant can be talked into things, so a decision always goes through the pipeline and its checks.
+- **A search result is not a rule that applies.** A vector search always finds the nearest text. Asked about paying in advance, it returns sections about dates, because no policy covers it. The tool's description tells the assistant to say so.
 - **uv with a lockfile.** The container and developer machines install the same versions.
 - **The container runs as an unprivileged user, and both ports bind to localhost.** The development database password is in the Compose file, so it must not be reachable from the network.
