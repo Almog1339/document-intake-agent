@@ -1,0 +1,65 @@
+{
+  "id": "invoice-024",
+  "file": "invoice-024.pdf",
+  "case": "unknown_supplier",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Hollowreed Media Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100165",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "HR-4988",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-20",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-20",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "13800.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "2484.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "16284.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-72712",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Training video, edited minute",
+          "quantity": "12",
+          "unit_price": "1150.00",
+          "line_total": "13800.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-03 §3.1",
+  "applicable_sections": [
+    "AP-03 §3.1"
+  ],
+  "note": null
+}

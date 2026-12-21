@@ -1,0 +1,77 @@
+{
+  "id": "invoice-017",
+  "file": "invoice-017.pdf",
+  "case": "clean",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-4729",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-27",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-27",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "6435.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1158.30",
+      "status": "read"
+    },
+    "total": {
+      "value": "7593.30",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71921",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "A4 copy paper, box",
+          "quantity": "40",
+          "unit_price": "89.00",
+          "line_total": "3560.00"
+        },
+        {
+          "description": "Black toner cartridge",
+          "quantity": "6",
+          "unit_price": "415.00",
+          "line_total": "2490.00"
+        },
+        {
+          "description": "Ballpoint pens, pack of 50",
+          "quantity": "10",
+          "unit_price": "38.50",
+          "line_total": "385.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

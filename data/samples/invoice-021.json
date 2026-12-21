@@ -1,0 +1,65 @@
+{
+  "id": "invoice-021",
+  "file": "invoice-021.pdf",
+  "case": "credit_note",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-4877",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "-1660.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "-298.80",
+      "status": "read"
+    },
+    "total": {
+      "value": "-1958.80",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-72373",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Returned toner cartridges, credit",
+          "quantity": "-4",
+          "unit_price": "415.00",
+          "line_total": "-1660.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-09 §9.2",
+  "applicable_sections": [
+    "AP-09 §9.2"
+  ],
+  "note": null
+}

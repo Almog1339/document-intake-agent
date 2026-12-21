@@ -1,0 +1,71 @@
+{
+  "id": "invoice-014",
+  "file": "invoice-014.pdf",
+  "case": "far_over_limit",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Kestrelby Industrial Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100074",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "KS-4618",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-13",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-13",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "255500.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "45990.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "301490.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71582",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Conveyor drive belt, heavy duty",
+          "quantity": "40",
+          "unit_price": "4900.00",
+          "line_total": "196000.00"
+        },
+        {
+          "description": "Spindle bearing set",
+          "quantity": "25",
+          "unit_price": "2380.00",
+          "line_total": "59500.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-02 §2.2",
+  "applicable_sections": [
+    "AP-02 §2.2"
+  ],
+  "note": null
+}

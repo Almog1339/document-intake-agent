@@ -1,0 +1,65 @@
+{
+  "id": "invoice-033",
+  "file": "invoice-033.pdf",
+  "case": "wrong_vat",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Kestrelby Industrial Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100074",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "KS-5321",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-11",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-11",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "6480.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1101.60",
+      "status": "read"
+    },
+    "total": {
+      "value": "7581.60",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-73729",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Synthetic gear lubricant, 20 l",
+          "quantity": "12",
+          "unit_price": "540.00",
+          "line_total": "6480.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-05 §5.1",
+  "applicable_sections": [
+    "AP-05 §5.1"
+  ],
+  "note": "VAT charged at 17 percent."
+}

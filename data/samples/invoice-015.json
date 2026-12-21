@@ -1,0 +1,65 @@
+{
+  "id": "invoice-015",
+  "file": "invoice-015.pdf",
+  "case": "invoice_number_absent",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Copperlark Electrical Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100033",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": null,
+      "status": "absent"
+    },
+    "invoice_date": {
+      "value": "2026-11-12",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-12",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "2950.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "531.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "3481.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71695",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Emergency lighting repair",
+          "quantity": "1",
+          "unit_price": "2950.00",
+          "line_total": "2950.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-09 §9.1",
+  "applicable_sections": [
+    "AP-09 §9.1"
+  ],
+  "note": null
+}

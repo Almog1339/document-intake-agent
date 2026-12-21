@@ -1,0 +1,65 @@
+{
+  "id": "invoice-048",
+  "file": "invoice-048.pdf",
+  "case": "over_limit",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Oakenfell Furniture Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100082",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "OF-5876",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-13",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-13",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "42372.89",
+      "status": "read"
+    },
+    "vat": {
+      "value": "7627.12",
+      "status": "read"
+    },
+    "total": {
+      "value": "50000.01",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-75424",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Reception desk, custom build",
+          "quantity": "1",
+          "unit_price": "42372.89",
+          "line_total": "42372.89"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-02 §2.1",
+  "applicable_sections": [
+    "AP-02 §2.1"
+  ],
+  "note": "One agora above the limit."
+}

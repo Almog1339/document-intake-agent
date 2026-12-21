@@ -1,0 +1,71 @@
+{
+  "id": "invoice-042",
+  "file": "invoice-042.pdf",
+  "case": "over_limit",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Saltmarsh IT Services Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100066",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "SM-5654",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "121860.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "21934.80",
+      "status": "read"
+    },
+    "total": {
+      "value": "143794.80",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-74746",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Laptop computer, 16 inch",
+          "quantity": "18",
+          "unit_price": "6050.00",
+          "line_total": "108900.00"
+        },
+        {
+          "description": "Docking station",
+          "quantity": "18",
+          "unit_price": "720.00",
+          "line_total": "12960.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-02 §2.1",
+  "applicable_sections": [
+    "AP-02 §2.1"
+  ],
+  "note": null
+}

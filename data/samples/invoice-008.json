@@ -1,0 +1,77 @@
+{
+  "id": "invoice-008",
+  "file": "invoice-008.pdf",
+  "case": "items_not_on_po",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-4396",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "6165.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1109.70",
+      "status": "read"
+    },
+    "total": {
+      "value": "7274.70",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-70904",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "A4 copy paper, box",
+          "quantity": "25",
+          "unit_price": "89.00",
+          "line_total": "2225.00"
+        },
+        {
+          "description": "Espresso machine, countertop",
+          "quantity": "1",
+          "unit_price": "3400.00",
+          "line_total": "3400.00"
+        },
+        {
+          "description": "Sticky notes, pack of 12",
+          "quantity": "20",
+          "unit_price": "27.00",
+          "line_total": "540.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-04 §4.5",
+  "applicable_sections": [
+    "AP-04 §4.5"
+  ],
+  "note": "One line, the espresso machine, is outside the PO."
+}

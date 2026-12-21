@@ -1,0 +1,65 @@
+{
+  "id": "invoice-009",
+  "file": "invoice-009.pdf",
+  "case": "zero_vat",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Fernhollow Catering Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100025",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "FH-4433",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-18",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-18",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "2880.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "0.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "2880.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71017",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Breakfast meeting, per guest",
+          "quantity": "40",
+          "unit_price": "72.00",
+          "line_total": "2880.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-05 §5.3",
+  "applicable_sections": [
+    "AP-05 §5.3"
+  ],
+  "note": null
+}

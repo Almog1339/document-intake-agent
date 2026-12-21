@@ -1,0 +1,65 @@
+{
+  "id": "invoice-040",
+  "file": "invoice-040.pdf",
+  "case": "unsupported_currency",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Frostpine Precision AG",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100140",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "FP-5580",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "status": "read"
+    },
+    "currency": {
+      "value": "CHF",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "4800.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "0.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "4800.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-74520",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Milled aluminium bracket",
+          "quantity": "75",
+          "unit_price": "64.00",
+          "line_total": "4800.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-07 §7.2",
+  "applicable_sections": [
+    "AP-07 §7.2"
+  ],
+  "note": null
+}

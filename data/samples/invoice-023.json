@@ -1,0 +1,71 @@
+{
+  "id": "invoice-023",
+  "file": "invoice-023.pdf",
+  "case": "foreign_currency",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Elderquay Instruments GmbH",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100132",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "EQ-4951",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "status": "read"
+    },
+    "currency": {
+      "value": "EUR",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "5110.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "0.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "5110.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-72599",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Digital caliper, calibrated",
+          "quantity": "8",
+          "unit_price": "245.00",
+          "line_total": "1960.00"
+        },
+        {
+          "description": "Surface roughness tester",
+          "quantity": "1",
+          "unit_price": "3150.00",
+          "line_total": "3150.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-07 §7.1",
+  "applicable_sections": [
+    "AP-07 §7.1"
+  ],
+  "note": null
+}

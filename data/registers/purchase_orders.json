@@ -1,0 +1,362 @@
+[
+  {
+    "po_number": "PO-70113",
+    "supplier_id": "990100066",
+    "description": "Laptop computers, docking stations and setup",
+    "currency": "ILS",
+    "remaining_amount": "48568.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70226",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "23116.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70339",
+    "supplier_id": "990100157",
+    "description": "Process consulting",
+    "currency": "ILS",
+    "remaining_amount": "25771.20",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70452",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "6683.04",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70565",
+    "supplier_id": "990100090",
+    "description": "Office cleaning, including windows and carpets",
+    "currency": "ILS",
+    "remaining_amount": "8590.40",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70678",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "40721.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-70904",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "10184.58",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71017",
+    "supplier_id": "990100025",
+    "description": "Catering for company events",
+    "currency": "ILS",
+    "remaining_amount": "4032.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71130",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "6938.40",
+    "status": "closed"
+  },
+  {
+    "po_number": "PO-71243",
+    "supplier_id": "990100025",
+    "description": "Catering for company events",
+    "currency": "ILS",
+    "remaining_amount": "17643.36",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71356",
+    "supplier_id": "990100058",
+    "description": "Printing of brochures and product labels",
+    "currency": "ILS",
+    "remaining_amount": "12064.32",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71469",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "5947.20",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71582",
+    "supplier_id": "990100074",
+    "description": "Bearings, belts and machine lubricants",
+    "currency": "ILS",
+    "remaining_amount": "422086.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71695",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "4873.40",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-71921",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "10630.62",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72034",
+    "supplier_id": "990100090",
+    "description": "Office cleaning, including windows and carpets",
+    "currency": "ILS",
+    "remaining_amount": "18832.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72147",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "15859.20",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72260",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "30132.48",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72373",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "2742.32",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72486",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "16817.36",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72599",
+    "supplier_id": "990100132",
+    "description": "Laboratory measuring instruments",
+    "currency": "EUR",
+    "remaining_amount": "7154.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72712",
+    "supplier_id": "990100165",
+    "description": "Video production",
+    "currency": "ILS",
+    "remaining_amount": "22797.60",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72825",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "5598.32",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-72938",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "6195.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73051",
+    "supplier_id": "990100116",
+    "description": "Packaging materials",
+    "currency": "ILS",
+    "remaining_amount": "6244.56",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73164",
+    "supplier_id": "990100066",
+    "description": "Laptop computers, docking stations and setup",
+    "currency": "ILS",
+    "remaining_amount": "69962.20",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73277",
+    "supplier_id": "990100074",
+    "description": "Bearings, belts and machine lubricants",
+    "currency": "ILS",
+    "remaining_amount": "7268.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73390",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "10853.64",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73503",
+    "supplier_id": "990100074",
+    "description": "Bearings, belts and machine lubricants",
+    "currency": "ILS",
+    "remaining_amount": "9634.46",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73616",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "70000.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73729",
+    "supplier_id": "990100074",
+    "description": "Bearings, belts and machine lubricants",
+    "currency": "ILS",
+    "remaining_amount": "10614.24",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73842",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "12885.60",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-73955",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "11134.48",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74181",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "7929.60",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74294",
+    "supplier_id": "990100025",
+    "description": "Catering for company events",
+    "currency": "ILS",
+    "remaining_amount": "15627.92",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74407",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "18910.08",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74520",
+    "supplier_id": "990100140",
+    "description": "Precision machined components",
+    "currency": "CHF",
+    "remaining_amount": "6720.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74633",
+    "supplier_id": "990100058",
+    "description": "Printing of brochures and product labels",
+    "currency": "ILS",
+    "remaining_amount": "11239.44",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74746",
+    "supplier_id": "990100066",
+    "description": "Laptop computers, docking stations and setup",
+    "currency": "ILS",
+    "remaining_amount": "201312.72",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-74859",
+    "supplier_id": "990100124",
+    "description": "Annual software subscription",
+    "currency": "USD",
+    "remaining_amount": "7560.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-75198",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "8425.20",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-75311",
+    "supplier_id": "990100058",
+    "description": "Printing of brochures and product labels",
+    "currency": "ILS",
+    "remaining_amount": "19411.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-75424",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "70000.01",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-75537",
+    "supplier_id": "990100090",
+    "description": "Office cleaning, including windows and carpets",
+    "currency": "ILS",
+    "remaining_amount": "18832.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-75650",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "23045.40",
+    "status": "open"
+  }
+]

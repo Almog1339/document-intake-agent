@@ -1,0 +1,65 @@
+{
+  "id": "invoice-011",
+  "file": "invoice-011.pdf",
+  "case": "future_date",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Fernhollow Catering Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100025",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "FH-4507",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-12-15",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2027-01-14",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "10680.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1922.40",
+      "status": "read"
+    },
+    "total": {
+      "value": "12602.40",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71243",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Holiday dinner, per guest",
+          "quantity": "60",
+          "unit_price": "178.00",
+          "line_total": "10680.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-06 §6.2",
+  "applicable_sections": [
+    "AP-06 §6.2"
+  ],
+  "note": null
+}

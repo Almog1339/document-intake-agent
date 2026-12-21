@@ -1,0 +1,65 @@
+{
+  "id": "invoice-034",
+  "file": "invoice-034.pdf",
+  "case": "scan_mostly_lost",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Thistledown Security Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "invoice_number": {
+      "value": "TD-5358",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "due_date": {
+      "value": "2026-12-27",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "7800.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1404.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "9204.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Night guard, per shift",
+          "quantity": "10",
+          "unit_price": "780.00",
+          "line_total": "7800.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.2",
+  "applicable_sections": [
+    "AP-10 §10.2"
+  ],
+  "note": null
+}

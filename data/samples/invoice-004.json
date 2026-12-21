@@ -1,0 +1,65 @@
+{
+  "id": "invoice-004",
+  "file": "invoice-004.pdf",
+  "case": "scan_field_lost_wrong_vat",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Mossgate Logistics Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100041",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "4080.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "693.60",
+      "status": "read"
+    },
+    "total": {
+      "value": "4773.60",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-70452",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Pallet delivery, Haifa to Ashdod",
+          "quantity": "12",
+          "unit_price": "340.00",
+          "line_total": "4080.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.1",
+  "applicable_sections": [
+    "AP-10 §10.1"
+  ],
+  "note": "VAT is also wrong; unreadable data takes precedence."
+}

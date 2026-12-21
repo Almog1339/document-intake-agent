@@ -1,0 +1,65 @@
+{
+  "id": "invoice-002",
+  "file": "invoice-002.pdf",
+  "case": "wrong_vat",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Thistledown Security Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100108",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "TD-4174",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "13760.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "2752.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "16512.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-70226",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Weekend guard, per shift",
+          "quantity": "16",
+          "unit_price": "860.00",
+          "line_total": "13760.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-05 §5.1",
+  "applicable_sections": [
+    "AP-05 §5.1"
+  ],
+  "note": null
+}

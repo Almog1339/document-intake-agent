@@ -1,0 +1,63 @@
+{
+  "id": "invoice-019",
+  "file": "invoice-019.pdf",
+  "case": "advance_payment",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Oakenfell Furniture Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100082",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "OF-4803",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "9600.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1728.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "11328.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-72147",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Advance payment, 30% of order value, before delivery of desks and chairs",
+          "quantity": "1",
+          "unit_price": "9600.00",
+          "line_total": "9600.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": null,
+  "applicable_sections": [],
+  "note": "Deliberate gap: no policy covers payment before delivery."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "supplier_id": "990100074",
+    "invoice_number": "KS-5173-A",
+    "invoice_date": "2026-11-10",
+    "total": "5192.00"
+  },
+  {
+    "supplier_id": "990100041",
+    "invoice_number": "MG-5802",
+    "invoice_date": "2026-11-15",
+    "total": "6018.00"
+  },
+  {
+    "supplier_id": "990100058",
+    "invoice_number": "BW-5839",
+    "invoice_date": "2026-11-14",
+    "total": "12685.00"
+  },
+  {
+    "supplier_id": "990100090",
+    "invoice_number": "WF-5913",
+    "invoice_date": "2026-10-31",
+    "total": "13452.00"
+  }
+]

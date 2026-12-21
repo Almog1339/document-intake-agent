@@ -1,0 +1,65 @@
+{
+  "id": "invoice-043",
+  "file": "invoice-043.pdf",
+  "case": "foreign_currency",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Larkmoor Software Inc.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100124",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "LM-5691",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-18",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-18",
+      "status": "read"
+    },
+    "currency": {
+      "value": "USD",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "5400.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "0.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "5400.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-74859",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Annual subscription, 25 users",
+          "quantity": "25",
+          "unit_price": "216.00",
+          "line_total": "5400.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-07 §7.1",
+  "applicable_sections": [
+    "AP-07 §7.1"
+  ],
+  "note": null
+}

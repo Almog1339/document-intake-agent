@@ -1,0 +1,71 @@
+{
+  "id": "invoice-006",
+  "file": "invoice-006.pdf",
+  "case": "clean",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Thistledown Security Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100108",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "TD-4322",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "24650.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "4437.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "29087.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-70678",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Night guard, per shift",
+          "quantity": "30",
+          "unit_price": "780.00",
+          "line_total": "23400.00"
+        },
+        {
+          "description": "Alarm monitoring, monthly",
+          "quantity": "1",
+          "unit_price": "1250.00",
+          "line_total": "1250.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

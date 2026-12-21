@@ -1,0 +1,65 @@
+{
+  "id": "invoice-012",
+  "file": "invoice-012.pdf",
+  "case": "exceeds_po",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Brindlewick Print Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100058",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "BW-4544",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-15",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-15",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "12780.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "2300.40",
+      "status": "read"
+    },
+    "total": {
+      "value": "15080.40",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-71356",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Product labels, roll of 1000",
+          "quantity": "90",
+          "unit_price": "142.00",
+          "line_total": "12780.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-04 §4.4",
+  "applicable_sections": [
+    "AP-04 §4.4"
+  ],
+  "note": null
+}

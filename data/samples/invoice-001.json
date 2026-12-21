@@ -1,0 +1,77 @@
+{
+  "id": "invoice-001",
+  "file": "invoice-001.pdf",
+  "case": "items_reworded",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Saltmarsh IT Services Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100066",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "SM-4137",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-26",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-26",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "29400.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "5292.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "34692.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-70113",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Portable workstation, 14 inch",
+          "quantity": "5",
+          "unit_price": "4950.00",
+          "line_total": "24750.00"
+        },
+        {
+          "description": "USB-C desktop hub with charger",
+          "quantity": "5",
+          "unit_price": "690.00",
+          "line_total": "3450.00"
+        },
+        {
+          "description": "Device imaging and user onboarding",
+          "quantity": "5",
+          "unit_price": "240.00",
+          "line_total": "1200.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": "Same goods as the PO in different words; must not be escalated."
+}

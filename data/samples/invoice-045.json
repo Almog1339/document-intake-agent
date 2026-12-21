@@ -1,0 +1,71 @@
+{
+  "id": "invoice-045",
+  "file": "invoice-045.pdf",
+  "case": "small_purchase_no_po",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-5765",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-16",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-16",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "656.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "118.08",
+      "status": "read"
+    },
+    "total": {
+      "value": "774.08",
+      "status": "read"
+    },
+    "po_number": {
+      "value": null,
+      "status": "absent"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Whiteboard markers, pack of 12",
+          "quantity": "8",
+          "unit_price": "42.00",
+          "line_total": "336.00"
+        },
+        {
+          "description": "Desk organiser",
+          "quantity": "5",
+          "unit_price": "64.00",
+          "line_total": "320.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-04 §4.2",
+  "applicable_sections": [
+    "AP-04 §4.2"
+  ],
+  "note": null
+}
