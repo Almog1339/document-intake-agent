@@ -1,0 +1,45 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      # Local development credentials only; the port is not reachable from other machines.
+      POSTGRES_USER: intake
+      POSTGRES_PASSWORD: intake
+      POSTGRES_DB: intake
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # -h forces TCP, which only opens once the init scripts have finished.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U intake -d intake"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://intake:intake@db:5432/intake
+      ERP_URL: http://erp:8001
+      PROCESSING_DATE: "2026-12-01"  # The synthetic data belongs to this date.
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      erp:
+        condition: service_started
+
+  erp:
+    build: .
+    command: [".venv/bin/uvicorn", "app.integrations.mock_erp:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "127.0.0.1:8001:8001"
+
+volumes:
+  db-data:

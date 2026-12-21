@@ -1,0 +1,7 @@
+*
+!pyproject.toml
+!uv.lock
+!app
+!data/policies
+!data/registers
+**/__pycache__
