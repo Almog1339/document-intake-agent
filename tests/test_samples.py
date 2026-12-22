@@ -31,6 +31,8 @@ def load_registers(folder):
 TRUTHS, HARD_TRUTHS = load_truths(SAMPLES), load_truths(HARD)
 REGISTERS = load_registers(ROOT / "data/registers")
 HARD_REGISTERS = load_registers(ROOT / "data/hard/registers")
+CHECK_TRUTHS = load_truths(ROOT / "data/check/samples")
+CHECK_REGISTERS = load_registers(ROOT / "data/check/registers")
 SUPPLIERS = REGISTERS[0]
 PROCESSING_DATE = date(2026, 12, 1)
 KEY_FIELDS = (
@@ -150,6 +152,13 @@ def test_pdf_shows_what_the_ground_truth_says(truth):
 def test_hard_label_follows_from_the_policies(truth):
     labelled = (truth["decision"], set(truth["applicable_sections"]))
     assert labelled == expected(truth, HARD_REGISTERS)
+
+
+def test_check_labels_follow_from_the_policies():
+    assert len(CHECK_TRUTHS) == 16
+    for truth in CHECK_TRUTHS:
+        labelled = (truth["decision"], set(truth["applicable_sections"]))
+        assert labelled == expected(truth, CHECK_REGISTERS), truth["id"]
 
 
 def test_hard_digital_pdfs_print_the_ground_truth():

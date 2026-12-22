@@ -9,8 +9,8 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
-from app.extraction.prompt import SYSTEM_PROMPT
-from app.models.invoice import Invoice, LineItem, Status
+from app.extraction.prompt import SECOND_LOOK_PROMPT, SYSTEM_PROMPT
+from app.models.invoice import KEY_FIELDS, Invoice, LineItem, Status
 
 MODEL = "gemini-3.5-flash-lite"
 THINKING = "MEDIUM"
@@ -61,6 +61,20 @@ class RawInvoice(BaseModel):
     line_items: RawLineItems
 
 
+class SecondLook(BaseModel):
+    """The key fields again, transcribed character by character. Used for scans only."""
+
+    supplier_name: str | None
+    supplier_id: str | None
+    invoice_number: str | None
+    invoice_date: str | None
+    currency: str | None
+    subtotal: str | None
+    vat: str | None
+    total: str | None
+    po_number: str | None
+
+
 @dataclass(frozen=True)
 class Extraction:
     invoice: Invoice
@@ -73,6 +87,42 @@ def extract(
     pdf: bytes, client: genai.Client, model: str = MODEL, thinking: str = THINKING
 ) -> Extraction:
     text = _text_layer(pdf)
+
+    def ask(prompt: str, schema: type[BaseModel]) -> tuple[BaseModel, int, int]:
+        return _ask(client, pdf, prompt, schema, model, thinking)
+
+    raw, tokens_in, tokens_out = ask(SYSTEM_PROMPT, RawInvoice)
+    fields = {
+        name: _checked(name, getattr(raw, name), text)
+        for name in RawInvoice.model_fields
+        if name != "line_items"
+    }
+    if not text:
+        # A scan has no text to check the answer against. The model sometimes fills in a torn or
+        # blurred value with high confidence, so it is asked again in a way that invites gaps.
+        seen, more_in, more_out = ask(SECOND_LOOK_PROMPT, SecondLook)
+        tokens_in, tokens_out = tokens_in + more_in, tokens_out + more_out
+        for name in KEY_FIELDS:
+            if fields[name]["status"] == "read":
+                issue = _disagreement(getattr(raw, name).source_text, getattr(seen, name))
+                if issue:
+                    fields[name] = _unreadable(fields[name]["confidence"], issue)
+    return Extraction(
+        invoice=Invoice(**fields, line_items=_checked_lines(raw.line_items, text)),
+        model=model,
+        input_tokens=tokens_in,
+        output_tokens=tokens_out,
+    )
+
+
+def _ask(
+    client: genai.Client,
+    pdf: bytes,
+    prompt: str,
+    schema: type[BaseModel],
+    model: str,
+    thinking: str,
+) -> tuple[BaseModel, int, int]:
     response = client.models.generate_content(
         model=model,
         contents=[
@@ -80,32 +130,37 @@ def extract(
             "Extract the invoice fields.",
         ],
         config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
+            system_instruction=prompt,
             response_mime_type="application/json",
-            response_schema=RawInvoice,
+            response_schema=schema,
             max_output_tokens=16000,
             thinking_config=types.ThinkingConfig(thinking_level=thinking),
         ),
     )
     reason = response.candidates[0].finish_reason if response.candidates else "BLOCKED"
-    raw = response.parsed
     # The SDK leaves `parsed` empty when the answer is refused, cut off or not valid JSON.
-    if reason != types.FinishReason.STOP or raw is None:
+    if reason != types.FinishReason.STOP or response.parsed is None:
         raise ExtractionError(f"The model did not return a complete extraction: {reason}")
-
     usage = response.usage_metadata
-    fields = {
-        name: _checked(name, getattr(raw, name), text)
-        for name in RawInvoice.model_fields
-        if name != "line_items"
-    }
-    return Extraction(
-        invoice=Invoice(**fields, line_items=_checked_lines(raw.line_items, text)),
-        model=response.model_version or model,
-        input_tokens=usage.prompt_token_count or 0,
-        # Thinking tokens are billed as output.
-        output_tokens=(usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0),
-    )
+    # Thinking tokens are billed as output.
+    tokens_out = (usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0)
+    return response.parsed, usage.prompt_token_count or 0, tokens_out
+
+
+def _disagreement(first: str, second: str | None) -> str | None:
+    """Why two readings of a scanned value do not support each other, or None."""
+    if not second:
+        return "a second look did not find this value"
+    if "?" in second:
+        return "a second look found characters that cannot be read"
+    # Only letters and digits count: a scan makes dots and commas look alike.
+    if _letters_and_digits(first) != _letters_and_digits(second):
+        return "two readings of this value disagree"
+    return None
+
+
+def _letters_and_digits(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text).casefold()
 
 
 def _text_layer(pdf: bytes) -> str:

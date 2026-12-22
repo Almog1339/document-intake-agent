@@ -9,6 +9,7 @@ from google import genai
 
 from app.extraction.extract import ExtractionError, extract
 from app.extraction.validation import amount_errors
+from app.models.invoice import KEY_FIELDS
 from scripts.eval_extraction import run, score, summarise
 from scripts.generate_samples import LAYOUTS
 
@@ -37,11 +38,20 @@ def perfect_answer(truth):
     return answer
 
 
-def client_returning(answer, finish_reason="STOP", requests=None, status=200):
-    """The real SDK with only the network replaced, so the request itself is exercised too."""
+def client_returning(answer, finish_reason="STOP", requests=None, status=200, second=None):
+    """The real SDK with only the network replaced, so the request itself is exercised too.
+
+    The second look at a scan is answered with `second`, or else confirms the first reading.
+    """
 
     def respond(request):
-        if requests is not None:
+        if "Transcribe the ink" in request.content.decode():
+            echo = {k: v["source_text"] for k, v in answer.items() if k in KEY_FIELDS}
+            return reply(echo | (second or {}))
+        return reply(answer, request)
+
+    def reply(answer, request=None):
+        if requests is not None and request is not None:
             requests.append(json.loads(request.content))
         if status != 200:
             return httpx2.Response(status, json={"error": {"code": status, "message": "quota"}})
@@ -71,7 +81,9 @@ def test_correct_answer_is_kept_unchanged(sample_id):
     pdf, truth = load(sample_id)
     result = extract(pdf, client_returning(perfect_answer(truth)))
     assert score(truth, result.invoice)["wrong"] == []
-    assert (result.input_tokens, result.output_tokens) == (1000, 250)  # Includes thinking.
+    looks = 2 if truth["scanned"] else 1
+    # Output includes thinking.
+    assert (result.input_tokens, result.output_tokens) == (1000 * looks, 250 * looks)
 
 
 @pytest.mark.parametrize("sample_id", ["invoice-004", "invoice-034", "invoice-037"])
@@ -240,3 +252,36 @@ def test_thousands_separators_are_accepted_only_when_well_formed(printed, expect
     answer["line_items"]["value"][1]["line_total"] = printed
     lines = extract(pdf, client_returning(answer)).invoice.line_items
     assert (lines.value[1].line_total if lines.value else None) == expected
+
+
+@pytest.mark.parametrize(
+    ("second", "reason"),
+    [
+        ("5,6?", "cannot be read"),
+        ("5,663.00", "disagree"),
+        (None, "did not find"),
+    ],
+)
+def test_scanned_value_needs_a_second_reading_that_agrees(second, reason):
+    pdf, truth = load("invoice-037")
+    answer = perfect_answer(truth)
+    # The model fills in the covered total, as it sometimes does, and is sure of it.
+    answer["total"] = {
+        "value": "5664.00",
+        "source_text": "5,664.00",
+        "status": "read",
+        "confidence": 0.99,
+    }
+    client = client_returning(answer, second={"total": second})
+    invoice = extract(pdf, client).invoice
+    assert (invoice.total.value, invoice.total.status) == (None, "unreadable")
+    assert reason in invoice.total.issue
+    assert invoice.vat.status == "read"
+
+
+def test_second_look_ignores_punctuation_and_case():
+    pdf, truth = load("invoice-020")
+    client = client_returning(
+        perfect_answer(truth), second={"total": "21.523,20", "currency": "ils"}
+    )
+    assert extract(pdf, client).invoice.uncertain_key_fields() == []

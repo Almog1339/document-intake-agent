@@ -1,0 +1,65 @@
+{
+  "id": "check-07",
+  "file": "check-07.pdf",
+  "case": "legible",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Oakenfell Furniture Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100082",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "OF-11796",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-23",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-23",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "8010.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1441.80",
+      "status": "read"
+    },
+    "total": {
+      "value": "9451.80",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-93504",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Task chair, mesh back",
+          "quantity": "9",
+          "unit_price": "890.00",
+          "line_total": "8010.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

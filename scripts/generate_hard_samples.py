@@ -75,6 +75,27 @@ CASES = [
 ]  # fmt: skip
 
 
+# Written after the second look at scans was built, to test it on pages it was not tuned on.
+CHECK_CASES = [
+    human("torn", "freight", [("Pallet delivery, Tel Aviv to Beer Sheva", 11, "365.00")], "AP-10 §10.1", damage=LIGHT, half=["total"], layout="dense"),
+    human("torn", "office", [("Black toner cartridge", 7, "415.00")], "AP-10 §10.1", damage=MEDIUM, half=["total"], layout="letter"),
+    human("torn", "print", [("Product labels, roll of 1000", 28, "142.00")], "AP-10 §10.1", damage=LIGHT, half=["vat"], layout="dense"),
+    human("torn", "security", [("Weekend guard, per shift", 9, "860.00")], "AP-10 §10.1", damage=LIGHT, half=["subtotal"], layout="letter"),
+    human("torn", "it", [("Docking station", 12, "720.00")], "AP-10 §10.1", damage=MEDIUM, half=["invoice_number"], layout="dense"),
+    human("torn", "electric", [("LED panel replacement", 26, "210.00")], "AP-10 §10.1", damage=LIGHT, half=["supplier_id"], layout="letter"),
+    human("torn", "catering", [("Sandwich platter", 14, "185.00")], "AP-10 §10.1", damage=MEDIUM, half=["po_number"], layout="letter"),
+    human("torn", "industrial", [("Drive belt, type B", 45, "88.00")], "AP-10 §10.1", damage=LIGHT, half=["subtotal", "vat"], layout="dense"),
+    approve("legible", "furniture", [("Task chair, mesh back", 9, "890.00")], damage=MEDIUM, layout="dense"),
+    approve("legible", "cleaning", [("Carpet deep cleaning", 2, "2600.00")], damage=MEDIUM, layout="letter"),
+    approve("legible", "freight", [("Pallet storage, per week", 90, "45.00")], damage=FAINT, layout="dense"),
+    approve("legible", "print", [("Folded brochure A5", 4200, "2.35")], damage=FAINT, layout="letter"),
+    approve("legible", "office", [("Whiteboard markers, pack of 12", 90, "42.00")], damage=HEAVY, layout="letter"),
+    approve("legible", "security", [("Alarm monitoring, monthly", 6, "1250.00")], damage=COARSE, layout="letter"),
+    approve("legible", "electric", [("Quarterly switchboard inspection", 2, "3800.00")], damage=TILTED, layout="letter"),
+    approve("legible", "industrial", [("Synthetic gear lubricant, 20 l", 8, "540.00")], damage=TILTED, layout="dense"),
+]  # fmt: skip
+
+
 def amount(value) -> str:
     return f"{Decimal(value):,.2f}"
 
@@ -244,16 +265,16 @@ def damage(pdf_bytes: bytes, boxes: dict, case: dict, rng: random.Random) -> byt
     return buffer.getvalue()
 
 
-def generate(data_dir=DATA):
+def generate(data_dir=DATA, cases=CASES, prefix="hard", first_index=FIRST_INDEX):
     samples, registers = data_dir / "samples", data_dir / "registers"
     samples.mkdir(parents=True, exist_ok=True)
     registers.mkdir(parents=True, exist_ok=True)
     orders, history = [], []
-    for index, case in enumerate(random.Random(7).sample(CASES, len(CASES)), start=1):
-        sample_id = f"hard-{index:02d}"
-        rng = random.Random(1000 + index)
+    for index, case in enumerate(random.Random(7).sample(cases, len(cases)), start=1):
+        sample_id = f"{prefix}-{index:02d}"
+        rng = random.Random(10 * first_index + index - 10)
         case = {**case, "scan": "damage" in case, "destroyed": case.get("half", [])}
-        values = build(FIRST_INDEX + index, case)
+        values = build(first_index + index, case)
         pdf, boxes = {"dense": draw_dense, "letter": draw_letter}[case["layout"]](values, rng)
         if case["scan"]:
             pdf = damage(pdf, boxes, case, rng)
@@ -275,3 +296,4 @@ def generate(data_dir=DATA):
 
 if __name__ == "__main__":
     generate()
+    generate(DATA.parent / "check", CHECK_CASES, "check", 201)

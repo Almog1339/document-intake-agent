@@ -1,0 +1,65 @@
+{
+  "id": "check-09",
+  "file": "check-09.pdf",
+  "case": "torn",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Copperlark Electrical Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "invoice_number": {
+      "value": "CL-11870",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "5460.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "982.80",
+      "status": "read"
+    },
+    "total": {
+      "value": "6442.80",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-93730",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "LED panel replacement",
+          "quantity": "26",
+          "unit_price": "210.00",
+          "line_total": "5460.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.1",
+  "applicable_sections": [
+    "AP-10 §10.1"
+  ],
+  "note": null
+}

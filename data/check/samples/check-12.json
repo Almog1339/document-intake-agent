@@ -1,0 +1,65 @@
+{
+  "id": "check-12",
+  "file": "check-12.pdf",
+  "case": "legible",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Thistledown Security Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100108",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "TD-11981",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-18",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-18",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "7500.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1350.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "8850.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-94069",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Alarm monitoring, monthly",
+          "quantity": "6",
+          "unit_price": "1250.00",
+          "line_total": "7500.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

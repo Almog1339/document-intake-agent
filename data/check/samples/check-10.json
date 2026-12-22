@@ -1,0 +1,65 @@
+{
+  "id": "check-10",
+  "file": "check-10.pdf",
+  "case": "torn",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Saltmarsh IT Services Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100066",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "invoice_date": {
+      "value": "2026-11-20",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-20",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "8640.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1555.20",
+      "status": "read"
+    },
+    "total": {
+      "value": "10195.20",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-93843",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Docking station",
+          "quantity": "12",
+          "unit_price": "720.00",
+          "line_total": "8640.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.1",
+  "applicable_sections": [
+    "AP-10 §10.1"
+  ],
+  "note": null
+}

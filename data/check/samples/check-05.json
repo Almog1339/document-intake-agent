@@ -1,0 +1,65 @@
+{
+  "id": "check-05",
+  "file": "check-05.pdf",
+  "case": "torn",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Mossgate Logistics Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100041",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "MG-11722",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "4015.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "722.70",
+      "status": "read"
+    },
+    "total": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "po_number": {
+      "value": "PO-93278",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Pallet delivery, Tel Aviv to Beer Sheva",
+          "quantity": "11",
+          "unit_price": "365.00",
+          "line_total": "4015.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.1",
+  "applicable_sections": [
+    "AP-10 §10.1"
+  ],
+  "note": null
+}

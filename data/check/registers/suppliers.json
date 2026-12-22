@@ -1,0 +1,72 @@
+[
+  {
+    "supplier_id": "990100017",
+    "name": "Quillbark Office Supplies Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100025",
+    "name": "Fernhollow Catering Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100033",
+    "name": "Copperlark Electrical Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100041",
+    "name": "Mossgate Logistics Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100058",
+    "name": "Brindlewick Print Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100066",
+    "name": "Saltmarsh IT Services Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100074",
+    "name": "Kestrelby Industrial Supplies Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100082",
+    "name": "Oakenfell Furniture Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100090",
+    "name": "Wrenfield Cleaning Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100108",
+    "name": "Thistledown Security Ltd.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100116",
+    "name": "Duskwater Trading Ltd.",
+    "status": "blocked"
+  },
+  {
+    "supplier_id": "990100124",
+    "name": "Larkmoor Software Inc.",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100132",
+    "name": "Elderquay Instruments GmbH",
+    "status": "active"
+  },
+  {
+    "supplier_id": "990100140",
+    "name": "Frostpine Precision AG",
+    "status": "active"
+  }
+]

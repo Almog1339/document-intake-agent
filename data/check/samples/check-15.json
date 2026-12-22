@@ -1,0 +1,65 @@
+{
+  "id": "check-15",
+  "file": "check-15.pdf",
+  "case": "legible",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Copperlark Electrical Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100033",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "CL-12092",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-15",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-15",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "7600.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1368.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "8968.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-94408",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Quarterly switchboard inspection",
+          "quantity": "2",
+          "unit_price": "3800.00",
+          "line_total": "7600.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

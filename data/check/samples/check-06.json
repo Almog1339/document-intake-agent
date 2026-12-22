@@ -1,0 +1,65 @@
+{
+  "id": "check-06",
+  "file": "check-06.pdf",
+  "case": "torn",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-11759",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-24",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-24",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "2905.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "522.90",
+      "status": "read"
+    },
+    "total": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "po_number": {
+      "value": "PO-93391",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Black toner cartridge",
+          "quantity": "7",
+          "unit_price": "415.00",
+          "line_total": "2905.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.1",
+  "applicable_sections": [
+    "AP-10 §10.1"
+  ],
+  "note": null
+}
