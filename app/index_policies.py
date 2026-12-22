@@ -1,6 +1,6 @@
 """Embed the policy sections and store them in Postgres. Unchanged sections are skipped.
 
-Run: uv run --env-file .env python -m scripts.index_policies
+Run: uv run --env-file .env python -m app.index_policies
 """
 
 import os
@@ -19,6 +19,7 @@ def main() -> None:
     sections = load_sections(POLICIES)
     client = create_client()
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
         embedded = index_sections(conn, client, sections)
     print(f"{len(sections)} sections in the index, {embedded} embedded now")
 

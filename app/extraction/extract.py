@@ -202,10 +202,28 @@ def _checked(name: str, raw: RawField, text: str) -> dict:
             value = date.fromisoformat(value)
         except ValueError:
             return _unreadable(confidence, "not a valid date")
+        if not _same_date(value, raw.source_text):
+            return _unreadable(confidence, "the date does not match its source text")
     elif name != "currency" and _squeeze(value) != _squeeze(raw.source_text):
         # A currency may be printed as a sign, so its code can differ from the source text.
         return _unreadable(confidence, "the value does not match its source text")
+    elif name == "supplier_id" and not re.fullmatch(r"\d{9}", _squeeze(value)):
+        # A torn number can look complete to every reading, but not to its format.
+        return _unreadable(confidence, "a supplier ID has 9 digits")
     return {"value": value, "status": "read", "confidence": confidence}
+
+
+def _same_date(value: date, printed: str) -> bool:
+    """Whether a date printed as numbers only, day or year first, is this value."""
+    parts = re.fullmatch(r"(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})", _squeeze(printed))
+    if not parts:
+        return True  # shortcut: month names are not checked, add them if one is ever misread
+    year, month, day = parts.groups() if len(parts[1]) == 4 else reversed(parts.groups())
+    return (value.year % 10 ** len(year), value.month, value.day) == (
+        int(year),
+        int(month),
+        int(day),
+    )
 
 
 def _checked_lines(raw: RawLineItems, text: str) -> dict:

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Start Postgres with pgvector
+        run: docker compose up -d --wait db
+      # The model's answers are replaced in tests, so no API key is needed or stored here.
+      - run: uv run pytest
+      - name: The image builds and the service answers
+        run: |
+          docker compose up -d --build --wait
+          curl --fail --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8000/health

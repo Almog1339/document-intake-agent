@@ -59,6 +59,8 @@ def main() -> None:
     write(library / "boxes.json", field_boxes())
     for result in extraction["results"]:
         export_document(result["id"], public)
+    # One example page of the hard set: the total is torn.
+    export_document("hard-17", public, ROOT / "data/hard/samples")
 
 
 def recorded_runs(extraction, decision, retrieval, registers: Registers) -> dict:
@@ -135,6 +137,35 @@ def evaluation(extraction, decision, retrieval) -> dict:
         "fields_per_invoice": len(Invoice.model_fields),
         "median_extraction_seconds": extraction["summary"]["median_seconds"],
         "rows": rows,
+        "hard": hard_set(),
+    }
+
+
+def hard_set() -> dict:
+    """The harder pages: before the second look at scans, the same code again, and with it."""
+
+    def run(name):
+        return json.loads((RESULTS / f"{name}.json").read_text())
+
+    suffix = "gemini-3.5-flash-lite-medium"
+    names = (f"hard-before-{suffix}", f"hard-repeat-{suffix}", f"hard-{suffix}")
+    latest = run(names[-1])["results"]
+    return {
+        "runs": [
+            {
+                "correct": s["decisions"]["correct"],
+                "cautious": s["decisions"]["cautious"],
+                "wrong": s["decisions"]["wrong"],
+                "wrong_approvals": len(s["wrong_approvals"]),
+                "invented": s["invented_values"],
+            }
+            for s in (run(name)["summary"] for name in names)
+        ],
+        "rows": [
+            {key: r[key] for key in ("id", "case", "scanned", "expected", "decision", "verdict")}
+            for r in latest
+        ],
+        "second_look": run("second-look-gemini-3.5-flash-lite")["summary"],
     }
 
 
@@ -231,9 +262,9 @@ def field_boxes() -> dict:
     return boxes
 
 
-def export_document(sample: str, public: Path) -> None:
-    shutil.copy(ROOT / f"data/samples/{sample}.pdf", public)
-    with pypdfium2.PdfDocument(ROOT / f"data/samples/{sample}.pdf") as pdf:
+def export_document(sample: str, public: Path, folder: Path = ROOT / "data/samples") -> None:
+    shutil.copy(folder / f"{sample}.pdf", public)
+    with pypdfium2.PdfDocument(folder / f"{sample}.pdf") as pdf:
         page = pdf[0].render(scale=2).to_pil().convert("RGB")
     # Without the margins and the empty lower half, the text stays legible at a small size.
     crop = page.crop(CROP)

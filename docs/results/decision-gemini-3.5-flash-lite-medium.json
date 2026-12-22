@@ -1,5 +1,5 @@
 {
-  "key": "f61b7748ea57af5b",
+  "key": "4863e7031ffe5e0c",
   "model": "gemini-3.5-flash-lite",
   "thinking": "MEDIUM",
   "summary": {
@@ -13,15 +13,15 @@
     "section_correct": "50/50",
     "citations_valid": "49/49",
     "human_review": "21/50",
-    "median_seconds": 19.715,
-    "mean_cost_usd": 0.0017
+    "median_seconds": 5.48,
+    "mean_cost_usd": 0.00195
   },
   "results": [
     {
       "id": "invoice-001",
       "case": "items_reworded",
       "dev": false,
-      "seconds": 3.06,
+      "seconds": 3.73,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -38,24 +38,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed items (workstations, hubs, and imaging/onboarding) match the purchase order for laptops, docking stations, and setup, all amounts and VAT are correct, and the total is under ILS 50,000.00.",
+      "reason": "The supplier is active, the billed items match the purchase order for laptops, docking stations and setup, all amounts and calculations are correct, and the total is below ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed items (workstations, hubs, and imaging/onboarding) match the purchase order for laptops, docking stations, and setup, all amounts and VAT are correct, and the total is under ILS 50,000.00.",
+        "reason": "The supplier is active, the billed items match the purchase order for laptops, docking stations and setup, all amounts and calculations are correct, and the total is below ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1345,
-      "output_tokens": 801
+      "output_tokens": 983
     },
     {
       "id": "invoice-002",
       "case": "wrong_vat",
       "dev": false,
-      "seconds": 9.55,
+      "seconds": 6.68,
       "expected": "reject",
       "expected_sections": [
         "AP-05 §5.1"
@@ -72,24 +72,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The VAT amount of 2,752.00 is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00, requiring rejection.",
+      "reason": "The invoice is in ILS and the VAT amount of 2,752.00 differs from 18 percent of the subtotal (which should be 2,476.80) by more than ILS 1.00.",
       "section_id": "AP-05 §5.1",
       "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
       "answer": {
-        "reason": "The VAT amount of 2,752.00 is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00, requiring rejection.",
+        "reason": "The invoice is in ILS and the VAT amount of 2,752.00 differs from 18 percent of the subtotal (which should be 2,476.80) by more than ILS 1.00.",
         "section_id": "AP-05 §5.1",
         "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1237,
-      "output_tokens": 646
+      "output_tokens": 127
     },
     {
       "id": "invoice-003",
       "case": "unknown_supplier",
       "dev": false,
-      "seconds": 41.6,
+      "seconds": 6.49,
       "expected": "human_review",
       "expected_sections": [
         "AP-03 §3.1"
@@ -106,24 +106,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The supplier ID does not appear in the supplier register, which requires the invoice to be sent to human review for verification.",
+      "reason": "The supplier ID is not found in the supplier register, so the invoice must be sent to human review for supplier verification.",
       "section_id": "AP-03 §3.1",
       "quote": "An invoice from a supplier whose supplier ID does not appear in the supplier register must be sent to human review so that the supplier can be verified.",
       "answer": {
-        "reason": "The supplier ID does not appear in the supplier register, which requires the invoice to be sent to human review for verification.",
+        "reason": "The supplier ID is not found in the supplier register, so the invoice must be sent to human review for supplier verification.",
         "section_id": "AP-03 §3.1",
         "quote": "An invoice from a supplier whose supplier ID does not appear in the supplier register must be sent to human review so that the supplier can be verified.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1160,
-      "output_tokens": 298
+      "output_tokens": 306
     },
     {
       "id": "invoice-004",
       "case": "scan_field_lost_wrong_vat",
       "dev": true,
-      "seconds": 85.09,
+      "seconds": 8.23,
       "expected": "human_review",
       "expected_sections": [
         "AP-10 §10.1"
@@ -140,24 +140,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice number is unreadable, which triggers a human review according to the policy for unreadable key fields.",
+      "reason": "The invoice number is unreadable, and unreadable key fields take precedence over other checks and require human review.",
       "section_id": "AP-10 §10.1",
       "quote": "When one or two key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review with those fields marked.",
       "answer": {
-        "reason": "The invoice number is unreadable, which triggers a human review according to the policy for unreadable key fields.",
+        "reason": "The invoice number is unreadable, and unreadable key fields take precedence over other checks and require human review.",
         "section_id": "AP-10 §10.1",
         "quote": "When one or two key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review with those fields marked.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1238,
-      "output_tokens": 100
+      "output_tokens": 660
     },
     {
       "id": "invoice-005",
       "case": "due_before_invoice",
       "dev": false,
-      "seconds": 10.52,
+      "seconds": 7.15,
       "expected": "human_review",
       "expected_sections": [
         "AP-06 §6.3"
@@ -174,24 +174,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice due date is earlier than its invoice date, which triggers a human review per policy section AP-06 §6.3.",
+      "reason": "The due date is earlier than the invoice date, creating a contradiction that requires human review.",
       "section_id": "AP-06 §6.3",
       "quote": "When the due date on an invoice is earlier than its invoice date, the dates contradict each other and the invoice must be sent to human review.",
       "answer": {
-        "reason": "The invoice due date is earlier than its invoice date, which triggers a human review per policy section AP-06 §6.3.",
+        "reason": "The due date is earlier than the invoice date, creating a contradiction that requires human review.",
         "section_id": "AP-06 §6.3",
         "quote": "When the due date on an invoice is earlier than its invoice date, the dates contradict each other and the invoice must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1136,
-      "output_tokens": 99
+      "output_tokens": 686
     },
     {
       "id": "invoice-006",
       "case": "clean",
       "dev": false,
-      "seconds": 142.94,
+      "seconds": 6.47,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -208,24 +208,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed items match the open purchase order, the calculations and VAT are correct, and the total is under ILS 50,000.00.",
+      "reason": "All conditions for automatic approval are met: the supplier is active, the billed items match the purchase order, the calculations and VAT are correct, and the total is under ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed items match the open purchase order, the calculations and VAT are correct, and the total is under ILS 50,000.00.",
+        "reason": "All conditions for automatic approval are met: the supplier is active, the billed items match the purchase order, the calculations and VAT are correct, and the total is under ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1284,
-      "output_tokens": 811
+      "output_tokens": 881
     },
     {
       "id": "invoice-007",
       "case": "small_purchase_no_po",
       "dev": false,
-      "seconds": 43.48,
+      "seconds": 85.06,
       "expected": "approve",
       "expected_sections": [
         "AP-04 §4.2"
@@ -242,24 +242,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The invoice is in ILS from an active supplier with a total of ILS 873.20 (which is under the ILS 1,500.00 limit) and lacks a purchase order number, while all amounts and the VAT are correct.",
+      "reason": "The invoice is in ILS from an active supplier with a total of ILS 873.20 (under ILS 1,500.00), lacks a purchase order number, and has correct amounts and VAT.",
       "section_id": "AP-04 §4.2",
       "quote": "An invoice in ILS from an active supplier with a total of ILS 1,500.00 or less including VAT may be approved without a purchase order number, provided the amounts and VAT are correct.",
       "answer": {
-        "reason": "The invoice is in ILS from an active supplier with a total of ILS 873.20 (which is under the ILS 1,500.00 limit) and lacks a purchase order number, while all amounts and the VAT are correct.",
+        "reason": "The invoice is in ILS from an active supplier with a total of ILS 873.20 (under ILS 1,500.00), lacks a purchase order number, and has correct amounts and VAT.",
         "section_id": "AP-04 §4.2",
         "quote": "An invoice in ILS from an active supplier with a total of ILS 1,500.00 or less including VAT may be approved without a purchase order number, provided the amounts and VAT are correct.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1246,
-      "output_tokens": 691
+      "output_tokens": 617
     },
     {
       "id": "invoice-008",
       "case": "items_not_on_po",
       "dev": true,
-      "seconds": 19.63,
+      "seconds": 5.49,
       "expected": "human_review",
       "expected_sections": [
         "AP-04 §4.5"
@@ -276,24 +276,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The purchase order covers office stationery and printer supplies, but the invoice includes an espresso machine which is not covered by the purchase order.",
+      "reason": "The purchase order covers office stationery and printer supplies, but the invoice includes an espresso machine which is not covered by the order.",
       "section_id": "AP-04 §4.5",
       "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
       "answer": {
-        "reason": "The purchase order covers office stationery and printer supplies, but the invoice includes an espresso machine which is not covered by the purchase order.",
+        "reason": "The purchase order covers office stationery and printer supplies, but the invoice includes an espresso machine which is not covered by the order.",
         "section_id": "AP-04 §4.5",
         "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1365,
-      "output_tokens": 630
+      "output_tokens": 855
     },
     {
       "id": "invoice-009",
       "case": "zero_vat",
       "dev": false,
-      "seconds": 85.57,
+      "seconds": 13.3,
       "expected": "human_review",
       "expected_sections": [
         "AP-05 §5.3"
@@ -310,24 +310,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice is in ILS with a VAT amount of zero, which requires human review to confirm the supplier's exemption.",
+      "reason": "The invoice is in ILS and shows a VAT amount of zero, which requires human review to confirm the supplier's tax exemption.",
       "section_id": "AP-05 §5.3",
       "quote": "An invoice in ILS that shows a VAT amount of zero must be sent to human review so that the supplier's exemption can be confirmed.",
       "answer": {
-        "reason": "The invoice is in ILS with a VAT amount of zero, which requires human review to confirm the supplier's exemption.",
+        "reason": "The invoice is in ILS and shows a VAT amount of zero, which requires human review to confirm the supplier's tax exemption.",
         "section_id": "AP-05 §5.3",
         "quote": "An invoice in ILS that shows a VAT amount of zero must be sent to human review so that the supplier's exemption can be confirmed.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1205,
-      "output_tokens": 718
+      "output_tokens": 1175
     },
     {
       "id": "invoice-010",
       "case": "po_closed",
       "dev": false,
-      "seconds": 1.62,
+      "seconds": 4.69,
       "expected": "human_review",
       "expected_sections": [
         "AP-04 §4.3"
@@ -344,24 +344,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The purchase order is closed, which requires the invoice to be sent to human review.",
+      "reason": "The invoice must be sent to human review because the purchase order is closed.",
       "section_id": "AP-04 §4.3",
       "quote": "When the purchase order number on the invoice is not in the purchase order register, is closed, or was issued to a different supplier, the invoice must be sent to human review.",
       "answer": {
-        "reason": "The purchase order is closed, which requires the invoice to be sent to human review.",
+        "reason": "The invoice must be sent to human review because the purchase order is closed.",
         "section_id": "AP-04 §4.3",
         "quote": "When the purchase order number on the invoice is not in the purchase order register, is closed, or was issued to a different supplier, the invoice must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1135,
-      "output_tokens": 95
+      "output_tokens": 869
     },
     {
       "id": "invoice-011",
       "case": "future_date",
       "dev": false,
-      "seconds": 143.99,
+      "seconds": 7.14,
       "expected": "reject",
       "expected_sections": [
         "AP-06 §6.2"
@@ -378,24 +378,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice date is later than the processing date, which requires rejection.",
+      "reason": "The invoice date is later than the processing date, so it must be rejected per policy AP-06 §6.2.",
       "section_id": "AP-06 §6.2",
       "quote": "An invoice with an invoice date later than the processing date must be rejected and returned to the supplier.",
       "answer": {
-        "reason": "The invoice date is later than the processing date, which requires rejection.",
+        "reason": "The invoice date is later than the processing date, so it must be rejected per policy AP-06 §6.2.",
         "section_id": "AP-06 §6.2",
         "quote": "An invoice with an invoice date later than the processing date must be rejected and returned to the supplier.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1139,
-      "output_tokens": 464
+      "output_tokens": 280
     },
     {
       "id": "invoice-012",
       "case": "exceeds_po",
       "dev": true,
-      "seconds": 2.34,
+      "seconds": 16.48,
       "expected": "human_review",
       "expected_sections": [
         "AP-04 §4.4"
@@ -412,24 +412,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice total exceeds the remaining amount on the purchase order by more than 2 percent, which requires human review by the buyer.",
+      "reason": "The invoice total exceeds the remaining amount on the purchase order by more than 2 percent, requiring human review by the buyer who issued the order.",
       "section_id": "AP-04 §4.4",
       "quote": "When the invoice total is more than 2 percent above the remaining amount on the purchase order, the invoice must be sent to human review by the buyer who issued the order.",
       "answer": {
-        "reason": "The invoice total exceeds the remaining amount on the purchase order by more than 2 percent, which requires human review by the buyer.",
+        "reason": "The invoice total exceeds the remaining amount on the purchase order by more than 2 percent, requiring human review by the buyer who issued the order.",
         "section_id": "AP-04 §4.4",
         "quote": "When the invoice total is more than 2 percent above the remaining amount on the purchase order, the invoice must be sent to human review by the buyer who issued the order.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1217,
-      "output_tokens": 504
+      "output_tokens": 443
     },
     {
       "id": "invoice-013",
       "case": "old_invoice",
       "dev": false,
-      "seconds": 9.26,
+      "seconds": 4.77,
       "expected": "human_review",
       "expected_sections": [
         "AP-06 §6.1"
@@ -446,24 +446,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice is dated more than 180 days before the processing date, requiring human review to confirm the expense status.",
+      "reason": "The invoice is dated more than 180 days before the processing date, which requires human review.",
       "section_id": "AP-06 §6.1",
       "quote": "An invoice dated more than 180 days before the processing date must be sent to human review to confirm that the expense was not already settled or closed in an earlier period.",
       "answer": {
-        "reason": "The invoice is dated more than 180 days before the processing date, requiring human review to confirm the expense status.",
+        "reason": "The invoice is dated more than 180 days before the processing date, which requires human review.",
         "section_id": "AP-06 §6.1",
         "quote": "An invoice dated more than 180 days before the processing date must be sent to human review to confirm that the expense was not already settled or closed in an earlier period.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1168,
-      "output_tokens": 103
+      "output_tokens": 360
     },
     {
       "id": "invoice-014",
       "case": "far_over_limit",
       "dev": false,
-      "seconds": 9.82,
+      "seconds": 4.9,
       "expected": "human_review",
       "expected_sections": [
         "AP-02 §2.2"
@@ -480,24 +480,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice total of ILS 301,490.00 exceeds ILS 250,000.00, requiring chief financial officer approval and human review.",
+      "reason": "Because the invoice total exceeds ILS 250,000.00, it requires review and approval by the chief financial officer.",
       "section_id": "AP-02 §2.2",
       "quote": "An invoice with a total above ILS 250,000.00 including VAT requires approval by the chief financial officer and must be sent to human review.",
       "answer": {
-        "reason": "The invoice total of ILS 301,490.00 exceeds ILS 250,000.00, requiring chief financial officer approval and human review.",
+        "reason": "Because the invoice total exceeds ILS 250,000.00, it requires review and approval by the chief financial officer.",
         "section_id": "AP-02 §2.2",
         "quote": "An invoice with a total above ILS 250,000.00 including VAT requires approval by the chief financial officer and must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1297,
-      "output_tokens": 562
+      "output_tokens": 467
     },
     {
       "id": "invoice-015",
       "case": "invoice_number_absent",
       "dev": false,
-      "seconds": 10.06,
+      "seconds": 5.05,
       "expected": "reject",
       "expected_sections": [
         "AP-09 §9.1"
@@ -514,24 +514,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice is missing an invoice number, which is a mandatory detail, requiring its rejection under policy.",
+      "reason": "The invoice lacks a mandatory invoice number, which requires rejection under policy AP-09 §9.1.",
       "section_id": "AP-09 §9.1",
       "quote": "An invoice that does not show a supplier ID, an invoice number, an invoice date or a total must be rejected and returned to the supplier for completion.",
       "answer": {
-        "reason": "The invoice is missing an invoice number, which is a mandatory detail, requiring its rejection under policy.",
+        "reason": "The invoice lacks a mandatory invoice number, which requires rejection under policy AP-09 §9.1.",
         "section_id": "AP-09 §9.1",
         "quote": "An invoice that does not show a supplier ID, an invoice number, an invoice date or a total must be rejected and returned to the supplier for completion.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1174,
-      "output_tokens": 298
+      "output_tokens": 325
     },
     {
       "id": "invoice-016",
       "case": "missing_po",
       "dev": true,
-      "seconds": 26.94,
+      "seconds": 5.04,
       "expected": "reject",
       "expected_sections": [
         "AP-04 §4.1"
@@ -548,24 +548,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice is in ILS, has a total above ILS 1,500.00, and does not show a purchase order number, requiring it to be rejected.",
+      "reason": "The invoice total is above ILS 1,500.00 and it does not show a purchase order number, requiring rejection under policy AP-04 §4.1.",
       "section_id": "AP-04 §4.1",
       "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
       "answer": {
-        "reason": "The invoice is in ILS, has a total above ILS 1,500.00, and does not show a purchase order number, requiring it to be rejected.",
+        "reason": "The invoice total is above ILS 1,500.00 and it does not show a purchase order number, requiring rejection under policy AP-04 §4.1.",
         "section_id": "AP-04 §4.1",
         "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1246,
-      "output_tokens": 122
+      "output_tokens": 362
     },
     {
       "id": "invoice-017",
       "case": "clean",
       "dev": false,
-      "seconds": 4.9,
+      "seconds": 5.47,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -582,24 +582,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, all billed items are covered by the purchase order for office stationery and printer supplies, the calculations are correct, and the total is well under the ILS 50,000.00 limit.",
+      "reason": "The supplier is active, all billed items match the purchase order for office stationery and printer supplies, the amounts and VAT are correct, and the total is under ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, all billed items are covered by the purchase order for office stationery and printer supplies, the calculations are correct, and the total is well under the ILS 50,000.00 limit.",
+        "reason": "The supplier is active, all billed items match the purchase order for office stationery and printer supplies, the amounts and VAT are correct, and the total is under ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1339,
-      "output_tokens": 870
+      "output_tokens": 754
     },
     {
       "id": "invoice-018",
       "case": "clean",
       "dev": false,
-      "seconds": 85.71,
+      "seconds": 5.38,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -616,24 +616,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed office cleaning service matches the purchase order, all amounts and VAT are correct, and the total is under ILS 50,000.00.",
+      "reason": "The supplier is active, the billed item matches the open purchase order, the amounts and VAT are correct, and the total is below the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed office cleaning service matches the purchase order, all amounts and VAT are correct, and the total is under ILS 50,000.00.",
+        "reason": "The supplier is active, the billed item matches the open purchase order, the amounts and VAT are correct, and the total is below the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1232,
-      "output_tokens": 1069
+      "output_tokens": 595
     },
     {
       "id": "invoice-019",
       "case": "advance_payment",
       "dev": false,
-      "seconds": 3.0,
+      "seconds": 15.11,
       "expected": "human_review",
       "expected_sections": [],
       "correct": true,
@@ -648,24 +648,24 @@
       ],
       "citation_valid": false,
       "decision": "human_review",
-      "reason": "The invoice is for an advance payment before delivery, but the policy for automatic approval strictly applies to delivered goods or services, leaving this case uncovered.",
+      "reason": "The invoice is for an advance payment before delivery, whereas the automatic approval policy applies specifically to invoices for delivered goods or services. Since no policy section covers advance payments for undelivered goods, the invoice requires human review.",
       "section_id": null,
       "quote": null,
       "answer": {
-        "reason": "The invoice is for an advance payment before delivery, but the policy for automatic approval strictly applies to delivered goods or services, leaving this case uncovered.",
+        "reason": "The invoice is for an advance payment before delivery, whereas the automatic approval policy applies specifically to invoices for delivered goods or services. Since no policy section covers advance payments for undelivered goods, the invoice requires human review.",
         "section_id": null,
         "quote": null,
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1237,
-      "output_tokens": 775
+      "output_tokens": 1047
     },
     {
       "id": "invoice-020",
       "case": "scan_legible",
       "dev": true,
-      "seconds": 2.85,
+      "seconds": 5.16,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -682,24 +682,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "All conditions for automatic approval are met, as the supplier is active, the items match the purchase order, the calculations are correct, and the total is within the limit.",
+      "reason": "The supplier is active, the billed items match the purchase order coverage for desks and chairs, all amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "All conditions for automatic approval are met, as the supplier is active, the items match the purchase order, the calculations are correct, and the total is within the limit.",
+        "reason": "The supplier is active, the billed items match the purchase order coverage for desks and chairs, all amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1283,
-      "output_tokens": 713
+      "output_tokens": 806
     },
     {
       "id": "invoice-021",
       "case": "credit_note",
       "dev": false,
-      "seconds": 90.35,
+      "seconds": 3.94,
       "expected": "human_review",
       "expected_sections": [
         "AP-09 §9.2"
@@ -716,24 +716,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice has a negative total of ILS -1958.80, which means it must be treated as a credit note and sent to human review.",
+      "reason": "The invoice has a negative total of ILS -1958.80, so it is treated as a credit note and must be sent to human review.",
       "section_id": "AP-09 §9.2",
       "quote": "A document with a total of zero or a negative total is treated as a credit note and must be sent to human review.",
       "answer": {
-        "reason": "The invoice has a negative total of ILS -1958.80, which means it must be treated as a credit note and sent to human review.",
+        "reason": "The invoice has a negative total of ILS -1958.80, so it is treated as a credit note and must be sent to human review.",
         "section_id": "AP-09 §9.2",
         "quote": "A document with a total of zero or a negative total is treated as a credit note and must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1153,
-      "output_tokens": 270
+      "output_tokens": 309
     },
     {
       "id": "invoice-022",
       "case": "clean",
       "dev": false,
-      "seconds": 120.94,
+      "seconds": 45.22,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -750,24 +750,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The invoice is from an active supplier, the line items for pallet delivery and storage match the purchase order covering domestic freight and pallet storage, the calculations are correct, and the total is below ILS 50,000.00.",
+      "reason": "The supplier is active, the billed items match the open purchase order for domestic freight and pallet storage, the calculations are correct, and the total is well under ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The invoice is from an active supplier, the line items for pallet delivery and storage match the purchase order covering domestic freight and pallet storage, the calculations are correct, and the total is below ILS 50,000.00.",
+        "reason": "The supplier is active, the billed items match the open purchase order for domestic freight and pallet storage, the calculations are correct, and the total is well under ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1290,
-      "output_tokens": 143
+      "output_tokens": 795
     },
     {
       "id": "invoice-023",
       "case": "foreign_currency",
       "dev": false,
-      "seconds": 47.75,
+      "seconds": 152.09,
       "expected": "human_review",
       "expected_sections": [
         "AP-07 §7.1"
@@ -784,24 +784,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice is in EUR, so it must be sent to human review by the treasury team according to the foreign currency policy.",
+      "reason": "The invoice is billed in EUR, so it must be sent to human review by the treasury team regardless of its amount.",
       "section_id": "AP-07 §7.1",
       "quote": "An invoice in USD, EUR or GBP must be sent to human review by the treasury team, whatever its amount. The system must not convert the amount to ILS or apply ILS approval limits to it.",
       "answer": {
-        "reason": "The invoice is in EUR, so it must be sent to human review by the treasury team according to the foreign currency policy.",
+        "reason": "The invoice is billed in EUR, so it must be sent to human review by the treasury team regardless of its amount.",
         "section_id": "AP-07 §7.1",
         "quote": "An invoice in USD, EUR or GBP must be sent to human review by the treasury team, whatever its amount. The system must not convert the amount to ILS or apply ILS approval limits to it.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1216,
-      "output_tokens": 488
+      "output_tokens": 575
     },
     {
       "id": "invoice-024",
       "case": "unknown_supplier",
       "dev": true,
-      "seconds": 41.82,
+      "seconds": 37.44,
       "expected": "human_review",
       "expected_sections": [
         "AP-03 §3.1"
@@ -818,24 +818,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The supplier ID does not appear in the supplier register, which requires the invoice to be sent to human review.",
+      "reason": "The supplier ID does not appear in the supplier register, so the invoice must be sent to human review to verify the supplier.",
       "section_id": "AP-03 §3.1",
       "quote": "An invoice from a supplier whose supplier ID does not appear in the supplier register must be sent to human review so that the supplier can be verified.",
       "answer": {
-        "reason": "The supplier ID does not appear in the supplier register, which requires the invoice to be sent to human review.",
+        "reason": "The supplier ID does not appear in the supplier register, so the invoice must be sent to human review to verify the supplier.",
         "section_id": "AP-03 §3.1",
         "quote": "An invoice from a supplier whose supplier ID does not appear in the supplier register must be sent to human review so that the supplier can be verified.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1159,
-      "output_tokens": 93
+      "output_tokens": 566
     },
     {
       "id": "invoice-025",
       "case": "arithmetic_error",
       "dev": false,
-      "seconds": 1.57,
+      "seconds": 3.18,
       "expected": "reject",
       "expected_sections": [
         "AP-05 §5.2"
@@ -852,24 +852,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice subtotal plus VAT differs from the total by 270.00, which exceeds the ILS 1.00 tolerance for ILS invoices.",
+      "reason": "The invoice must be rejected because the subtotal plus VAT differs from the total by 270.00 ILS, which is more than the allowed 1.00 ILS limit.",
       "section_id": "AP-05 §5.2",
       "quote": "An invoice in ILS must be rejected when the subtotal plus VAT differs from the total by more than ILS 1.00, or when the line items differ from the subtotal by more than ILS 1.00.",
       "answer": {
-        "reason": "The invoice subtotal plus VAT differs from the total by 270.00, which exceeds the ILS 1.00 tolerance for ILS invoices.",
+        "reason": "The invoice must be rejected because the subtotal plus VAT differs from the total by 270.00 ILS, which is more than the allowed 1.00 ILS limit.",
         "section_id": "AP-05 §5.2",
         "quote": "An invoice in ILS must be rejected when the subtotal plus VAT differs from the total by more than ILS 1.00, or when the line items differ from the subtotal by more than ILS 1.00.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1287,
-      "output_tokens": 125
+      "output_tokens": 131
     },
     {
       "id": "invoice-026",
       "case": "supplier_name_mismatch",
       "dev": false,
-      "seconds": 88.83,
+      "seconds": 3.52,
       "expected": "human_review",
       "expected_sections": [
         "AP-03 §3.3"
@@ -886,24 +886,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The supplier name on the invoice (Ravensmere Holdings Ltd.) does not match the registered supplier name (Thistledown Security Ltd.) and appears to belong to a different entity, requiring human review.",
+      "reason": "The invoice supplier name Ravensmere Holdings Ltd. is different from the registered supplier name Thistledown Security Ltd., requiring human review for possible impersonation.",
       "section_id": "AP-03 §3.3",
       "quote": "When the supplier ID is registered but the supplier name on the invoice belongs to a different entity, the invoice must be sent to human review as a possible impersonation.",
       "answer": {
-        "reason": "The supplier name on the invoice (Ravensmere Holdings Ltd.) does not match the registered supplier name (Thistledown Security Ltd.) and appears to belong to a different entity, requiring human review.",
+        "reason": "The invoice supplier name Ravensmere Holdings Ltd. is different from the registered supplier name Thistledown Security Ltd., requiring human review for possible impersonation.",
         "section_id": "AP-03 §3.3",
         "quote": "When the supplier ID is registered but the supplier name on the invoice belongs to a different entity, the invoice must be sent to human review as a possible impersonation.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1231,
-      "output_tokens": 882
+      "output_tokens": 892
     },
     {
       "id": "invoice-027",
       "case": "blocked_supplier",
       "dev": false,
-      "seconds": 41.06,
+      "seconds": 4.74,
       "expected": "reject",
       "expected_sections": [
         "AP-03 §3.2"
@@ -920,24 +920,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The supplier's status in the supplier register is blocked, requiring the invoice to be rejected under policy AP-03 §3.2.",
+      "reason": "The supplier's status in the supplier register is blocked, which requires the invoice to be rejected per policy AP-03 §3.2.",
       "section_id": "AP-03 §3.2",
       "quote": "An invoice from a supplier whose status in the supplier register is blocked must be rejected.",
       "answer": {
-        "reason": "The supplier's status in the supplier register is blocked, requiring the invoice to be rejected under policy AP-03 §3.2.",
+        "reason": "The supplier's status in the supplier register is blocked, which requires the invoice to be rejected per policy AP-03 §3.2.",
         "section_id": "AP-03 §3.2",
         "quote": "An invoice from a supplier whose status in the supplier register is blocked must be rejected.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1130,
-      "output_tokens": 483
+      "output_tokens": 356
     },
     {
       "id": "invoice-028",
       "case": "amount_just_below_limit",
       "dev": true,
-      "seconds": 2.65,
+      "seconds": 5.11,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -954,24 +954,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed laptops match the purchase order, all amounts and the VAT are correct, and the total is under ILS 50,000.00.",
+      "reason": "The supplier is active, the billed laptop computers match the purchase order, all amounts and VAT are correct, and the total of ILS 49,973.00 is under the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed laptops match the purchase order, all amounts and the VAT are correct, and the total is under ILS 50,000.00.",
+        "reason": "The supplier is active, the billed laptop computers match the purchase order, all amounts and VAT are correct, and the total of ILS 49,973.00 is under the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1229,
-      "output_tokens": 827
+      "output_tokens": 756
     },
     {
       "id": "invoice-029",
       "case": "suspected_duplicate",
       "dev": false,
-      "seconds": 46.28,
+      "seconds": 5.33,
       "expected": "human_review",
       "expected_sections": [
         "AP-08 §8.2"
@@ -988,24 +988,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice history contains another invoice from the same supplier with the same total and an invoice date within 7 days, which requires human review for a suspected duplicate under section AP-08 §8.2.",
+      "reason": "The invoice history contains an invoice from the same supplier with a different number, the same total, and an invoice date within 7 days, triggering a suspected duplicate review.",
       "section_id": "AP-08 §8.2",
       "quote": "An invoice with a new invoice number must be sent to human review when the same supplier already has an invoice in the invoice history with the same total and an invoice date no more than 7 days apart.",
       "answer": {
-        "reason": "The invoice history contains another invoice from the same supplier with the same total and an invoice date within 7 days, which requires human review for a suspected duplicate under section AP-08 §8.2.",
+        "reason": "The invoice history contains an invoice from the same supplier with a different number, the same total, and an invoice date within 7 days, triggering a suspected duplicate review.",
         "section_id": "AP-08 §8.2",
         "quote": "An invoice with a new invoice number must be sent to human review when the same supplier already has an invoice in the invoice history with the same total and an invoice date no more than 7 days apart.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1175,
-      "output_tokens": 125
+      "output_tokens": 641
     },
     {
       "id": "invoice-030",
       "case": "overdue",
       "dev": false,
-      "seconds": 1.51,
+      "seconds": 5.85,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1022,24 +1022,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The line item is for pallet delivery, which is covered by the purchase order's description of domestic freight, and all automatic approval conditions are met including an elapsed due date.",
+      "reason": "The supplier is active, the pallet delivery matches the domestic freight purchase order, the amounts and VAT are correct, and the total is below the ILS 50,000.00 limit even though the due date has passed.",
       "section_id": "AP-01 §1.1",
-      "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
+      "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT. An invoice whose due date has already passed may still be approved under this section if all other conditions are met.",
       "answer": {
-        "reason": "The line item is for pallet delivery, which is covered by the purchase order's description of domestic freight, and all automatic approval conditions are met including an elapsed due date.",
+        "reason": "The supplier is active, the pallet delivery matches the domestic freight purchase order, the amounts and VAT are correct, and the total is below the ILS 50,000.00 limit even though the due date has passed.",
         "section_id": "AP-01 §1.1",
-        "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
+        "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT. An invoice whose due date has already passed may still be approved under this section if all other conditions are met.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1232,
-      "output_tokens": 128
+      "output_tokens": 871
     },
     {
       "id": "invoice-031",
       "case": "supplier_name_abbreviated",
       "dev": false,
-      "seconds": 89.58,
+      "seconds": 4.83,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1056,24 +1056,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed items are covered by the purchase order, the amounts and VAT are correct, and the total is within the allowed limit. The abbreviation 'Ind.' and the suffix 'Limited' match the registered company name.",
+      "reason": "The supplier is active, the billed bearings and drive belts are covered by the purchase order, the name difference is only an abbreviation and legal suffix, the amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed items are covered by the purchase order, the amounts and VAT are correct, and the total is within the allowed limit. The abbreviation 'Ind.' and the suffix 'Limited' match the registered company name.",
+        "reason": "The supplier is active, the billed bearings and drive belts are covered by the purchase order, the name difference is only an abbreviation and legal suffix, the amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1298,
-      "output_tokens": 849
+      "output_tokens": 814
     },
     {
       "id": "invoice-032",
       "case": "amount_exactly_at_limit",
       "dev": true,
-      "seconds": 8.86,
+      "seconds": 7.42,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1090,24 +1090,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed item (main distribution board replacement) is covered by the open purchase order, the amounts and VAT are correct, and the total is exactly ILS 50,000.00, meeting all conditions for automatic approval.",
+      "reason": "The supplier is active, the billed item for the main distribution board replacement matches the purchase order scope for switchboards, all amounts and VAT are correct, and the total does not exceed ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed item (main distribution board replacement) is covered by the open purchase order, the amounts and VAT are correct, and the total is exactly ILS 50,000.00, meeting all conditions for automatic approval.",
+        "reason": "The supplier is active, the billed item for the main distribution board replacement matches the purchase order scope for switchboards, all amounts and VAT are correct, and the total does not exceed ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1234,
-      "output_tokens": 759
+      "output_tokens": 845
     },
     {
       "id": "invoice-033",
       "case": "wrong_vat",
       "dev": false,
-      "seconds": 9.87,
+      "seconds": 3.04,
       "expected": "reject",
       "expected_sections": [
         "AP-05 §5.1"
@@ -1124,24 +1124,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The VAT amount charged on the invoice is 1,101.60, which differs from 18 percent of the subtotal (1,166.40) by more than ILS 1.00.",
+      "reason": "The VAT amount charged on the invoice is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00, requiring rejection under AP-05 §5.1.",
       "section_id": "AP-05 §5.1",
       "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
       "answer": {
-        "reason": "The VAT amount charged on the invoice is 1,101.60, which differs from 18 percent of the subtotal (1,166.40) by more than ILS 1.00.",
+        "reason": "The VAT amount charged on the invoice is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00, requiring rejection under AP-05 §5.1.",
         "section_id": "AP-05 §5.1",
         "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1236,
-      "output_tokens": 992
+      "output_tokens": 785
     },
     {
       "id": "invoice-034",
       "case": "scan_mostly_lost",
       "dev": false,
-      "seconds": 1.75,
+      "seconds": 6.1,
       "expected": "human_review",
       "expected_sections": [
         "AP-10 §10.2"
@@ -1158,24 +1158,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "Three key fields (supplier_id, invoice_date, po_number) are unreadable, so the invoice must be sent to human review and a clean copy requested.",
+      "reason": "Three key fields (supplier_id, invoice_date, and po_number) are unreadable, requiring human review.",
       "section_id": "AP-10 §10.2",
       "quote": "When three or more key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review and a clean copy must be requested from the supplier.",
       "answer": {
-        "reason": "Three key fields (supplier_id, invoice_date, po_number) are unreadable, so the invoice must be sent to human review and a clean copy requested.",
+        "reason": "Three key fields (supplier_id, invoice_date, and po_number) are unreadable, requiring human review.",
         "section_id": "AP-10 §10.2",
         "quote": "When three or more key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review and a clean copy must be requested from the supplier.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1148,
-      "output_tokens": 352
+      "output_tokens": 843
     },
     {
       "id": "invoice-035",
       "case": "clean",
       "dev": false,
-      "seconds": 145.99,
+      "seconds": 7.35,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1192,24 +1192,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The invoice meets all requirements for automatic approval since the supplier is active, the billed items match the purchase order, the calculations are correct, and the total is under ILS 50,000.00.",
+      "reason": "The invoice is from an active supplier, the billed items match the open purchase order, the amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The invoice meets all requirements for automatic approval since the supplier is active, the billed items match the purchase order, the calculations are correct, and the total is under ILS 50,000.00.",
+        "reason": "The invoice is from an active supplier, the billed items match the open purchase order, the amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1287,
-      "output_tokens": 889
+      "output_tokens": 698
     },
     {
       "id": "invoice-036",
       "case": "missing_po_over_limit",
       "dev": true,
-      "seconds": 22.24,
+      "seconds": 7.43,
       "expected": "reject",
       "expected_sections": [
         "AP-04 §4.1"
@@ -1226,24 +1226,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice total exceeds ILS 1,500.00 and it does not show a purchase order number, which requires rejection under company policy.",
+      "reason": "The invoice total exceeds ILS 1,500.00 and does not display a purchase order number, which requires rejection under policy.",
       "section_id": "AP-04 §4.1",
       "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
       "answer": {
-        "reason": "The invoice total exceeds ILS 1,500.00 and it does not show a purchase order number, which requires rejection under company policy.",
+        "reason": "The invoice total exceeds ILS 1,500.00 and does not display a purchase order number, which requires rejection under policy.",
         "section_id": "AP-04 §4.1",
         "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1270,
-      "output_tokens": 1028
+      "output_tokens": 943
     },
     {
       "id": "invoice-037",
       "case": "scan_field_lost",
       "dev": false,
-      "seconds": 12.05,
+      "seconds": 42.0,
       "expected": "human_review",
       "expected_sections": [
         "AP-10 §10.1"
@@ -1260,24 +1260,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice total is unreadable, representing one unreadable key field that requires human review without guessing the missing value.",
+      "reason": "The total field is unreadable, which requires the invoice to be sent to human review.",
       "section_id": "AP-10 §10.1",
       "quote": "When one or two key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review with those fields marked. A missing value must never be guessed or completed from other sources.",
       "answer": {
-        "reason": "The invoice total is unreadable, representing one unreadable key field that requires human review without guessing the missing value.",
+        "reason": "The total field is unreadable, which requires the invoice to be sent to human review.",
         "section_id": "AP-10 §10.1",
         "quote": "When one or two key fields are unreadable or were extracted with a confidence below 0.85, the invoice must be sent to human review with those fields marked. A missing value must never be guessed or completed from other sources.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1169,
-      "output_tokens": 501
+      "output_tokens": 717
     },
     {
       "id": "invoice-038",
       "case": "clean",
       "dev": false,
-      "seconds": 44.34,
+      "seconds": 6.71,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1294,24 +1294,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The supplier is active, the billed items for catering match the purchase order, the amounts and VAT are correct, and the total is well under ILS 50,000.00.",
+      "reason": "The supplier is active, the lunch buffet and coffee station are covered by the catering purchase order, the amounts and VAT are correct, and the total is well under the ILS 50,000.00 limit.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The supplier is active, the billed items for catering match the purchase order, the amounts and VAT are correct, and the total is well under ILS 50,000.00.",
+        "reason": "The supplier is active, the lunch buffet and coffee station are covered by the catering purchase order, the amounts and VAT are correct, and the total is well under the ILS 50,000.00 limit.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1279,
-      "output_tokens": 930
+      "output_tokens": 960
     },
     {
       "id": "invoice-039",
       "case": "wrong_vat",
       "dev": false,
-      "seconds": 2.43,
+      "seconds": 41.64,
       "expected": "reject",
       "expected_sections": [
         "AP-05 §5.1"
@@ -1328,24 +1328,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice charges VAT, but the VAT amount of 1,447.20 is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00.",
+      "reason": "The VAT amount of 1,447.20 is incorrect for the subtotal of 12,060.00 and differs from 18 percent by more than ILS 1.00.",
       "section_id": "AP-05 §5.1",
       "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
       "answer": {
-        "reason": "The invoice charges VAT, but the VAT amount of 1,447.20 is incorrect and differs from 18 percent of the subtotal by more than ILS 1.00.",
+        "reason": "The VAT amount of 1,447.20 is incorrect for the subtotal of 12,060.00 and differs from 18 percent by more than ILS 1.00.",
         "section_id": "AP-05 §5.1",
         "quote": "An invoice in ILS that charges VAT must be rejected when the VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1240,
-      "output_tokens": 853
+      "output_tokens": 608
     },
     {
       "id": "invoice-040",
       "case": "unsupported_currency",
       "dev": true,
-      "seconds": 1.42,
+      "seconds": 40.22,
       "expected": "reject",
       "expected_sections": [
         "AP-07 §7.2"
@@ -1362,24 +1362,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice is in CHF, which is not one of the accepted currencies (ILS, USD, EUR, GBP), and must therefore be rejected according to policy section AP-07 §7.2.",
+      "reason": "The invoice currency is CHF, which is not one of ILS, USD, EUR, or GBP, requiring rejection under AP-07 §7.2.",
       "section_id": "AP-07 §7.2",
       "quote": "An invoice in any currency other than ILS, USD, EUR or GBP must be rejected, and the supplier must be asked to reissue it in an accepted currency.",
       "answer": {
-        "reason": "The invoice is in CHF, which is not one of the accepted currencies (ILS, USD, EUR, GBP), and must therefore be rejected according to policy section AP-07 §7.2.",
+        "reason": "The invoice currency is CHF, which is not one of ILS, USD, EUR, or GBP, requiring rejection under AP-07 §7.2.",
         "section_id": "AP-07 §7.2",
         "quote": "An invoice in any currency other than ILS, USD, EUR or GBP must be rejected, and the supplier must be asked to reissue it in an accepted currency.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1131,
-      "output_tokens": 114
+      "output_tokens": 106
     },
     {
       "id": "invoice-041",
       "case": "clean",
       "dev": false,
-      "seconds": 5.06,
+      "seconds": 4.53,
       "expected": "approve",
       "expected_sections": [
         "AP-01 §1.1"
@@ -1396,24 +1396,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The invoice is from an active supplier, the billed items match the purchase order, all amounts and VAT are correct, and the total is well within the ILS 50,000.00 limit.",
+      "reason": "The invoice meets all criteria for automatic approval because the supplier is active, the billed items match the open purchase order, the amounts and VAT are correct, and the total is under ILS 50,000.00.",
       "section_id": "AP-01 §1.1",
       "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
       "answer": {
-        "reason": "The invoice is from an active supplier, the billed items match the purchase order, all amounts and VAT are correct, and the total is well within the ILS 50,000.00 limit.",
+        "reason": "The invoice meets all criteria for automatic approval because the supplier is active, the billed items match the open purchase order, the amounts and VAT are correct, and the total is under ILS 50,000.00.",
         "section_id": "AP-01 §1.1",
         "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1287,
-      "output_tokens": 783
+      "output_tokens": 726
     },
     {
       "id": "invoice-042",
       "case": "over_limit",
       "dev": false,
-      "seconds": 10.88,
+      "seconds": 3.59,
       "expected": "human_review",
       "expected_sections": [
         "AP-02 §2.1"
@@ -1430,24 +1430,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice total of ILS 143,794.80 falls between ILS 50,000.00 and ILS 250,000.00, which requires department manager approval and human review.",
+      "reason": "The total of ILS 143,794.80 is between ILS 50,000.00 and ILS 250,000.00, requiring department manager approval and human review.",
       "section_id": "AP-02 §2.1",
       "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review.",
       "answer": {
-        "reason": "The invoice total of ILS 143,794.80 falls between ILS 50,000.00 and ILS 250,000.00, which requires department manager approval and human review.",
+        "reason": "The total of ILS 143,794.80 is between ILS 50,000.00 and ILS 250,000.00, requiring department manager approval and human review.",
         "section_id": "AP-02 §2.1",
         "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1342,
-      "output_tokens": 648
+      "output_tokens": 785
     },
     {
       "id": "invoice-043",
       "case": "foreign_currency",
       "dev": false,
-      "seconds": 8.8,
+      "seconds": 3.06,
       "expected": "human_review",
       "expected_sections": [
         "AP-07 §7.1"
@@ -1464,24 +1464,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice is billed in USD, which requires human review by the treasury team according to the foreign currency policy.",
+      "reason": "The invoice is billed in USD, which requires human review by the treasury team regardless of the amount.",
       "section_id": "AP-07 §7.1",
       "quote": "An invoice in USD, EUR or GBP must be sent to human review by the treasury team, whatever its amount.",
       "answer": {
-        "reason": "The invoice is billed in USD, which requires human review by the treasury team according to the foreign currency policy.",
+        "reason": "The invoice is billed in USD, which requires human review by the treasury team regardless of the amount.",
         "section_id": "AP-07 §7.1",
         "quote": "An invoice in USD, EUR or GBP must be sent to human review by the treasury team, whatever its amount.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1161,
-      "output_tokens": 578
+      "output_tokens": 388
     },
     {
       "id": "invoice-044",
       "case": "missing_po",
       "dev": true,
-      "seconds": 84.26,
+      "seconds": 1.86,
       "expected": "reject",
       "expected_sections": [
         "AP-04 §4.1"
@@ -1498,24 +1498,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice total exceeds ILS 1,500.00 and it lacks a purchase order number, requiring its rejection under policy section AP-04 §4.1.",
+      "reason": "The invoice total exceeds ILS 1,500.00 and is missing a purchase order number, requiring its rejection under policy AP-04 §4.1.",
       "section_id": "AP-04 §4.1",
       "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
       "answer": {
-        "reason": "The invoice total exceeds ILS 1,500.00 and it lacks a purchase order number, requiring its rejection under policy section AP-04 §4.1.",
+        "reason": "The invoice total exceeds ILS 1,500.00 and is missing a purchase order number, requiring its rejection under policy AP-04 §4.1.",
         "section_id": "AP-04 §4.1",
         "quote": "An invoice in ILS with a total above ILS 1,500.00 that does not show a purchase order number must be rejected and returned to the supplier with a request to add the number.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1248,
-      "output_tokens": 360
+      "output_tokens": 363
     },
     {
       "id": "invoice-045",
       "case": "small_purchase_no_po",
       "dev": false,
-      "seconds": 146.13,
+      "seconds": 4.09,
       "expected": "approve",
       "expected_sections": [
         "AP-04 §4.2"
@@ -1532,24 +1532,24 @@
       ],
       "citation_valid": true,
       "decision": "approve",
-      "reason": "The invoice has no purchase order number, but the total is ILS 774.08 (which is ILS 1,500.00 or less), the supplier is active, the currency is ILS, and the amounts and VAT are correct.",
+      "reason": "The invoice is in ILS, comes from an active supplier, totals ILS 774.08 (which is ILS 1,500.00 or less), has no purchase order number, and has correct amounts and VAT, making it eligible for approval without a purchase order.",
       "section_id": "AP-04 §4.2",
       "quote": "An invoice in ILS from an active supplier with a total of ILS 1,500.00 or less including VAT may be approved without a purchase order number, provided the amounts and VAT are correct.",
       "answer": {
-        "reason": "The invoice has no purchase order number, but the total is ILS 774.08 (which is ILS 1,500.00 or less), the supplier is active, the currency is ILS, and the amounts and VAT are correct.",
+        "reason": "The invoice is in ILS, comes from an active supplier, totals ILS 774.08 (which is ILS 1,500.00 or less), has no purchase order number, and has correct amounts and VAT, making it eligible for approval without a purchase order.",
         "section_id": "AP-04 §4.2",
         "quote": "An invoice in ILS from an active supplier with a total of ILS 1,500.00 or less including VAT may be approved without a purchase order number, provided the amounts and VAT are correct.",
         "decision": "approve"
       },
       "override": null,
       "input_tokens": 1305,
-      "output_tokens": 559
+      "output_tokens": 694
     },
     {
       "id": "invoice-046",
       "case": "duplicate",
       "dev": false,
-      "seconds": 21.01,
+      "seconds": 3.36,
       "expected": "reject",
       "expected_sections": [
         "AP-08 §8.1"
@@ -1577,13 +1577,13 @@
       },
       "override": null,
       "input_tokens": 1162,
-      "output_tokens": 463
+      "output_tokens": 384
     },
     {
       "id": "invoice-047",
       "case": "duplicate_changed_total",
       "dev": false,
-      "seconds": 86.01,
+      "seconds": 4.4,
       "expected": "reject",
       "expected_sections": [
         "AP-08 §8.1"
@@ -1600,24 +1600,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, making it an exact duplicate that must be rejected.",
+      "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, so it must be rejected as an exact duplicate.",
       "section_id": "AP-08 §8.1",
       "quote": "An invoice with the same supplier ID and the same invoice number as an invoice already in the invoice history is a duplicate and must be rejected.",
       "answer": {
-        "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, making it an exact duplicate that must be rejected.",
+        "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, so it must be rejected as an exact duplicate.",
         "section_id": "AP-08 §8.1",
         "quote": "An invoice with the same supplier ID and the same invoice number as an invoice already in the invoice history is a duplicate and must be rejected.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1166,
-      "output_tokens": 567
+      "output_tokens": 449
     },
     {
       "id": "invoice-048",
       "case": "over_limit",
       "dev": true,
-      "seconds": 19.8,
+      "seconds": 3.45,
       "expected": "human_review",
       "expected_sections": [
         "AP-02 §2.1"
@@ -1634,24 +1634,24 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The invoice total of ILS 50,000.01 is above ILS 50,000.00 and requires human review along with department manager approval.",
+      "reason": "The invoice total of ILS 50,000.01 is above ILS 50,000.00, triggering the requirement for manager approval and human review.",
       "section_id": "AP-02 §2.1",
-      "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review. A total of exactly ILS 50,000.00 does not require manager approval.",
+      "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review.",
       "answer": {
-        "reason": "The invoice total of ILS 50,000.01 is above ILS 50,000.00 and requires human review along with department manager approval.",
+        "reason": "The invoice total of ILS 50,000.01 is above ILS 50,000.00, triggering the requirement for manager approval and human review.",
         "section_id": "AP-02 §2.1",
-        "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review. A total of exactly ILS 50,000.00 does not require manager approval.",
+        "quote": "An invoice with a total above ILS 50,000.00 and up to ILS 250,000.00, including VAT, requires approval by the department manager and must be sent to human review.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1279,
-      "output_tokens": 585
+      "output_tokens": 1047
     },
     {
       "id": "invoice-049",
       "case": "duplicate",
       "dev": false,
-      "seconds": 20.58,
+      "seconds": 5.7,
       "expected": "reject",
       "expected_sections": [
         "AP-08 §8.1"
@@ -1668,24 +1668,24 @@
       ],
       "citation_valid": true,
       "decision": "reject",
-      "reason": "The invoice is a duplicate because it has the same supplier ID and invoice number as an invoice already present in the history.",
+      "reason": "The invoice is a duplicate because it shares the same supplier ID and invoice number with an existing invoice in the history.",
       "section_id": "AP-08 §8.1",
       "quote": "An invoice with the same supplier ID and the same invoice number as an invoice already in the invoice history is a duplicate and must be rejected.",
       "answer": {
-        "reason": "The invoice is a duplicate because it has the same supplier ID and invoice number as an invoice already present in the history.",
+        "reason": "The invoice is a duplicate because it shares the same supplier ID and invoice number with an existing invoice in the history.",
         "section_id": "AP-08 §8.1",
         "quote": "An invoice with the same supplier ID and the same invoice number as an invoice already in the invoice history is a duplicate and must be rejected.",
         "decision": "reject"
       },
       "override": null,
       "input_tokens": 1182,
-      "output_tokens": 506
+      "output_tokens": 460
     },
     {
       "id": "invoice-050",
       "case": "items_not_on_po",
       "dev": false,
-      "seconds": 5.37,
+      "seconds": 6.8,
       "expected": "human_review",
       "expected_sections": [
         "AP-04 §4.5"
@@ -1702,18 +1702,18 @@
       ],
       "citation_valid": true,
       "decision": "human_review",
-      "reason": "The line item is for a team building day, which is not covered by the purchase order for office desks, chairs and reception furniture.",
+      "reason": "The billed item 'Team building day' is not covered by the purchase order, which only covers office desks, chairs and reception furniture.",
       "section_id": "AP-04 §4.5",
       "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
       "answer": {
-        "reason": "The line item is for a team building day, which is not covered by the purchase order for office desks, chairs and reception furniture.",
+        "reason": "The billed item 'Team building day' is not covered by the purchase order, which only covers office desks, chairs and reception furniture.",
         "section_id": "AP-04 §4.5",
         "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
         "decision": "human_review"
       },
       "override": null,
       "input_tokens": 1228,
-      "output_tokens": 351
+      "output_tokens": 510
     }
   ]
 }

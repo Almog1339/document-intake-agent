@@ -7,7 +7,7 @@ import httpx2
 import pytest
 from google import genai
 
-from app.extraction.extract import ExtractionError, extract
+from app.extraction.extract import ExtractionError, _same_date, extract
 from app.extraction.validation import amount_errors
 from app.models.invoice import KEY_FIELDS
 from scripts.eval_extraction import run, score, summarise
@@ -285,3 +285,33 @@ def test_second_look_ignores_punctuation_and_case():
         perfect_answer(truth), second={"total": "21.523,20", "currency": "ils"}
     )
     assert extract(pdf, client).invoice.uncertain_key_fields() == []
+
+
+def test_supplier_id_must_have_nine_digits():
+    """A number torn to 9901 was read the same way twice in the second-look measurement."""
+    pdf, truth = load("invoice-020")
+    answer = perfect_answer(truth)
+    answer["supplier_id"].update(value="9901", source_text="9901")
+    field = extract(pdf, client_returning(answer)).invoice.supplier_id
+    assert (field.value, field.status, field.issue) == (
+        None,
+        "unreadable",
+        "a supplier ID has 9 digits",
+    )
+
+
+@pytest.mark.parametrize(
+    ("printed", "value", "same"),
+    [
+        ("23.11.26", "2026-11-23", True),
+        ("23.11.26", "2023-11-26", False),  # returned by the model in the last hard run
+        ("03/04/2025", "2025-04-03", True),
+        ("03/04/2025", "2025-05-03", False),
+        ("03/04/2025", "2025-03-04", False),
+        ("2026-11-23", "2026-11-23", True),
+        ("2026-11-23", "2026-11-22", False),
+        ("23 Nov 2026", "2026-11-23", True),
+    ],
+)
+def test_numeric_date_must_match_its_source_text(printed, value, same):
+    assert _same_date(date.fromisoformat(value), printed) is same

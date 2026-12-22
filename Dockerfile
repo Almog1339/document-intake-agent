@@ -7,6 +7,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-cache
 
 COPY app ./app
+COPY demo.sh ./
 COPY data/policies ./data/policies
 COPY data/registers ./data/registers
 

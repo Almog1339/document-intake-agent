@@ -1,0 +1,20 @@
+# Render blueprint for the public demo. The database is on Neon, because Render's free Postgres
+# is deleted after 30 days. See docs/deploy.md.
+services:
+  - type: web
+    name: document-intake-agent
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerCommand: ./demo.sh
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: INTAKE_API_KEY
+        generateValue: true
+      - key: PROCESSING_DATE
+        value: "2026-12-01"

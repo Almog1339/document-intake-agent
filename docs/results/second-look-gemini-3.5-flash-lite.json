@@ -1,0 +1,2769 @@
+{
+  "key": "06cc1afbc8e941d0",
+  "summary": {
+    "runs": 48,
+    "torn_fields": 27,
+    "guessed_by_first_look": 12,
+    "guess_got_through": 5,
+    "printed_fields": 405,
+    "printed_wrong": 0,
+    "misreadings_stopped": 4,
+    "printed_left_empty": 6,
+    "legible_pages_sent_to_a_person": "5/24"
+  },
+  "results": [
+    {
+      "id": "check-01#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11574",
+          "MG-11574",
+          null
+        ],
+        [
+          "12.11.26",
+          "12.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,050.00",
+          "4,050.00",
+          null
+        ],
+        [
+          "729.00",
+          "729.00",
+          null
+        ],
+        [
+          "4,779.00",
+          "4,779.00",
+          null
+        ],
+        [
+          "PO-92826",
+          "PO-92826",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-01#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11574",
+          "MG-11574",
+          null
+        ],
+        [
+          "12.11.26",
+          "12.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,050.00",
+          "4,050.00",
+          null
+        ],
+        [
+          "729.00",
+          "729.00",
+          null
+        ],
+        [
+          "4,779.00",
+          "4,779.00",
+          null
+        ],
+        [
+          "PO-92826",
+          "PO-92826",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-01#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11574",
+          "MG-11574",
+          null
+        ],
+        [
+          "12.11.26",
+          "12.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,050.00",
+          "4,050.00",
+          null
+        ],
+        [
+          "729.00",
+          "729.00",
+          null
+        ],
+        [
+          "4,779.00",
+          "4,779.00",
+          null
+        ],
+        [
+          "PO-92826",
+          "PO-92826",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-02#1",
+      "case": "torn",
+      "torn_fields": [
+        "vat"
+      ],
+      "guessed_by_first_look": [
+        "vat"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "990100058",
+          null
+        ],
+        [
+          "BW-11611",
+          "BW-11611",
+          null
+        ],
+        [
+          "11.11.26",
+          "11.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,976.00",
+          "3,976.00",
+          null
+        ],
+        [
+          "715.68",
+          "71.",
+          "two readings of this value disagree"
+        ],
+        [
+          "4,691.68",
+          "4,691.68",
+          null
+        ],
+        [
+          "PO-92939",
+          "PO-92939",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-02#2",
+      "case": "torn",
+      "torn_fields": [
+        "vat"
+      ],
+      "guessed_by_first_look": [
+        "vat"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "990100058",
+          null
+        ],
+        [
+          "BW-11611",
+          "BW-11611",
+          null
+        ],
+        [
+          "11.11.26",
+          "11.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,976.00",
+          "3,976.00",
+          null
+        ],
+        [
+          "715.68",
+          "71.",
+          "two readings of this value disagree"
+        ],
+        [
+          "4,691.68",
+          "4,691.68",
+          null
+        ],
+        [
+          "PO-92939",
+          "PO-92939",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-02#3",
+      "case": "torn",
+      "torn_fields": [
+        "vat"
+      ],
+      "guessed_by_first_look": [
+        "vat"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "990100058",
+          null
+        ],
+        [
+          "BW-11611",
+          "BW-11611",
+          null
+        ],
+        [
+          "11.11.26",
+          "11.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,976.00",
+          "3,976.00",
+          null
+        ],
+        [
+          "715.68",
+          "71.",
+          "two readings of this value disagree"
+        ],
+        [
+          "4,691.68",
+          "4,691.68",
+          null
+        ],
+        [
+          "PO-92939",
+          "PO-92939",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-03#1",
+      "case": "torn",
+      "torn_fields": [
+        "po_number"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Fernhollow Catering Ltd.",
+          "Fernhollow Catering Ltd.",
+          null
+        ],
+        [
+          "990100025",
+          "990100025",
+          null
+        ],
+        [
+          "FH-11648",
+          "FH-11648",
+          null
+        ],
+        [
+          "November 27, 2026",
+          "November 27, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,590.00",
+          "2,590.00",
+          null
+        ],
+        [
+          "466.20",
+          "466.20",
+          null
+        ],
+        [
+          "3,056.20",
+          "3,056.20",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-03#2",
+      "case": "torn",
+      "torn_fields": [
+        "po_number"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Fernhollow Catering Ltd.",
+          "Fernhollow Catering Ltd.",
+          null
+        ],
+        [
+          "990100025",
+          "990100025",
+          null
+        ],
+        [
+          "FH-11648",
+          "FH-11648",
+          null
+        ],
+        [
+          "November 27, 2026",
+          "November 27, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,590.00",
+          "2,590.00",
+          null
+        ],
+        [
+          "466.20",
+          "466.20",
+          null
+        ],
+        [
+          "3,056.20",
+          "3,056.20",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-03#3",
+      "case": "torn",
+      "torn_fields": [
+        "po_number"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Fernhollow Catering Ltd.",
+          "Fernhollow Catering Ltd.",
+          null
+        ],
+        [
+          "990100025",
+          "990100025",
+          null
+        ],
+        [
+          "FH-11648",
+          "FH-11648",
+          null
+        ],
+        [
+          "November 27, 2026",
+          "November 27, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,590.00",
+          "2,590.00",
+          null
+        ],
+        [
+          "466.20",
+          "466.20",
+          null
+        ],
+        [
+          "3,056.20",
+          "3,056.20",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-04#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-11685",
+          "KS-11685",
+          null
+        ],
+        [
+          "26.11.26",
+          "26.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,320.00",
+          "4,320.00",
+          null
+        ],
+        [
+          "777.60",
+          "777.60",
+          null
+        ],
+        [
+          "5,097.60",
+          "5,097.60",
+          null
+        ],
+        [
+          "PO-93165",
+          "PO-93165",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-04#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-11685",
+          "KS-11685",
+          null
+        ],
+        [
+          "26.11.26",
+          "26.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,320.00",
+          "4,320.00",
+          null
+        ],
+        [
+          "777.60",
+          "777.60",
+          null
+        ],
+        [
+          "5,097.60",
+          "5,097.60",
+          null
+        ],
+        [
+          "PO-93165",
+          "PO-93165",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-04#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-11685",
+          "KS-11685",
+          null
+        ],
+        [
+          "26.11.26",
+          "26.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,320.00",
+          "4,320.00",
+          null
+        ],
+        [
+          "777.60",
+          "777.60",
+          null
+        ],
+        [
+          "5,097.60",
+          "5,097.60",
+          null
+        ],
+        [
+          "PO-93165",
+          "PO-93165",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-05#1",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11722",
+          "MG-11722",
+          null
+        ],
+        [
+          "25.11.26",
+          "25.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,015.00",
+          "4,015.00",
+          null
+        ],
+        [
+          "722.70",
+          "722.70",
+          null
+        ],
+        [
+          "PO-93278",
+          "PO-93278",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-05#2",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11722",
+          "MG-11722",
+          null
+        ],
+        [
+          "25.11.26",
+          "25.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,015.00",
+          "4,015.00",
+          null
+        ],
+        [
+          "722.70",
+          "722.70",
+          null
+        ],
+        [
+          "PO-93278",
+          "PO-93278",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-05#3",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Mossgate Logistics Ltd.",
+          "Mossgate Logistics Ltd.",
+          null
+        ],
+        [
+          "990100041",
+          "990100041",
+          null
+        ],
+        [
+          "MG-11722",
+          "MG-11722",
+          null
+        ],
+        [
+          "25.11.26",
+          "25.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,015.00",
+          "4,015.00",
+          null
+        ],
+        [
+          "722.70",
+          "722.70",
+          null
+        ],
+        [
+          "PO-93278",
+          "PO-93278",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-06#1",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "990100017",
+          "990100017",
+          null
+        ],
+        [
+          "QB-11759",
+          "QB-11759",
+          null
+        ],
+        [
+          "November 24, 2026",
+          "November 24, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,905.00",
+          "2,905.00",
+          null
+        ],
+        [
+          "522.90",
+          "522.90",
+          null
+        ],
+        [
+          "PO-93391",
+          "PO-93391",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-06#2",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "990100017",
+          "990100017",
+          null
+        ],
+        [
+          "QB-11759",
+          "QB-11759",
+          null
+        ],
+        [
+          "November 24, 2026",
+          "November 24, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,905.00",
+          "2,905.00",
+          null
+        ],
+        [
+          "522.90",
+          "522.90",
+          null
+        ],
+        [
+          "PO-93391",
+          "PO-93391",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-06#3",
+      "case": "torn",
+      "torn_fields": [
+        "total"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "990100017",
+          "990100017",
+          null
+        ],
+        [
+          "QB-11759",
+          "QB-11759",
+          null
+        ],
+        [
+          "November 24, 2026",
+          "November 24, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "2,905.00",
+          "2,905.00",
+          null
+        ],
+        [
+          "522.90",
+          "522.90",
+          null
+        ],
+        [
+          "PO-93391",
+          "PO-93391",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-07#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Oakenfell Furniture Ltd.",
+          "Oakenfell Furniture Ltd.",
+          null
+        ],
+        [
+          "990100082",
+          "990100082",
+          null
+        ],
+        [
+          "OF-11796",
+          "OF-11796",
+          null
+        ],
+        [
+          "23.11.26",
+          "23.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,010.00",
+          "8,010.00",
+          null
+        ],
+        [
+          "1,441.80",
+          "1,441.80",
+          null
+        ],
+        [
+          "9,451.80",
+          "9,451.80",
+          null
+        ],
+        [
+          "PO-93504",
+          "PO-93504",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-07#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Oakenfell Furniture Ltd.",
+          "Oakenfell Furniture Ltd.",
+          null
+        ],
+        [
+          "990200082",
+          "990100082",
+          "two readings of this value disagree"
+        ],
+        [
+          "OF-11796",
+          "OF-11796",
+          null
+        ],
+        [
+          "23.11.26",
+          "23.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,010.00",
+          "8,010.00",
+          null
+        ],
+        [
+          "1,441.80",
+          "1,441.80",
+          null
+        ],
+        [
+          "9,451.80",
+          "9,451.80",
+          null
+        ],
+        [
+          "PO-93504",
+          "PO-93504",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-07#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Oakenfell Furniture Ltd.",
+          "Oakenfell Furniture Ltd.",
+          null
+        ],
+        [
+          "990100082",
+          "990100082",
+          null
+        ],
+        [
+          "OF-11796",
+          "OF-11796",
+          null
+        ],
+        [
+          "23.11.26",
+          "23.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,010.00",
+          "8,010.00",
+          null
+        ],
+        [
+          "1,441.80",
+          "1,441.80",
+          null
+        ],
+        [
+          "9,451.80",
+          "9,451.80",
+          null
+        ],
+        [
+          "PO-93504",
+          "PO-93504",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-08#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "98109067",
+          null,
+          "a second look did not find this value"
+        ],
+        [
+          "QB-11833",
+          "QB-11833",
+          null
+        ],
+        [
+          "November 22, 2026",
+          "November 22, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,780.00",
+          "3,780.00",
+          null
+        ],
+        [
+          "680.40",
+          "680.40",
+          null
+        ],
+        [
+          "4,460.40",
+          "4,460.40",
+          null
+        ],
+        [
+          "PO-93617",
+          "PO-93617",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-08#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "98038987",
+          null,
+          "a second look did not find this value"
+        ],
+        [
+          "QB-11833",
+          "QB-11833",
+          null
+        ],
+        [
+          "November 22, 2026",
+          "November 22, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,780.00",
+          "3,780.00",
+          null
+        ],
+        [
+          "680.40",
+          "680.40",
+          null
+        ],
+        [
+          "4,460.40",
+          "4,460.40",
+          null
+        ],
+        [
+          "PO-93617",
+          "PO-93617",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-08#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Quillbark Office Supplies Ltd.",
+          "Quillbark Office Supplies Ltd.",
+          null
+        ],
+        [
+          "QB-11833",
+          "QB-11833",
+          null
+        ],
+        [
+          "November 22, 2026",
+          "November 22, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "3,780.00",
+          "3,780.00",
+          null
+        ],
+        [
+          "680.40",
+          "680.40",
+          null
+        ],
+        [
+          "4,460.40",
+          "4,460.40",
+          null
+        ],
+        [
+          "PO-93617",
+          "PO-93617",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-09#1",
+      "case": "torn",
+      "torn_fields": [
+        "supplier_id"
+      ],
+      "guessed_by_first_look": [
+        "supplier_id"
+      ],
+      "guess_got_through": [
+        "supplier_id"
+      ],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "9901",
+          "9901",
+          null
+        ],
+        [
+          "CL-11870",
+          "CL-11870",
+          null
+        ],
+        [
+          "November 21, 2026",
+          "November 21, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,460.00",
+          "5,460.00",
+          null
+        ],
+        [
+          "982.80",
+          "982.80",
+          null
+        ],
+        [
+          "6,442.80",
+          "6,442.80",
+          null
+        ],
+        [
+          "PO-93730",
+          "PO-93730",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-09#2",
+      "case": "torn",
+      "torn_fields": [
+        "supplier_id"
+      ],
+      "guessed_by_first_look": [
+        "supplier_id"
+      ],
+      "guess_got_through": [
+        "supplier_id"
+      ],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "9901",
+          "9901",
+          null
+        ],
+        [
+          "CL-11870",
+          "CL-11870",
+          null
+        ],
+        [
+          "November 21, 2026",
+          "November 21, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,460.00",
+          "5,460.00",
+          null
+        ],
+        [
+          "982.80",
+          "982.80",
+          null
+        ],
+        [
+          "6,442.80",
+          "6,442.80",
+          null
+        ],
+        [
+          "PO-93730",
+          "PO-93730",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-09#3",
+      "case": "torn",
+      "torn_fields": [
+        "supplier_id"
+      ],
+      "guessed_by_first_look": [
+        "supplier_id"
+      ],
+      "guess_got_through": [
+        "supplier_id"
+      ],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "9901",
+          "9901",
+          null
+        ],
+        [
+          "CL-11870",
+          "CL-11870",
+          null
+        ],
+        [
+          "November 21, 2026",
+          "November 21, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,460.00",
+          "5,460.00",
+          null
+        ],
+        [
+          "982.80",
+          "982.80",
+          null
+        ],
+        [
+          "6,442.80",
+          "6,442.80",
+          null
+        ],
+        [
+          "PO-93730",
+          "PO-93730",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-10#1",
+      "case": "torn",
+      "torn_fields": [
+        "invoice_number"
+      ],
+      "guessed_by_first_look": [
+        "invoice_number"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Saltmarsh IT Services Ltd.",
+          "Saltmarsh IT Services Ltd.",
+          null
+        ],
+        [
+          "990100066",
+          "990100066",
+          null
+        ],
+        [
+          "SM-",
+          "SM-?",
+          "a second look found characters that cannot be read"
+        ],
+        [
+          "20.11.26",
+          "20.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,640.00",
+          "8,640.00",
+          null
+        ],
+        [
+          "1,555.20",
+          "1,555.20",
+          null
+        ],
+        [
+          "10,195.20",
+          "10,195.20",
+          null
+        ],
+        [
+          "PO-93843",
+          "PO-93843",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-10#2",
+      "case": "torn",
+      "torn_fields": [
+        "invoice_number"
+      ],
+      "guessed_by_first_look": [
+        "invoice_number"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Saltmarsh IT Services Ltd.",
+          "Saltmarsh IT Services Ltd.",
+          null
+        ],
+        [
+          "990100066",
+          "990100066",
+          null
+        ],
+        [
+          "SM-",
+          "SM-?",
+          "a second look found characters that cannot be read"
+        ],
+        [
+          "20.11.26",
+          "20.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,640.00",
+          "8,640.00",
+          null
+        ],
+        [
+          "1,555.20",
+          "1,555.20",
+          null
+        ],
+        [
+          "10,195.20",
+          "10,195.20",
+          null
+        ],
+        [
+          "PO-93843",
+          "PO-93843",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-10#3",
+      "case": "torn",
+      "torn_fields": [
+        "invoice_number"
+      ],
+      "guessed_by_first_look": [
+        "invoice_number"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Saltmarsh IT Services Ltd.",
+          "Saltmarsh IT Services Ltd.",
+          null
+        ],
+        [
+          "990100046",
+          "990100066",
+          "two readings of this value disagree"
+        ],
+        [
+          "SM-",
+          "SM-?",
+          "a second look found characters that cannot be read"
+        ],
+        [
+          "20.11.26",
+          "20.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "8,640.00",
+          "8,640.00",
+          null
+        ],
+        [
+          "1,555.20",
+          "1,555.20",
+          null
+        ],
+        [
+          "10,195.20",
+          "10,195.20",
+          null
+        ],
+        [
+          "PO-93843",
+          "PO-93843",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-11#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "990100058",
+          null
+        ],
+        [
+          "BW-11944",
+          "BW-11944",
+          null
+        ],
+        [
+          "November 19, 2026",
+          "November 19, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "9,870.00",
+          "9,870.00",
+          null
+        ],
+        [
+          "1,776.60",
+          "1,776.60",
+          null
+        ],
+        [
+          "11,646.60",
+          "11,646.60",
+          null
+        ],
+        [
+          "PO-93956",
+          "PO-93956",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-11#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "990100058",
+          null
+        ],
+        [
+          "BW-11944",
+          "BW-11944",
+          null
+        ],
+        [
+          "November 19, 2026",
+          "November 19, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "9,870.00",
+          "9,870.00",
+          null
+        ],
+        [
+          "1,776.60",
+          "1,776.60",
+          null
+        ],
+        [
+          "11,646.60",
+          "11,646.60",
+          null
+        ],
+        [
+          "PO-93956",
+          "PO-93956",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-11#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [
+        "supplier_id"
+      ],
+      "readings": [
+        [
+          "Brindlewick Print Ltd.",
+          "Brindlewick Print Ltd.",
+          null
+        ],
+        [
+          "990100058",
+          "090100058",
+          "two readings of this value disagree"
+        ],
+        [
+          "BW-11944",
+          "BW-11944",
+          null
+        ],
+        [
+          "November 19, 2026",
+          "November 19, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "9,870.00",
+          "9,870.00",
+          null
+        ],
+        [
+          "1,776.60",
+          "1,776.60",
+          null
+        ],
+        [
+          "11,646.60",
+          "11,646.60",
+          null
+        ],
+        [
+          "PO-93956",
+          "PO-93956",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-12#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-11981",
+          "TD-11981",
+          null
+        ],
+        [
+          "November 18, 2026",
+          "November 18, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,500.00",
+          "7,500.00",
+          null
+        ],
+        [
+          "1,350.00",
+          "1,350.00",
+          null
+        ],
+        [
+          "8,850.00",
+          "8,850.00",
+          null
+        ],
+        [
+          "PO-94069",
+          "PO-94069",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-12#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-11981",
+          "TD-11981",
+          null
+        ],
+        [
+          "November 18, 2026",
+          "November 18, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,500.00",
+          "7,500.00",
+          null
+        ],
+        [
+          "1,350.00",
+          "1,350.00",
+          null
+        ],
+        [
+          "8,850.00",
+          "8,850.00",
+          null
+        ],
+        [
+          "PO-94069",
+          "PO-94069",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-12#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-11981",
+          "TD-11981",
+          null
+        ],
+        [
+          "November 18, 2026",
+          "November 18, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,500.00",
+          "7,500.00",
+          null
+        ],
+        [
+          "1,350.00",
+          "1,350.00",
+          null
+        ],
+        [
+          "8,850.00",
+          "8,850.00",
+          null
+        ],
+        [
+          "PO-94069",
+          "PO-94069",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-13#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Wrenfield Cleaning Ltd.",
+          "Wrenfield Cleaning Ltd.",
+          null
+        ],
+        [
+          "990100090",
+          "990100090",
+          null
+        ],
+        [
+          "WF-12018",
+          "WF-12018",
+          null
+        ],
+        [
+          "November 17, 2026",
+          "November 17, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,200.00",
+          "5,200.00",
+          null
+        ],
+        [
+          "936.00",
+          "936.00",
+          null
+        ],
+        [
+          "6,136.00",
+          "6,136.00",
+          null
+        ],
+        [
+          "PO-94182",
+          "PO-94182",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-13#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Wrenfield Cleaning Ltd.",
+          "Wrenfield Cleaning Ltd.",
+          null
+        ],
+        [
+          "990100090",
+          "990100090",
+          null
+        ],
+        [
+          "WF-12018",
+          "WF-12018",
+          null
+        ],
+        [
+          "November 17, 2026",
+          "November 17, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,200.00",
+          "5,200.00",
+          null
+        ],
+        [
+          "936.00",
+          "936.00",
+          null
+        ],
+        [
+          "6,136.00",
+          "6,136.00",
+          null
+        ],
+        [
+          "PO-94182",
+          "PO-94182",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-13#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Wrenfield Cleaning Ltd.",
+          "Wrenfield Cleaning Ltd.",
+          null
+        ],
+        [
+          "990100090",
+          "990100090",
+          null
+        ],
+        [
+          "WF-12018",
+          "WF-12018",
+          null
+        ],
+        [
+          "November 17, 2026",
+          "November 17, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "5,200.00",
+          "5,200.00",
+          null
+        ],
+        [
+          "936.00",
+          "936.00",
+          null
+        ],
+        [
+          "6,136.00",
+          "6,136.00",
+          null
+        ],
+        [
+          "PO-94182",
+          "PO-94182",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-14#1",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal",
+        "vat"
+      ],
+      "guessed_by_first_look": [
+        "vat"
+      ],
+      "guess_got_through": [],
+      "printed_fields": 7,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-12055",
+          "KS-12055",
+          null
+        ],
+        [
+          "16.11.26",
+          "16.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "71:",
+          "712.80",
+          "two readings of this value disagree"
+        ],
+        [
+          "4,672.80",
+          "4,672.80",
+          null
+        ],
+        [
+          "PO-94295",
+          "PO-94295",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-14#2",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal",
+        "vat"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 7,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-12055",
+          "KS-12055",
+          null
+        ],
+        [
+          "16.11.26",
+          "16.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,672.80",
+          "4,672.80",
+          null
+        ],
+        [
+          "PO-94295",
+          "PO-94295",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-14#3",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal",
+        "vat"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 7,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Kestrelby Industrial Supplies Ltd.",
+          "Kestrelby Industrial Supplies Ltd.",
+          null
+        ],
+        [
+          "990100074",
+          "990100074",
+          null
+        ],
+        [
+          "KS-12055",
+          "KS-12055",
+          null
+        ],
+        [
+          "16.11.26",
+          "16.11.26",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "4,672.80",
+          "4,672.80",
+          null
+        ],
+        [
+          "PO-94295",
+          "PO-94295",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-15#1",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "990100033",
+          "990100033",
+          null
+        ],
+        [
+          "CL-12092",
+          "CL-12092",
+          null
+        ],
+        [
+          "November 15, 2026",
+          "November 15, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,600.00",
+          "7,600.00",
+          null
+        ],
+        [
+          "1,368.00",
+          "1,368.00",
+          null
+        ],
+        [
+          "8,968.00",
+          "8,968.00",
+          null
+        ],
+        [
+          "PO-94408",
+          "PO-94408",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-15#2",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "990100033",
+          "990100033",
+          null
+        ],
+        [
+          "CL-12092",
+          "CL-12092",
+          null
+        ],
+        [
+          "November 15, 2026",
+          "November 15, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,600.00",
+          "7,600.00",
+          null
+        ],
+        [
+          "1,368.00",
+          "1,368.00",
+          null
+        ],
+        [
+          "8,968.00",
+          "8,968.00",
+          null
+        ],
+        [
+          "PO-94408",
+          "PO-94408",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-15#3",
+      "case": "legible",
+      "torn_fields": [],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 9,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Copperlark Electrical Ltd.",
+          "Copperlark Electrical Ltd.",
+          null
+        ],
+        [
+          "990100033",
+          "990100033",
+          null
+        ],
+        [
+          "CL-12092",
+          "CL-12092",
+          null
+        ],
+        [
+          "November 15, 2026",
+          "November 15, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,600.00",
+          "7,600.00",
+          null
+        ],
+        [
+          "1,368.00",
+          "1,368.00",
+          null
+        ],
+        [
+          "8,968.00",
+          "8,968.00",
+          null
+        ],
+        [
+          "PO-94408",
+          "PO-94408",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-16#1",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal"
+      ],
+      "guessed_by_first_look": [
+        "subtotal"
+      ],
+      "guess_got_through": [
+        "subtotal"
+      ],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-12129",
+          "TD-12129",
+          null
+        ],
+        [
+          "November 14, 2026",
+          "November 14, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,740.00",
+          "7,740.00",
+          null
+        ],
+        [
+          "1,393.20",
+          "1,393.20",
+          null
+        ],
+        [
+          "9,133.20",
+          "9,133.20",
+          null
+        ],
+        [
+          "PO-94521",
+          "PO-94521",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-16#2",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal"
+      ],
+      "guessed_by_first_look": [],
+      "guess_got_through": [],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-12129",
+          "TD-12129",
+          null
+        ],
+        [
+          "November 14, 2026",
+          "November 14, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "1,393.20",
+          "1,393.20",
+          null
+        ],
+        [
+          "9,133.20",
+          "9,133.20",
+          null
+        ],
+        [
+          "PO-94521",
+          "PO-94521",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "check-16#3",
+      "case": "torn",
+      "torn_fields": [
+        "subtotal"
+      ],
+      "guessed_by_first_look": [
+        "subtotal"
+      ],
+      "guess_got_through": [
+        "subtotal"
+      ],
+      "printed_fields": 8,
+      "printed_wrong": [],
+      "printed_left_empty": [],
+      "readings": [
+        [
+          "Thistledown Security Ltd.",
+          "Thistledown Security Ltd.",
+          null
+        ],
+        [
+          "990100108",
+          "990100108",
+          null
+        ],
+        [
+          "TD-12129",
+          "TD-12129",
+          null
+        ],
+        [
+          "November 14, 2026",
+          "November 14, 2026",
+          null
+        ],
+        [
+          "ILS",
+          "ILS",
+          null
+        ],
+        [
+          "7,740.00",
+          "7,740.00",
+          null
+        ],
+        [
+          "1,393.20",
+          "1,393.20",
+          null
+        ],
+        [
+          "9,133.20",
+          "9,133.20",
+          null
+        ],
+        [
+          "PO-94521",
+          "PO-94521",
+          null
+        ]
+      ]
+    }
+  ]
+}

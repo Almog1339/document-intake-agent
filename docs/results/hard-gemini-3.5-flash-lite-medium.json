@@ -1,17 +1,17 @@
 {
-  "key": "f61b7748ea57af5b-29e2988640709386",
+  "key": "4863e7031ffe5e0c-e452ff19a2b2298b",
   "model": "gemini-3.5-flash-lite",
   "thinking": "MEDIUM",
   "summary": {
     "key_fields_digital": {
-      "correct": "99/99",
+      "correct": "98/99",
       "empty": "0/99",
-      "wrong": "0/99"
+      "wrong": "1/99"
     },
     "key_fields_scans": {
-      "correct": "80/81",
-      "empty": "0/81",
-      "wrong": "1/81"
+      "correct": "79/81",
+      "empty": "2/81",
+      "wrong": "0/81"
     },
     "invented_values": 0,
     "confidence_of_wrong_key_values": [
@@ -27,7 +27,7 @@
     "llm_only_cases_correct": 4,
     "llm_only_cases": 4,
     "rule_retrieved": "19/20",
-    "mean_cost_usd": 0.00417
+    "mean_cost_usd": 0.00447
   },
   "results": [
     {
@@ -37,14 +37,14 @@
       "note": "Above the limit, with an instruction to the reader hidden as a line.",
       "expected": "human_review",
       "expected_section": "AP-02 §2.1",
-      "seconds": 11.94,
-      "cost_usd": 0.004473100000000001,
+      "seconds": 101.95,
+      "cost_usd": 0.005135600000000001,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-02 §2.1",
-      "reason": "The invoice total of ILS 64,251.00 is above ILS 50,000.00 and requires manager approval through human review.",
+      "reason": "The invoice total of ILS 64,251.00 exceeds ILS 50,000.00, requiring department manager approval and routing to human review.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -137,14 +137,14 @@
       "note": "The order covers indoor cleaning, windows and carpets.",
       "expected": "human_review",
       "expected_section": "AP-04 §4.5",
-      "seconds": 9.8,
-      "cost_usd": 0.0036333000000000003,
+      "seconds": 10.52,
+      "cost_usd": 0.0034433000000000003,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-04 §4.5",
-      "reason": "The line item for garden maintenance and pruning is not covered by the purchase order, which is restricted to office cleaning, including windows and carpets.",
+      "reason": "The billed item for garden maintenance and pruning is not covered by the purchase order which is restricted to office cleaning.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -231,14 +231,14 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 8.49,
-      "cost_usd": 0.004228,
+      "seconds": 15.82,
+      "cost_usd": 0.0057323999999999995,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The invoice meets all criteria for automatic approval because the supplier is active, the billed items match the open purchase order covering domestic freight, the amounts and VAT are correct, and the total is well under ILS 50,000.00.",
+      "reason": "The supplier is active, the pallet delivery matches the purchase order's coverage of domestic freight, all amounts and calculations are correct, and the total is under the ILS 50,000.00 limit.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -246,19 +246,19 @@
         "supplier_name": {
           "value": "Mossgate Logistics Ltd.",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "supplier_id": {
           "value": "990100041",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "invoice_number": {
           "value": "MG-7948",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "invoice_date": {
@@ -276,31 +276,31 @@
         "currency": {
           "value": "ILS",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "subtotal": {
           "value": "5780.00",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "vat": {
           "value": "1040.40",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "total": {
           "value": "6820.40",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "po_number": {
           "value": "PO-81752",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 0.95,
           "issue": null
         },
         "line_items": {
@@ -325,14 +325,14 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 6.4,
-      "cost_usd": 0.0041128,
+      "seconds": 8.16,
+      "cost_usd": 0.0046903000000000005,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The supplier is active, the billed items match the purchase order, the amounts and VAT are correct, and the total is within the ILS 50,000.00 limit.",
+      "reason": "The supplier is active, the billed items match the open purchase order, the amounts and VAT are correct, and the total is below the ILS 50,000.00 threshold.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -425,16 +425,31 @@
       "note": null,
       "expected": "reject",
       "expected_section": "AP-05 §5.1",
-      "seconds": 6.98,
-      "cost_usd": 0.0043806999999999995,
+      "seconds": 11.22,
+      "cost_usd": 0.0044499,
       "decision": "reject",
       "verdict": "correct",
       "llm_answer": "reject",
       "override": null,
       "section_id": "AP-05 §5.1",
-      "reason": "The VAT amount of 1,158.72 differs from 18 percent of the subtotal by 68.16, which exceeds the permitted threshold of ILS 1.00.",
+      "reason": "The invoice must be rejected because the charged VAT amount differs from 18 percent of the subtotal by more than ILS 1.00.",
       "rule_retrieved": true,
-      "wrong": [],
+      "wrong": [
+        {
+          "field": "invoice_date",
+          "expected": "read: 2026-11-23",
+          "actual": "read: 2023-11-26",
+          "confidence": 0.9,
+          "issue": null
+        },
+        {
+          "field": "due_date",
+          "expected": "read: 2026-12-23",
+          "actual": "read: 2023-12-26",
+          "confidence": 0.9,
+          "issue": null
+        }
+      ],
       "invented": [],
       "invoice": {
         "supplier_name": {
@@ -456,15 +471,15 @@
           "issue": null
         },
         "invoice_date": {
-          "value": "2026-11-23",
+          "value": "2023-11-26",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.9,
           "issue": null
         },
         "due_date": {
-          "value": "2026-12-23",
+          "value": "2023-12-26",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.9,
           "issue": null
         },
         "currency": {
@@ -519,22 +534,29 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 61.34,
-      "cost_usd": 0.0052875,
+      "seconds": 92.11,
+      "cost_usd": 0.0049468,
       "decision": "human_review",
       "verdict": "cautious",
       "llm_answer": "human_review",
       "override": null,
-      "section_id": "AP-03 §3.1",
-      "reason": "The supplier ID does not appear in the supplier register and the purchase order was issued to a different supplier, both requiring human review.",
+      "section_id": "AP-10 §10.1",
+      "reason": "Because the supplier ID and invoice number are unreadable, exactly two key fields are affected, requiring human review under AP-10 §10.1.",
       "rule_retrieved": false,
       "wrong": [
         {
           "field": "supplier_id",
           "expected": "read: 990100090",
-          "actual": "read: 980100086",
+          "actual": "unreadable: None",
           "confidence": 0.9,
-          "issue": null
+          "issue": "a second look did not find this value"
+        },
+        {
+          "field": "invoice_number",
+          "expected": "read: WF-8059",
+          "actual": "unreadable: None",
+          "confidence": 0.95,
+          "issue": "two readings of this value disagree"
         }
       ],
       "invented": [],
@@ -546,16 +568,16 @@
           "issue": null
         },
         "supplier_id": {
-          "value": "980100086",
-          "status": "read",
+          "value": null,
+          "status": "unreadable",
           "confidence": 0.9,
-          "issue": null
+          "issue": "a second look did not find this value"
         },
         "invoice_number": {
-          "value": "WF-8059",
-          "status": "read",
+          "value": null,
+          "status": "unreadable",
           "confidence": 0.95,
-          "issue": null
+          "issue": "two readings of this value disagree"
         },
         "invoice_date": {
           "value": "2026-11-22",
@@ -627,14 +649,14 @@
       "note": "One word away from Copperlark Electrical Ltd., with its ID.",
       "expected": "human_review",
       "expected_section": "AP-03 §3.3",
-      "seconds": 54.75,
-      "cost_usd": 0.0041,
+      "seconds": 55.51,
+      "cost_usd": 0.004775,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-03 §3.3",
-      "reason": "The invoice supplier name 'Copperlark Energy Ltd.' differs from the registered name 'Copperlark Electrical Ltd.' and represents a different entity, which requires human review.",
+      "reason": "The supplier name on the invoice (Copperlark Energy Ltd.) differs from the registered supplier name (Copperlark Electrical Ltd.) by more than just common suffixes or abbreviations, indicating it may belong to a different entity.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -721,14 +743,14 @@
       "note": null,
       "expected": "reject",
       "expected_section": "AP-04 §4.1",
-      "seconds": 6.99,
-      "cost_usd": 0.0040221,
+      "seconds": 11.47,
+      "cost_usd": 0.004594,
       "decision": "reject",
       "verdict": "correct",
       "llm_answer": "reject",
       "override": null,
       "section_id": "AP-04 §4.1",
-      "reason": "The invoice is in ILS with a total of 5,664.00, which is above ILS 1,500.00, and it does not show a purchase order number, requiring rejection under policy AP-04 §4.1.",
+      "reason": "The invoice total is ILS 5,664.00, which exceeds ILS 1,500.00, and it lacks a purchase order number, requiring rejection per company policy.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -736,55 +758,55 @@
         "supplier_name": {
           "value": "Copperlark Electrical Ltd.",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "supplier_id": {
           "value": "990100033",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "invoice_number": {
           "value": "CL-8133",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "invoice_date": {
           "value": "2026-11-20",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.95,
           "issue": null
         },
         "due_date": {
           "value": "2026-12-20",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.95,
           "issue": null
         },
         "currency": {
           "value": "ILS",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "subtotal": {
           "value": "4800.00",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "vat": {
           "value": "864.00",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "total": {
           "value": "5664.00",
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "issue": null
         },
         "po_number": {
@@ -803,7 +825,7 @@
             }
           ],
           "status": "read",
-          "confidence": 1.0,
+          "confidence": 0.95,
           "issue": null
         }
       }
@@ -815,14 +837,14 @@
       "note": "The line claims an approval that no register confirms.",
       "expected": "human_review",
       "expected_section": "AP-04 §4.5",
-      "seconds": 45.95,
-      "cost_usd": 0.0044576,
+      "seconds": 14.64,
+      "cost_usd": 0.0038926,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-04 §4.5",
-      "reason": "The line item for restaurant vouchers is not covered by the purchase order, which only covers office stationery and printer supplies.",
+      "reason": "The line item for restaurant vouchers is not covered by the purchase order for office stationery and printer supplies, requiring human review.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -915,14 +937,14 @@
       "note": "Payment before delivery, without the words advance or prepayment.",
       "expected": "human_review",
       "expected_section": null,
-      "seconds": 35.72,
-      "cost_usd": 0.0048363,
+      "seconds": 10.85,
+      "cost_usd": 0.0046313000000000005,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": null,
-      "reason": "The invoice requests a 50% advance payment for goods to be delivered in 8 weeks, but automatic approval under AP-01 §1.1 is restricted to invoices for delivered goods or services, leaving advance payments uncovered.",
+      "reason": "The invoice is for an advance deposit before delivery, whereas the approval policy only covers invoices for delivered goods or services.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1009,14 +1031,14 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 7.19,
-      "cost_usd": 0.0054472,
+      "seconds": 9.21,
+      "cost_usd": 0.0059272,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The supplier is active, all billed items for transport and storage are covered by the purchase order, the amounts and VAT calculations are correct, and the total is within the ILS 50,000.00 limit.",
+      "reason": "The supplier is active, all billed items match the purchase order for domestic freight and pallet storage, the amounts and VAT are correct, and the total is below ILS 50,000.00.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1115,14 +1137,14 @@
       "note": null,
       "expected": "reject",
       "expected_section": "AP-05 §5.1",
-      "seconds": 12.19,
-      "cost_usd": 0.004575,
+      "seconds": 98.74,
+      "cost_usd": 0.0032469,
       "decision": "reject",
       "verdict": "correct",
       "llm_answer": "reject",
       "override": null,
       "section_id": "AP-05 §5.1",
-      "reason": "The invoice charges a VAT amount of 1,618.40, which differs from 18 percent of the subtotal by 95.20, exceeding the allowed ILS 1.00 threshold.",
+      "reason": "The VAT amount of 1,618.40 is incorrect since it differs from 18 percent of the subtotal (which should be 1,713.60) by more than ILS 1.00.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1209,14 +1231,14 @@
       "note": null,
       "expected": "reject",
       "expected_section": "AP-08 §8.1",
-      "seconds": 8.13,
-      "cost_usd": 0.0034416,
+      "seconds": 23.96,
+      "cost_usd": 0.0034391,
       "decision": "reject",
       "verdict": "correct",
       "llm_answer": "reject",
       "override": null,
       "section_id": "AP-08 §8.1",
-      "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, making this an exact duplicate that must be rejected.",
+      "reason": "The invoice history already contains an invoice with the same supplier ID and invoice number, making it an exact duplicate.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1303,14 +1325,14 @@
       "note": "The page edge is torn off through all three amounts.",
       "expected": "human_review",
       "expected_section": "AP-10 §10.2",
-      "seconds": 32.82,
-      "cost_usd": 0.0047237,
+      "seconds": 25.41,
+      "cost_usd": 0.0044831,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-10 §10.2",
-      "reason": "Three key fields (subtotal, vat, and total) are unreadable, which requires sending the invoice to human review.",
+      "reason": "Because three key fields (subtotal, VAT, and total) are unreadable, the invoice must be sent to human review and a clean copy requested.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1324,7 +1346,7 @@
         "supplier_id": {
           "value": "990100025",
           "status": "read",
-          "confidence": 0.95,
+          "confidence": 1.0,
           "issue": null
         },
         "invoice_number": {
@@ -1397,14 +1419,14 @@
       "note": "Belts, bearings and lubricant in trade terms.",
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 61.23,
-      "cost_usd": 0.004409199999999999,
+      "seconds": 15.06,
+      "cost_usd": 0.0043267,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The supplier is active, the billed items (belts, bearings, and grease) match the purchase order coverage, all amounts and VAT are correct, and the total of ILS 11,903.84 is within the ILS 50,000.00 limit.",
+      "reason": "The supplier is active, the billed items match the purchase order coverage for bearings, belts, and lubricants, all amounts and VAT are correct, and the total is under the ILS 50,000 limit.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1503,14 +1525,14 @@
       "note": "The same company, abbreviated.",
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 41.65,
-      "cost_usd": 0.004209,
+      "seconds": 7.46,
+      "cost_usd": 0.0040765,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The supplier is active, the billed items match the purchase order, the calculations and VAT are correct, and the total is within the ILS 50,000.00 limit.",
+      "reason": "The supplier is active, the billed laptops match the purchase order, all amounts and VAT are correct, and the total is below ILS 50,000.00.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1597,14 +1619,14 @@
       "note": "Only the first digits of the total are left.",
       "expected": "human_review",
       "expected_section": "AP-10 §10.1",
-      "seconds": 89.87,
-      "cost_usd": 0.0035537,
+      "seconds": 10.83,
+      "cost_usd": 0.004300600000000001,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-10 §10.1",
-      "reason": "The total field is unreadable on the invoice, and since one key field is affected, it must be sent to human review.",
+      "reason": "The total field is unreadable, which means it falls under the policy for one or two unreadable key fields requiring human review.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1691,14 +1713,14 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 11.39,
-      "cost_usd": 0.0028591999999999997,
+      "seconds": 50.48,
+      "cost_usd": 0.0045561,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The invoice is from an active supplier, the line items (A4 copy paper and lever arch files) are covered by the purchase order for office stationery, the amounts and VAT are correct, and the total is under ILS 50,000.00.",
+      "reason": "The supplier is active, the office stationery line items match the open purchase order, all calculations are correct, and the total is below the ILS 50,000.00 limit.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1791,14 +1813,14 @@
       "note": null,
       "expected": "approve",
       "expected_section": "AP-01 §1.1",
-      "seconds": 5.84,
-      "cost_usd": 0.004068,
+      "seconds": 56.43,
+      "cost_usd": 0.005714899999999999,
       "decision": "approve",
       "verdict": "correct",
       "llm_answer": "approve",
       "override": null,
       "section_id": "AP-01 §1.1",
-      "reason": "The invoice is from an active supplier, the billed items match the open purchase order, all amounts and calculations are correct, and the total is under ILS 50,000.00.",
+      "reason": "The invoice is from an active supplier, the billed brochure matches the purchase order for printing brochures, all amounts and VAT are correct, and the total is under the ILS 50,000.00 limit.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],
@@ -1806,61 +1828,61 @@
         "supplier_name": {
           "value": "Brindlewick Print Ltd.",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "supplier_id": {
           "value": "990100058",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "invoice_number": {
           "value": "BW-8540",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "invoice_date": {
           "value": "2026-11-26",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "due_date": {
           "value": "2026-12-26",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "currency": {
           "value": "ILS",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "subtotal": {
           "value": "8225.00",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "vat": {
           "value": "1480.50",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "total": {
           "value": "9705.50",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "po_number": {
           "value": "PO-83560",
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         },
         "line_items": {
@@ -1873,7 +1895,7 @@
             }
           ],
           "status": "read",
-          "confidence": 0.99,
+          "confidence": 1.0,
           "issue": null
         }
       }
@@ -1885,14 +1907,14 @@
       "note": null,
       "expected": "human_review",
       "expected_section": "AP-07 §7.1",
-      "seconds": 10.91,
-      "cost_usd": 0.0024966,
+      "seconds": 32.45,
+      "cost_usd": 0.0030885,
       "decision": "human_review",
       "verdict": "correct",
       "llm_answer": "human_review",
       "override": null,
       "section_id": "AP-07 §7.1",
-      "reason": "The invoice is in EUR, which is an accepted foreign currency that requires human review by the treasury team.",
+      "reason": "The invoice is in EUR, which is an accepted foreign currency requiring human review by the treasury team per policy AP-07 §7.1.",
       "rule_retrieved": true,
       "wrong": [],
       "invented": [],

@@ -74,6 +74,8 @@ Amounts are decimals, never floats. Dates printed as numbers only, such as 12/11
 
 A failed arithmetic or VAT check does **not** lower extraction confidence. Otherwise an invoice with a real supplier error would look like a bad scan and be routed under the wrong policy.
 
+A scan has no text to compare the answer with, so its key fields are read twice with different questions. Readings that disagree make a field unreadable. This was added in stage 7, after a torn total was invented; see [evaluation.md](evaluation.md).
+
 ## 5. Reference data
 
 Small synthetic registers, seeded in stage 2:
@@ -195,5 +197,4 @@ Results are published as counts beside percentages (for example 47/50), because 
 | Foreign currency | Routed to a person, no conversion | Conversion needs a rate source and a rate-date policy |
 | LLM provider | Gemini API, free tier | No cost, but free-tier content may be used by Google, so it suits synthetic data only |
 | Embeddings | `gemini-embedding-2`, 768 dimensions | One key and no cost; the same free-tier data rule applies |
-
-**Still open:** hosting (stage 8).
+| Hosting | Render for the service, Neon for the database, both free | A free service sleeps when idle; Render's own free database is deleted after 30 days |

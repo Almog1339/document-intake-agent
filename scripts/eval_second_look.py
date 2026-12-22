@@ -47,6 +47,16 @@ def run_one(item: str, client, seen: threading.local) -> dict:
     }
 
 
+def misreadings_stopped(result: dict) -> int:
+    """Printed values that the first look got wrong and the second look stopped."""
+    truth = json.loads((FOLDER / f"{result['id'].rsplit('#', 1)[0]}.json").read_text())["fields"]
+    normal = extraction._letters_and_digits
+    right = {normal(truth[name]["value"]) for name in KEY_FIELDS if truth[name]["value"]}
+    stopped = [first for first, _, issue in result["readings"] if issue and first]
+    guesses = len(set(result["guessed_by_first_look"]) - set(result["guess_got_through"]))
+    return sum(normal(first) not in right for first in stopped) - guesses
+
+
 def summarise(results: list[dict]) -> dict:
     torn = sum(len(r["torn_fields"]) for r in results)
     printed = sum(r["printed_fields"] for r in results)
@@ -58,6 +68,7 @@ def summarise(results: list[dict]) -> dict:
         "guess_got_through": sum(len(r["guess_got_through"]) for r in results),
         "printed_fields": printed,
         "printed_wrong": sum(len(r["printed_wrong"]) for r in results),
+        "misreadings_stopped": sum(misreadings_stopped(r) for r in results),
         "printed_left_empty": sum(len(r["printed_left_empty"]) for r in results),
         "legible_pages_sent_to_a_person": f"{sum(bool(r['printed_left_empty']) for r in legible)}"
         f"/{len(legible)}",
