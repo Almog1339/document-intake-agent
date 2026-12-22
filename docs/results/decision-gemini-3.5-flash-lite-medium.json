@@ -3,18 +3,18 @@
   "model": "gemini-3.5-flash-lite",
   "thinking": "MEDIUM",
   "summary": {
-    "decision_correct": "48/48",
-    "decision_correct_held_out": "36/36",
-    "llm_alone_correct": "48/48",
-    "llm_alone_correct_held_out": "36/36",
+    "decision_correct": "50/50",
+    "decision_correct_held_out": "38/38",
+    "llm_alone_correct": "50/50",
+    "llm_alone_correct_held_out": "38/38",
     "overridden_by_code": 0,
     "wrong_approvals": [],
-    "llm_only_cases_correct": "3/3",
-    "section_correct": "48/48",
-    "citations_valid": "47/47",
-    "human_review": "20/48",
-    "median_seconds": 20.189999999999998,
-    "mean_cost_usd": 0.00169
+    "llm_only_cases_correct": "4/4",
+    "section_correct": "50/50",
+    "citations_valid": "49/49",
+    "human_review": "21/50",
+    "median_seconds": 19.715,
+    "mean_cost_usd": 0.0017
   },
   "results": [
     {
@@ -1376,6 +1376,40 @@
       "output_tokens": 114
     },
     {
+      "id": "invoice-041",
+      "case": "clean",
+      "dev": false,
+      "seconds": 5.06,
+      "expected": "approve",
+      "expected_sections": [
+        "AP-01 §1.1"
+      ],
+      "correct": true,
+      "llm_correct": true,
+      "section_correct": true,
+      "retrieved": [
+        "AP-01 §1.1",
+        "AP-04 §4.5",
+        "AP-04 §4.2",
+        "AP-04 §4.4",
+        "AP-05 §5.2"
+      ],
+      "citation_valid": true,
+      "decision": "approve",
+      "reason": "The invoice is from an active supplier, the billed items match the purchase order, all amounts and VAT are correct, and the total is well within the ILS 50,000.00 limit.",
+      "section_id": "AP-01 §1.1",
+      "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
+      "answer": {
+        "reason": "The invoice is from an active supplier, the billed items match the purchase order, all amounts and VAT are correct, and the total is well within the ILS 50,000.00 limit.",
+        "section_id": "AP-01 §1.1",
+        "quote": "An invoice for delivered goods or services is approved automatically when the supplier is active, the billed items match an open purchase order, the amounts and VAT are correct, and the total is ILS 50,000.00 or less including VAT.",
+        "decision": "approve"
+      },
+      "override": null,
+      "input_tokens": 1287,
+      "output_tokens": 783
+    },
+    {
       "id": "invoice-042",
       "case": "over_limit",
       "dev": false,
@@ -1646,6 +1680,40 @@
       "override": null,
       "input_tokens": 1182,
       "output_tokens": 506
+    },
+    {
+      "id": "invoice-050",
+      "case": "items_not_on_po",
+      "dev": false,
+      "seconds": 5.37,
+      "expected": "human_review",
+      "expected_sections": [
+        "AP-04 §4.5"
+      ],
+      "correct": true,
+      "llm_correct": true,
+      "section_correct": true,
+      "retrieved": [
+        "AP-01 §1.1",
+        "AP-04 §4.5",
+        "AP-04 §4.2",
+        "AP-04 §4.3",
+        "AP-05 §5.2"
+      ],
+      "citation_valid": true,
+      "decision": "human_review",
+      "reason": "The line item is for a team building day, which is not covered by the purchase order for office desks, chairs and reception furniture.",
+      "section_id": "AP-04 §4.5",
+      "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
+      "answer": {
+        "reason": "The line item is for a team building day, which is not covered by the purchase order for office desks, chairs and reception furniture.",
+        "section_id": "AP-04 §4.5",
+        "quote": "When one or more line items on the invoice are for goods or services that the purchase order does not cover, the invoice must be sent to human review by the buyer who issued the order.",
+        "decision": "human_review"
+      },
+      "override": null,
+      "input_tokens": 1228,
+      "output_tokens": 351
     }
   ]
 }
