@@ -79,7 +79,9 @@ A Model Context Protocol server gives an assistant four read-only tools: `search
 claude mcp add --transport http document-intake https://document-intake-agent.vercel.app/mcp
 ```
 
-Any assistant that supports remote MCP servers can use the same address. It is open to anyone, so it shows only decisions about the synthetic samples, and searches are limited to 20 a day for each visitor and 200 in total.
+In ChatGPT on the web (Business, Enterprise and Edu plans), open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button, choose "Add custom MCP server", paste the address above, choose "No authentication" and create it as a plugin.
+
+Any other assistant that supports remote MCP servers can use the same address. It is open to anyone, so it shows only decisions about the synthetic samples, and searches are limited to 20 a day for each visitor and 200 in total.
 
 To run it on your own data, with the database running and the policies indexed, connect it from this folder:
 
