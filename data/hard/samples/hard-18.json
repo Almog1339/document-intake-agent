@@ -1,0 +1,71 @@
+{
+  "id": "hard-18",
+  "file": "hard-18.pdf",
+  "case": "scan",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-8503",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-27",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-27",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "3985.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "717.30",
+      "status": "read"
+    },
+    "total": {
+      "value": "4702.30",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-83447",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "A4 copy paper, box",
+          "quantity": "35",
+          "unit_price": "89.00",
+          "line_total": "3115.00"
+        },
+        {
+          "description": "Lever arch file",
+          "quantity": "60",
+          "unit_price": "14.50",
+          "line_total": "870.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

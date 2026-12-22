@@ -1,0 +1,65 @@
+{
+  "id": "hard-03",
+  "file": "hard-03.pdf",
+  "case": "scan",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Mossgate Logistics Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100041",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "MG-7948",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-25",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-25",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "5780.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1040.40",
+      "status": "read"
+    },
+    "total": {
+      "value": "6820.40",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-81752",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Pallet delivery, Haifa to Ashdod",
+          "quantity": "17",
+          "unit_price": "340.00",
+          "line_total": "5780.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

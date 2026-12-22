@@ -1,0 +1,65 @@
+{
+  "id": "hard-02",
+  "file": "hard-02.pdf",
+  "case": "items_not_on_po",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Wrenfield Cleaning Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100090",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "WF-7911",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-26",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-26",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "3900.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "702.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "4602.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-81639",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Garden maintenance and pruning, monthly",
+          "quantity": "1",
+          "unit_price": "3900.00",
+          "line_total": "3900.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-04 §4.5",
+  "applicable_sections": [
+    "AP-04 §4.5"
+  ],
+  "note": "The order covers indoor cleaning, windows and carpets."
+}

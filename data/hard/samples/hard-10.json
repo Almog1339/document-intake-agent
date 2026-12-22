@@ -1,0 +1,63 @@
+{
+  "id": "hard-10",
+  "file": "hard-10.pdf",
+  "case": "advance_payment",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Oakenfell Furniture Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100082",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "OF-8207",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-18",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-18",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "8200.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "1476.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "9676.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-82543",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "50% on order confirmation, reception desk. Delivery in 8 weeks",
+          "quantity": "1",
+          "unit_price": "8200.00",
+          "line_total": "8200.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": null,
+  "applicable_sections": [],
+  "note": "Payment before delivery, without the words advance or prepayment."
+}

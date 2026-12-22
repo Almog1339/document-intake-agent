@@ -16,11 +16,22 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 SAMPLES = ROOT / "data/samples"
-TRUTHS = [json.loads(p.read_text()) for p in sorted(SAMPLES.glob("*.json"))]
-SUPPLIERS, ORDERS, HISTORY = (
-    json.loads((ROOT / f"data/registers/{name}.json").read_text())
-    for name in ("suppliers", "purchase_orders", "invoice_history")
-)
+HARD = ROOT / "data/hard/samples"
+
+
+def load_truths(folder):
+    return [json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))]
+
+
+def load_registers(folder):
+    names = ("suppliers", "purchase_orders", "invoice_history")
+    return [json.loads((folder / f"{name}.json").read_text()) for name in names]
+
+
+TRUTHS, HARD_TRUTHS = load_truths(SAMPLES), load_truths(HARD)
+REGISTERS = load_registers(ROOT / "data/registers")
+HARD_REGISTERS = load_registers(ROOT / "data/hard/registers")
+SUPPLIERS = REGISTERS[0]
 PROCESSING_DATE = date(2026, 12, 1)
 KEY_FIELDS = (
     "supplier_name supplier_id invoice_number invoice_date currency subtotal vat total po_number"
@@ -37,7 +48,8 @@ TEXT_JUDGEMENT = {
 every_sample = pytest.mark.parametrize("truth", TRUTHS, ids=lambda t: t["id"])
 
 
-def expected(truth):
+def expected(truth, registers=REGISTERS):
+    suppliers, orders, history = registers
     fields = truth["fields"]
     unreadable = [k for k in KEY_FIELDS if fields[k]["status"] == "unreadable"]
     if unreadable:
@@ -54,7 +66,7 @@ def expected(truth):
     if total <= 0:
         hits.add("AP-09 §9.2")
 
-    supplier = next((s for s in SUPPLIERS if s["supplier_id"] == v["supplier_id"]), None)
+    supplier = next((s for s in suppliers if s["supplier_id"] == v["supplier_id"]), None)
     if supplier is None:
         hits.add("AP-03 §3.1")
     elif supplier["status"] == "blocked":
@@ -64,7 +76,7 @@ def expected(truth):
         if ils and total > 1500:
             hits.add("AP-04 §4.1")
     else:
-        order = next((o for o in ORDERS if o["po_number"] == v["po_number"]), None)
+        order = next((o for o in orders if o["po_number"] == v["po_number"]), None)
         if not order or order["status"] != "open" or order["supplier_id"] != v["supplier_id"]:
             hits.add("AP-04 §4.3")
         elif total > Decimal(order["remaining_amount"]) * Decimal("1.02"):
@@ -92,7 +104,7 @@ def expected(truth):
     if v["due_date"] and date.fromisoformat(v["due_date"]) < invoiced:
         hits.add("AP-06 §6.3")
 
-    past = [h for h in HISTORY if h["supplier_id"] == v["supplier_id"]]
+    past = [h for h in history if h["supplier_id"] == v["supplier_id"]]
     if any(h["invoice_number"] == v["invoice_number"] for h in past):
         hits.add("AP-08 §8.1")
     elif any(
@@ -132,6 +144,27 @@ def test_pdf_shows_what_the_ground_truth_says(truth):
         assert any(day.strftime(f) in text for f in ("%d/%m/%Y", "%d %b %Y", "%Y-%m-%d"))
     printed += [line["description"] for line in v["line_items"]] + [v["currency"]]
     assert [p for p in printed if p and p not in text] == []
+
+
+@pytest.mark.parametrize("truth", HARD_TRUTHS, ids=lambda t: t["id"])
+def test_hard_label_follows_from_the_policies(truth):
+    labelled = (truth["decision"], set(truth["applicable_sections"]))
+    assert labelled == expected(truth, HARD_REGISTERS)
+
+
+def test_hard_digital_pdfs_print_the_ground_truth():
+    assert len(HARD_TRUTHS) == 20
+    for truth in HARD_TRUTHS:
+        with pypdfium2.PdfDocument(HARD / truth["file"]) as pdf:
+            text = pdf[0].get_textpage().get_text_bounded()
+        if truth["scanned"]:
+            assert text == ""
+            continue
+        v = {k: f["value"] for k, f in truth["fields"].items()}
+        printed = [v[k] for k in ("supplier_name", "supplier_id", "invoice_number")]
+        printed += [f"{Decimal(v[k]):,.2f}" for k in ("subtotal", "vat", "total")]
+        printed += [line["description"] for line in v["line_items"]]
+        assert [p for p in printed if p not in text] == [], truth["id"]
 
 
 def test_supplier_names_differ_from_the_register_only_where_intended():

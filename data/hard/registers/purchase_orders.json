@@ -1,0 +1,154 @@
+[
+  {
+    "po_number": "PO-81526",
+    "supplier_id": "990100066",
+    "description": "Laptop computers, docking stations and setup",
+    "currency": "ILS",
+    "remaining_amount": "89951.40",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-81639",
+    "supplier_id": "990100090",
+    "description": "Office cleaning, including windows and carpets",
+    "currency": "ILS",
+    "remaining_amount": "6442.80",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-81752",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "9548.56",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-81865",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "26002.48",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-81978",
+    "supplier_id": "990100058",
+    "description": "Printing of brochures and product labels",
+    "currency": "ILS",
+    "remaining_amount": "11164.61",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82091",
+    "supplier_id": "990100090",
+    "description": "Office cleaning, including windows and carpets",
+    "currency": "ILS",
+    "remaining_amount": "21889.00",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82204",
+    "supplier_id": "990100033",
+    "description": "Electrical installation, maintenance and repair, including lighting, switchboards and generators",
+    "currency": "ILS",
+    "remaining_amount": "3816.12",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82430",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "8383.90",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82543",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "13546.40",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82656",
+    "supplier_id": "990100041",
+    "description": "Domestic freight and pallet storage",
+    "currency": "ILS",
+    "remaining_amount": "21459.48",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82769",
+    "supplier_id": "990100082",
+    "description": "Office desks, chairs and reception furniture",
+    "currency": "ILS",
+    "remaining_amount": "15593.76",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82882",
+    "supplier_id": "990100025",
+    "description": "Catering for company events",
+    "currency": "ILS",
+    "remaining_amount": "5542.46",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-82995",
+    "supplier_id": "990100025",
+    "description": "Catering for company events",
+    "currency": "ILS",
+    "remaining_amount": "10149.89",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83108",
+    "supplier_id": "990100074",
+    "description": "Bearings, belts and machine lubricants",
+    "currency": "ILS",
+    "remaining_amount": "16665.38",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83221",
+    "supplier_id": "990100066",
+    "description": "Laptop computers, docking stations and setup",
+    "currency": "ILS",
+    "remaining_amount": "32709.60",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83334",
+    "supplier_id": "990100108",
+    "description": "Site guarding and alarm monitoring",
+    "currency": "ILS",
+    "remaining_amount": "18039.84",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83447",
+    "supplier_id": "990100017",
+    "description": "Office stationery and printer supplies",
+    "currency": "ILS",
+    "remaining_amount": "6583.22",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83560",
+    "supplier_id": "990100058",
+    "description": "Printing of brochures and product labels",
+    "currency": "ILS",
+    "remaining_amount": "13587.70",
+    "status": "open"
+  },
+  {
+    "po_number": "PO-83673",
+    "supplier_id": "990100132",
+    "description": "Laboratory measuring instruments",
+    "currency": "EUR",
+    "remaining_amount": "4410.00",
+    "status": "open"
+  }
+]

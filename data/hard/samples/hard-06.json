@@ -1,0 +1,71 @@
+{
+  "id": "hard-06",
+  "file": "hard-06.pdf",
+  "case": "scan",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Wrenfield Cleaning Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100090",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "WF-8059",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-22",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-22",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "13250.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "2385.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "15635.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-82091",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Office cleaning, November 2026",
+          "quantity": "1",
+          "unit_price": "11400.00",
+          "line_total": "11400.00"
+        },
+        {
+          "description": "Window cleaning, interior",
+          "quantity": "1",
+          "unit_price": "1850.00",
+          "line_total": "1850.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "approve",
+  "primary_section": "AP-01 §1.1",
+  "applicable_sections": [
+    "AP-01 §1.1"
+  ],
+  "note": null
+}

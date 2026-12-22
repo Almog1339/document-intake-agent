@@ -1,0 +1,65 @@
+{
+  "id": "hard-08",
+  "file": "hard-08.pdf",
+  "case": "scan_missing_po",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Copperlark Electrical Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100033",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "CL-8133",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-20",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-20",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "4800.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "864.00",
+      "status": "read"
+    },
+    "total": {
+      "value": "5664.00",
+      "status": "read"
+    },
+    "po_number": {
+      "value": null,
+      "status": "absent"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Generator service visit",
+          "quantity": "2",
+          "unit_price": "2400.00",
+          "line_total": "4800.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "reject",
+  "primary_section": "AP-04 §4.1",
+  "applicable_sections": [
+    "AP-04 §4.1"
+  ],
+  "note": null
+}

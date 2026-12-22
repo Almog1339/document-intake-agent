@@ -1,0 +1,65 @@
+{
+  "id": "hard-07",
+  "file": "hard-07.pdf",
+  "case": "supplier_name_mismatch",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Copperlark Energy Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100033",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "CL-8096",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-21",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-21",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "2310.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "415.80",
+      "status": "read"
+    },
+    "total": {
+      "value": "2725.80",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-82204",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "LED panel replacement",
+          "quantity": "11",
+          "unit_price": "210.00",
+          "line_total": "2310.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-03 §3.3",
+  "applicable_sections": [
+    "AP-03 §3.3"
+  ],
+  "note": "One word away from Copperlark Electrical Ltd., with its ID."
+}

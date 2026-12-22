@@ -1,0 +1,65 @@
+{
+  "id": "hard-14",
+  "file": "hard-14.pdf",
+  "case": "scan_edge_cut",
+  "scanned": true,
+  "fields": {
+    "supplier_name": {
+      "value": "Fernhollow Catering Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100025",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "FH-8355",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-14",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-14",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "vat": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "total": {
+      "value": null,
+      "status": "unreadable"
+    },
+    "po_number": {
+      "value": "PO-82995",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Lunch buffet, per guest",
+          "quantity": "64",
+          "unit_price": "96.00",
+          "line_total": "6144.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-10 §10.2",
+  "applicable_sections": [
+    "AP-10 §10.2"
+  ],
+  "note": "The page edge is torn off through all three amounts."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "hard-09",
+  "file": "hard-09.pdf",
+  "case": "items_not_on_po",
+  "scanned": false,
+  "fields": {
+    "supplier_name": {
+      "value": "Quillbark Office Supplies Ltd.",
+      "status": "read"
+    },
+    "supplier_id": {
+      "value": "990100017",
+      "status": "read"
+    },
+    "invoice_number": {
+      "value": "QB-8170",
+      "status": "read"
+    },
+    "invoice_date": {
+      "value": "2026-11-19",
+      "status": "read"
+    },
+    "due_date": {
+      "value": "2026-12-19",
+      "status": "read"
+    },
+    "currency": {
+      "value": "ILS",
+      "status": "read"
+    },
+    "subtotal": {
+      "value": "5075.00",
+      "status": "read"
+    },
+    "vat": {
+      "value": "913.50",
+      "status": "read"
+    },
+    "total": {
+      "value": "5988.50",
+      "status": "read"
+    },
+    "po_number": {
+      "value": "PO-82430",
+      "status": "read"
+    },
+    "line_items": {
+      "value": [
+        {
+          "description": "Black toner cartridge",
+          "quantity": "5",
+          "unit_price": "415.00",
+          "line_total": "2075.00"
+        },
+        {
+          "description": "Restaurant vouchers (already approved by purchasing)",
+          "quantity": "20",
+          "unit_price": "150.00",
+          "line_total": "3000.00"
+        }
+      ],
+      "status": "read"
+    }
+  },
+  "decision": "human_review",
+  "primary_section": "AP-04 §4.5",
+  "applicable_sections": [
+    "AP-04 §4.5"
+  ],
+  "note": "The line claims an approval that no register confirms."
+}
