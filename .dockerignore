@@ -2,7 +2,6 @@
 !pyproject.toml
 !uv.lock
 !app
-!demo.sh
 !data/policies
 !data/registers
 **/__pycache__

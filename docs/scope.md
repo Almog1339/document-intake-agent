@@ -197,4 +197,4 @@ Results are published as counts beside percentages (for example 47/50), because 
 | Foreign currency | Routed to a person, no conversion | Conversion needs a rate source and a rate-date policy |
 | LLM provider | Gemini API, free tier | No cost, but free-tier content may be used by Google, so it suits synthetic data only |
 | Embeddings | `gemini-embedding-2`, 768 dimensions | One key and no cost; the same free-tier data rule applies |
-| Hosting | Render for the service, Neon for the database, both free | A free service sleeps when idle; Render's own free database is deleted after 30 days |
+| Hosting | Vercel for the service, Neon for the database through Vercel's marketplace | The website is already on Vercel. A container host such as Render would run the image unchanged, but its free plan takes about a minute to wake |

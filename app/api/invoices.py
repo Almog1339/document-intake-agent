@@ -7,10 +7,12 @@ from typing import Annotated
 
 import httpx2
 from fastapi import APIRouter, Body, Depends, Header, HTTPException
+from fastapi.testclient import TestClient
 
 from app.decision.registers import load_registers
 from app.gemini import create_client
 from app.integrations.erp import TIMEOUT_SECONDS, ErpClient
+from app.integrations.mock_erp import app as mock_erp
 from app.models.invoice import Invoice
 from app.pipeline import Pipeline, Result
 
@@ -20,13 +22,23 @@ REGISTERS = Path(__file__).parent.parent.parent / "data/registers"
 router = APIRouter()
 
 
+def connect_erp(url: str) -> httpx2.Client:
+    """ERP_URL=mock runs the mock ERP in this process, for hosts that run a single app."""
+    if url == "mock":
+        # TestClient is the synchronous in-process client; nothing goes over the network.
+        # shortcut: each instance has its own mock, so a duplicate can be missed between two of
+        # them. Fine for a demo that forgets invoices after a minute.
+        return TestClient(mock_erp, raise_server_exceptions=False)
+    return httpx2.Client(base_url=url, timeout=TIMEOUT_SECONDS)
+
+
 @lru_cache
 def get_pipeline() -> Pipeline:
     fixed_date = os.environ.get("PROCESSING_DATE")
     return Pipeline(
         # Someone is waiting: about 15 seconds of retries, where a batch run can afford minutes.
         gemini=create_client(attempts=3),
-        erp=ErpClient(httpx2.Client(base_url=os.environ["ERP_URL"], timeout=TIMEOUT_SECONDS)),
+        erp=ErpClient(connect_erp(os.environ["ERP_URL"])),
         registers=load_registers(REGISTERS),
         database_url=os.environ["DATABASE_URL"],
         # The synthetic registers belong to a fixed date; real use would leave this unset.

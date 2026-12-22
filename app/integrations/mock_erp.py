@@ -1,6 +1,7 @@
 """A stand-in for the ERP's invoice API, with failures that can be switched on.
 
 Run: uvicorn app.integrations.mock_erp:app --port 8001
+Or set ERP_URL=mock to run it inside the API's own process, as the public demo does.
 """
 
 import itertools

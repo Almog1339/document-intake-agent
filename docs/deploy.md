@@ -1,31 +1,46 @@
 # Deploying the demo
 
-One container on [Render](https://render.com/docs/free) and a database on [Neon](https://neon.com/pricing). Both free plans were checked on 22 December 2026 and can change.
+The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi), next to the website, as a project of its own. The database is [Neon](https://neon.com/pricing), added from Vercel's marketplace. This setup was tested locally but has not been deployed yet.
 
 | Limit | Effect |
 |---|---|
-| Render stops a free service after 15 idle minutes, and starting takes about a minute | The website wakes the service when a visitor opens the demo |
-| Neon pauses after 5 idle minutes | Adds less than a second |
+| Vercel stops an idle service, and Neon pauses an idle database | The website wakes both when a visitor opens the demo |
+| One request may take 60 seconds, set in `vercel.json` | A run takes about 7 seconds |
 | Gemini's free tier allows 500 requests a day for this model | The website allows 60 live runs a day, 3 per visitor |
 
 ## Steps
 
-1. **Neon:** create a project and copy its connection string.
-2. **Render:** choose New, then Blueprint, and select this repository. It reads `render.yaml`.
-3. Enter the two secrets Render asks for: `DATABASE_URL` from Neon and `GEMINI_API_KEY` from Google AI Studio. Render creates `INTAKE_API_KEY` itself.
-4. Wait for the first start. It creates the vector extension and indexes the policies.
-5. **Vercel:** in the website's project, set `INTAKE_API_URL` to the Render address and `INTAKE_API_KEY` to the value Render created, then redeploy. The website already needs its Redis store for the limits; without it live runs stay off.
+1. **Create the project:** in Vercel choose Add New, then Project, and import this repository. The first deployment fails until the next steps are done. That is intended: the build stops when `INTAKE_API_KEY` is missing, so the service is never open to everyone.
+2. **Add the database:** in the project's Storage tab add Neon, choose its free plan and the Frankfurt region, and connect it to this project. Check the price on that screen before confirming. It sets `DATABASE_URL`.
+3. **Add the settings** under Environment Variables, for Production:
+
+   | Name | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | From Google AI Studio |
+   | `INTAKE_API_KEY` | A new random value, from the command below |
+   | `ERP_URL` | `mock` |
+   | `MOCK_ERP_KEEP_SECONDS` | `60` |
+   | `PROCESSING_DATE` | `2026-12-01` |
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+4. **Redeploy.** The build creates the vector extension and indexes the policies. Later builds embed only the sections that changed.
+5. **Connect the website:** in the website's project set `INTAKE_API_URL` to the service's production address and `INTAKE_API_KEY` to the same value as above, then redeploy. The website already needs its Redis store for the limits; without it live runs stay off.
 
 Check it. The first line must answer `200`, the second `401`:
 
 ```bash
-curl -i https://YOUR-SERVICE.onrender.com/health
+curl -i https://YOUR-SERVICE.vercel.app/health
 ```
 
 ```bash
-curl -i -X POST https://YOUR-SERVICE.onrender.com/invoices
+curl -i -X POST https://YOUR-SERVICE.vercel.app/invoices
 ```
 
 ## What is different from a company's deployment
 
-The mock ERP runs in the same container and forgets invoices after a minute, so that a sample can be posted again. The processing date is fixed, because the synthetic data belongs to it. There is one shared key and no user accounts.
+With `ERP_URL=mock` the mock ERP runs inside the service and forgets invoices after a minute, so that a sample can be posted again. Each running instance has its own mock, so a duplicate sent to two instances can be missed. A company sets `ERP_URL` to its own ERP. The processing date is fixed, because the synthetic data belongs to it. There is one shared key and no user accounts.
+
+The Docker image still runs anywhere that runs containers; `docker compose up` starts the same service with the mock ERP as a separate process.

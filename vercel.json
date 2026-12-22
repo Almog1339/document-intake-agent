@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "buildCommand": "test -n \"$INTAKE_API_KEY\" || { echo 'INTAKE_API_KEY must be set: this service is reachable from the internet.' >&2; exit 1; }; python -m app.index_policies",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{tests/**,scripts/**,docs/**,db/**,data/check/**,data/hard/**,data/samples/**}"
+    }
+  }
+}

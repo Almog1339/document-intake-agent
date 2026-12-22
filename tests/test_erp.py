@@ -2,6 +2,7 @@ import httpx2
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api.invoices import connect_erp
 from app.integrations.erp import (
     MAX_ATTEMPTS,
     ErpBusinessError,
@@ -111,3 +112,11 @@ def test_mock_can_forget_old_invoices():
     client = ErpClient(http, sleep=lambda _: None)
     first, second = (client.post_invoice(INVOICE, key) for key in ("key-1", "key-2"))
     assert first.document_number != second.document_number
+
+
+def test_mock_erp_can_run_inside_the_api():
+    client = ErpClient(connect_erp("mock"))
+    first = client.post_invoice(INVOICE, "in-process")
+    assert first.document_number.startswith("ERP-")
+    assert client.post_invoice(INVOICE, "in-process") == first
+    assert connect_erp("http://erp:8001").base_url.host == "erp"
