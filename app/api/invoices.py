@@ -14,7 +14,7 @@ from app.gemini import create_client
 from app.integrations.erp import TIMEOUT_SECONDS, ErpClient
 from app.integrations.mock_erp import app as mock_erp
 from app.models.invoice import Invoice
-from app.pipeline import Pipeline, Result
+from app.pipeline import Keep, Pipeline, Result
 
 MAX_PDF_BYTES = 5 * 1024 * 1024
 REGISTERS = Path(__file__).parent.parent.parent / "data/registers"
@@ -57,16 +57,21 @@ def check_api_key(x_api_key: Annotated[str | None, Header()] = None) -> None:
 def process_invoice(
     pdf: Annotated[bytes, Body(media_type="application/pdf")],
     pipeline: Annotated[Pipeline, Depends(get_pipeline)],
+    keep: Keep = "private",
 ) -> dict:
     if len(pdf) > MAX_PDF_BYTES:
         raise HTTPException(413, "The file is larger than 5 MB.")
-    return describe(pipeline.process(pdf))
+    return describe(pipeline.process(pdf, keep))
 
 
 @router.post("/invoices/fields", dependencies=[Depends(check_api_key)])
-def process_fields(invoice: Invoice, pipeline: Annotated[Pipeline, Depends(get_pipeline)]) -> dict:
+def process_fields(
+    invoice: Invoice,
+    pipeline: Annotated[Pipeline, Depends(get_pipeline)],
+    keep: Keep = "private",
+) -> dict:
     """Decide on an invoice given as fields, without a PDF. Used to try out edited samples."""
-    return describe(pipeline.process(invoice))
+    return describe(pipeline.process(invoice, keep))
 
 
 def describe(result: Result) -> dict:

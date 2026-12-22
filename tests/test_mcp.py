@@ -3,10 +3,11 @@ import os
 import anyio
 import psycopg
 import pytest
+from fastapi.testclient import TestClient
 from mcp import Client
 
 from app import mcp_server
-from app.mcp_server import server
+from app.mcp_server import SEARCHES, public_app, server
 from app.pipeline import TABLE
 from app.rag.store import TABLE as POLICY_TABLE
 from app.rag.store import Match
@@ -106,3 +107,87 @@ def test_queue_is_listed_with_reasons():
 def test_the_connection_cannot_write():
     with mcp_server._connect() as conn, pytest.raises(psycopg.errors.ReadOnlySqlTransaction):
         conn.execute("DELETE FROM processed_invoices")
+
+
+@pytest.fixture
+def ask():
+    """The public server, asked over HTTP the way an assistant on another computer would."""
+    with TestClient(public_app(), base_url="https://demo.example") as http:
+
+        def send(name, address="198.51.100.7", **arguments):
+            response = http.post(
+                "/mcp",
+                headers={
+                    "Accept": "application/json, text/event-stream",
+                    "MCP-Protocol-Version": "2025-06-18",
+                    "x-real-ip": address,
+                },
+                json={
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {"name": name, "arguments": arguments},
+                },
+            )
+            assert response.status_code == 200, response.text
+            return response.json()["result"]
+
+        yield send
+
+
+def test_public_server_checks_an_invoice_without_a_key(ask, monkeypatch):
+    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    result = ask("check_invoice", **invoice_arguments("wrong_vat"))
+    assert "is not 18 percent" in result["structuredContent"]["problems"][0]
+
+
+def test_an_amount_that_would_fill_the_memory_is_refused(ask):
+    arguments = invoice_arguments("clean") | {"total": "1E+9999999"}
+    result = ask("check_invoice", **arguments)
+    assert result["isError"] and "too large" in result["content"][0]["text"]
+
+
+@pytest.mark.integration
+def test_strangers_see_only_decisions_about_samples(ask):
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        conn.execute(TABLE)
+        conn.execute(
+            "INSERT INTO processed_invoices "
+            "(correlation_id, status, reason, processed_at, is_sample) VALUES "
+            "('mcp-private', 'rejected', 'Private.', now() + interval '2 days', false), "
+            "('mcp-sample', 'rejected', 'Sample.', now() + interval '1 day', true)"
+        )
+    try:
+        shown = ask("list_decisions", status="rejected", limit=20)["structuredContent"]["result"]
+        assert shown[0]["correlation_id"] == "mcp-sample"
+        assert "mcp-private" not in {row["correlation_id"] for row in shown}
+        local = call("list_decisions", status="rejected", limit=1).structured_content["result"]
+        assert local[0]["correlation_id"] == "mcp-private"
+    finally:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("DELETE FROM processed_invoices WHERE correlation_id LIKE 'mcp-%'")
+
+
+@pytest.mark.integration
+def test_public_searches_are_limited_per_visitor_and_in_total(ask, monkeypatch):
+    monkeypatch.setattr(mcp_server, "create_client", lambda **_: None)
+    monkeypatch.setattr(mcp_server, "retrieve", lambda *_: [])
+    monkeypatch.setattr(mcp_server, "SEARCHES_PER_VISITOR", 2)
+    monkeypatch.setattr(mcp_server, "SEARCHES_IN_TOTAL", 3)
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        conn.execute(SEARCHES)
+        conn.execute("DELETE FROM mcp_searches")
+
+    def refused(address):
+        return ask("search_policies", address=address, question="No order?")["isError"]
+
+    try:
+        assert [refused("198.51.100.1") for _ in range(4)] == [False, False, True, True]
+        # The refused attempts did not use up the total: one search is left for somebody else.
+        assert [refused("198.51.100.2") for _ in range(2)] == [False, True]
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            stored = conn.execute("SELECT string_agg(visitor, ' ') FROM mcp_searches").fetchone()[0]
+        assert "198.51" not in stored
+    finally:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+            conn.execute("DELETE FROM mcp_searches")

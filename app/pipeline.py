@@ -32,8 +32,13 @@ CREATE TABLE IF NOT EXISTS processed_invoices (
     section_id text,
     document_number text,
     invoice jsonb
-)
+);
+-- Only the published synthetic samples may be shown to strangers, by the public MCP server.
+ALTER TABLE processed_invoices ADD COLUMN IF NOT EXISTS is_sample boolean NOT NULL DEFAULT false;
 """
+
+# What to keep of an invoice: a row for the queue, a row that anyone may see, or nothing at all.
+Keep = Literal["private", "sample", "nothing"]
 
 Status = Literal["posted", "rejected", "human_review"]
 
@@ -61,7 +66,7 @@ class Pipeline:
     database_url: str
     processing_date: date
 
-    def process(self, source: bytes | Invoice) -> Result:
+    def process(self, source: bytes | Invoice, keep: Keep = "private") -> Result:
         """Process a PDF, or an invoice whose fields are already known."""
         result = Result(correlation_id=str(uuid.uuid4()))
         token = correlation_id.set(result.correlation_id)
@@ -79,7 +84,8 @@ class Pipeline:
                 logger.exception("unexpected_failure")
                 result.reason = "A technical failure stopped the processing."
             try:
-                self._save(result)
+                if keep != "nothing":
+                    self._save(result, is_sample=keep == "sample")
             except psycopg.Error:
                 # The invoice may already be in the ERP, so the caller must still get the result.
                 logger.exception("save_failed")
@@ -140,15 +146,16 @@ class Pipeline:
             log["document_number"] = posting.document_number
             log["attempts"] = posting.attempts
 
-    def _save(self, result: Result) -> None:
+    def _save(self, result: Result, is_sample: bool = False) -> None:
         """Record the outcome. Rows with status human_review are the queue for a person."""
         with psycopg.connect(self.database_url, connect_timeout=3) as conn:
             conn.execute(TABLE)
             conn.execute(
                 """
                 INSERT INTO processed_invoices
-                    (correlation_id, status, reason, section_id, document_number, invoice)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                    (correlation_id, status, reason, section_id, document_number, invoice,
+                     is_sample)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
                 """,
                 [
                     result.correlation_id,
@@ -157,6 +164,7 @@ class Pipeline:
                     result.decision.section_id if result.decision else None,
                     result.document_number,
                     Jsonb(result.invoice.model_dump(mode="json")) if result.invoice else None,
+                    is_sample,
                 ],
             )
 

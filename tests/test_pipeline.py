@@ -172,13 +172,21 @@ def test_unexpected_failure_still_reaches_a_person(run):
 
 
 def test_result_survives_a_failure_to_save(run, monkeypatch):
-    def fail(*_args):
+    def fail(*_args, **_kwargs):
         raise psycopg.OperationalError("database down")
 
     monkeypatch.setattr(Pipeline, "_save", fail)
     result = run("clean")
     assert (result.status, result.document_number) == ("posted", "ERP-5100000001")
     assert any(line["event"] == "save_failed" for line in run.lines)
+
+
+def test_what_a_visitor_sent_is_not_kept(run):
+    run("clean")
+    pdf = (ROOT / f"data/samples/{by_case('clean')['file']}").read_bytes()
+    assert run.saved(run.pipeline.process(pdf, "nothing")) is None
+    run.ids.append((kept := run.pipeline.process(pdf, "sample")).correlation_id)
+    assert run.saved(kept)
 
 
 def test_endpoint_returns_every_stage(run):

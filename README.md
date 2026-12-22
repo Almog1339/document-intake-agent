@@ -73,7 +73,15 @@ curl -X PUT http://localhost:8001/simulation -H "Content-Type: application/json"
 
 ## Ask it from an AI assistant (MCP)
 
-A Model Context Protocol server gives an assistant four read-only tools: `search_policies`, `get_policy_section`, `check_invoice` and `list_decisions`. With the database running and the policies indexed, connect it to Claude Code from this folder:
+A Model Context Protocol server gives an assistant four read-only tools: `search_policies`, `get_policy_section`, `check_invoice` and `list_decisions`. Try the public one, with no key and nothing to install:
+
+```bash
+claude mcp add --transport http document-intake https://document-intake-agent.vercel.app/mcp
+```
+
+Any assistant that supports remote MCP servers can use the same address. It is open to anyone, so it shows only decisions about the synthetic samples, and searches are limited to 20 a day for each visitor and 200 in total.
+
+To run it on your own data, with the database running and the policies indexed, connect it from this folder:
 
 ```bash
 claude mcp add document-intake -- uv run --env-file .env python -m app.mcp_server
