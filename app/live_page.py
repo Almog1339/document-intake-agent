@@ -1,0 +1,61 @@
+"""Shows a run on the demo page while it happens.
+
+The website keeps each run for an hour under a random code. It gives out the code, and accepts a
+new state only with the key that it shares with this service.
+"""
+
+import logging
+import os
+
+import httpx2
+
+logger = logging.getLogger(__name__)
+
+TIMEOUT_SECONDS = 5
+
+
+class UnknownCode(Exception):
+    """The website never gave out this code, or an hour has passed."""
+
+
+def _send(method: str, body: dict | None = None) -> httpx2.Response:
+    return httpx2.request(
+        method,
+        f"{os.environ['SITE_URL'].rstrip('/')}/api/intake/mail",
+        headers={"X-Api-Key": os.environ.get("INTAKE_API_KEY", "")},
+        json=body,
+        timeout=TIMEOUT_SECONDS,
+    )
+
+
+def open_page() -> str | None:
+    """A new code, or None when there is no website to show the run on."""
+    if not os.environ.get("SITE_URL"):
+        return None
+    try:
+        return _send("POST").raise_for_status().json()["code"]
+    except (httpx2.HTTPError, ValueError, KeyError):
+        # The decision matters more than the page, so the run goes on without it.
+        logger.exception("live_page_failed")
+        return None
+
+
+def show(code: str, state: dict) -> bool:
+    """Put the state on the page. False when the website did not take it."""
+    if not os.environ.get("SITE_URL"):
+        raise UnknownCode
+    try:
+        response = _send("PUT", {"code": code, "state": state})
+        if response.status_code == 404:
+            raise UnknownCode
+        response.raise_for_status()
+    except httpx2.HTTPError:
+        logger.exception("live_page_failed")
+        return False
+    return True
+
+
+def address(code: str, language: str) -> str:
+    # After the #, so that the code stays out of server logs.
+    path = "/he/document-intake" if language == "he" else "/document-intake"
+    return f"{os.environ['SITE_URL'].rstrip('/')}{path}#run-{code}"

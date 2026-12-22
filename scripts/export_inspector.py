@@ -32,6 +32,7 @@ from scripts.eval_decision import PROCESSING_DATE
 from scripts.export_demo import DECISIONS, EXTRACTIONS, ROOT, recorded_runs, write
 
 DATABASE = "intake_export"
+WRONG_VAT = "invoice-002"
 
 
 def main() -> None:
@@ -62,7 +63,12 @@ def fill(url: str) -> None:
     pipeline = Pipeline(None, None, registers, url, PROCESSING_DATE)
     for sample, run in recorded_runs(*results, registers).items():
         if run["decision"]:
-            decision = Decision(run["decision"]["decision"], "", run["decision"]["section_id"], "")
+            decision = Decision(
+                run["decision"]["decision"],
+                "",
+                run["decision"]["section_id"],
+                run["decision"]["quote"],
+            )
             pipeline._save(
                 Result(
                     sample,
@@ -149,6 +155,10 @@ async def conversation(url: str) -> dict:
     truth = json.loads((ROOT / "data/samples/invoice-008.json").read_text())["fields"]
     invoice = {name: field["value"] for name, field in truth.items() if field["value"] is not None}
     calls = [
+        ("submit_sample_invoice", {"sample_id": WRONG_VAT}),
+        ("explain_decision", {"correlation_id": "invoice-008"}),
+        ("get_purchase_order", {"po_number": "PO-70904"}),
+        ("summarize_decisions", {}),
         ("search_policies", {"question": "Can we pay an invoice before the goods are delivered?"}),
         ("search_policies", {"question": "What happens when there is no purchase order number?"}),
         ("get_policy_section", {"section_id": "AP-04 §4.5"}),

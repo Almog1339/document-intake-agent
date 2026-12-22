@@ -1,7 +1,8 @@
 """An MCP server that lets an AI assistant ask about policies, invoices and past decisions.
 
-Every tool only reads. There is deliberately no tool to approve, reject or post an invoice: those
-stay behind the pipeline and its checks, whatever a conversation asks for.
+An assistant can also submit an invoice. It cannot choose the outcome: there is deliberately no tool
+to approve, reject or post, and a submitted invoice goes through the whole pipeline and its checks,
+whatever a conversation asks for. Every other tool only reads.
 
 Run (stdio): uv run --env-file .env python -m app.mcp_server
 The API also serves it at /mcp, open to anyone. There it shows only decisions about the published
@@ -10,6 +11,7 @@ samples, and limits the searches, because each one uses the free Gemini quota.
 
 import hashlib
 import hmac
+import json
 import os
 from datetime import date
 from decimal import Decimal
@@ -24,14 +26,21 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 from starlette.applications import Starlette
 
+from app import live_page
+from app.api.invoices import describe, get_pipeline
 from app.decision.facts import compute_facts
-from app.decision.registers import load_registers
+from app.decision.registers import PastInvoice, PurchaseOrder, load_registers
 from app.gemini import create_client
 from app.models.invoice import Invoice, LineItem
 from app.rag.store import retrieve
 
-REGISTERS = load_registers(Path(__file__).parent.parent / "data/registers")
-READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
+DATA = Path(__file__).parent.parent / "data"
+REGISTERS = load_registers(DATA / "registers")
+SAMPLES = {path.stem: json.loads(path.read_text()) for path in sorted(DATA.glob("samples/*.json"))}
+READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False)
+SUBMITS = ToolAnnotations(
+    read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False
+)
 
 SEARCHES_PER_VISITOR = 20  # A day.
 SEARCHES_IN_TOTAL = 200
@@ -48,12 +57,26 @@ CREATE TABLE IF NOT EXISTS mcp_searches (
 server = MCPServer(
     name="document-intake",
     instructions=(
-        "Read-only access to an accounts payable agent: search its policies, check the facts of an "
-        "invoice, and look up what was decided and why. It cannot approve, reject or post an "
-        "invoice. Quote policy text exactly and name its section."
+        "An accounts payable agent: search its policies, look up suppliers and purchase orders, "
+        "check or submit an invoice, and see what was decided and why. You can submit an invoice, "
+        "but only the agent decides about it. Use synthetic invoices only. When a tool returns "
+        "live_page, show that link to the user. Quote policy text exactly and name its section."
     ),
     log_level="WARNING",
 )
+
+
+Text = Annotated[str, Field(max_length=120)]
+Items = Annotated[list[LineItem], Field(max_length=20)]
+LiveCode = Annotated[
+    str | None,
+    Field(
+        description="A code the user copied from the demo page, to show the run on their open page"
+    ),
+]
+Language = Annotated[
+    Literal["en", "he"], Field(description="The language of the live page: the user's language")
+]
 
 
 class PolicySection(BaseModel):
@@ -78,6 +101,64 @@ class DecidedInvoice(BaseModel):
     reason: str
     section_id: str | None
     document_number: str | None
+
+
+class Decided(BaseModel):
+    outcome: Literal["posted", "rejected", "human_review"]
+    reason: str
+    section_id: str | None
+    quote: str | None
+    problems: list[str]
+    in_order: list[str]
+    document_number: str | None
+    live_page: str | None = Field(description="Shows the whole run, for one hour")
+
+
+class SampleInvoice(BaseModel):
+    sample_id: str
+    shows: str
+    supplier_name: str | None
+    invoice_number: str | None
+    invoice_date: str | None
+    po_number: str | None
+    total: str | None
+    currency: str | None
+    scanned: bool
+
+
+class SupplierRecord(BaseModel):
+    supplier_id: str
+    name: str
+    status: Literal["active", "blocked"]
+    purchase_orders: list[PurchaseOrder]
+    past_invoices: list[PastInvoice]
+
+
+class PurchaseOrderRecord(PurchaseOrder):
+    supplier_name: str | None
+
+
+class ExplainedDecision(DecidedInvoice):
+    quote: str | None
+    problems: list[str]
+    in_order: list[str]
+    invoice: dict | None
+    note: str
+
+
+class RuleCount(BaseModel):
+    section_id: str
+    runs: int
+
+
+class DecisionSummary(BaseModel):
+    runs: int
+    different_invoices: int
+    posted: int
+    rejected: int
+    human_review: int
+    by_rule: list[RuleCount]
+    note: str
 
 
 def _connect() -> psycopg.Connection:
@@ -120,6 +201,26 @@ def _count_search(visitor: str) -> None:
             "Today's searches on this public demo are used up. The other tools still work, and "
             "get_policy_section reads any section by its ID."
         )
+
+
+def _as_invoice(values: dict) -> Invoice:
+    """An invoice as the assistant gave it. What it left out counts as missing on the document."""
+    amounts = [values["subtotal"], values["vat"], values["total"]]
+    for item in values["line_items"]:
+        amounts += [item.quantity, item.unit_price, item.line_total]
+    # Printing a number like 1E+9999999 in full would take all the memory.
+    if not all(-LARGEST_AMOUNT <= amount <= LARGEST_AMOUNT for amount in amounts):
+        raise ToolError("An amount is too large.")
+    return Invoice(
+        **{
+            name: {
+                "value": value,
+                "status": "absent" if value is None else "read",
+                "confidence": 1.0,
+            }
+            for name, value in values.items()
+        }
+    )
 
 
 def _today() -> date:
@@ -183,22 +284,7 @@ def check_invoice(
 
     Leave out what the invoice does not show. This reports facts and does not decide.
     """
-    values = {k: v for k, v in locals().items() if k in Invoice.model_fields}
-    amounts = [subtotal, vat, total]
-    amounts += [n for item in line_items for n in (item.quantity, item.unit_price, item.line_total)]
-    # Printing a number like 1E+9999999 in full would take all the memory.
-    if not all(-LARGEST_AMOUNT <= amount <= LARGEST_AMOUNT for amount in amounts):
-        raise ToolError("An amount is too large.")
-    invoice = Invoice(
-        **{
-            name: {
-                "value": value,
-                "status": "absent" if value is None else "read",
-                "confidence": 1.0,
-            }
-            for name, value in values.items()
-        }
-    )
+    invoice = _as_invoice({k: v for k, v in locals().items() if k in Invoice.model_fields})
     facts = compute_facts(invoice, REGISTERS, _today())
     return InvoiceCheck(
         problems=[p.text for p in facts.problems],
@@ -236,6 +322,209 @@ def list_decisions(
     return [DecidedInvoice(**dict(zip(names, row, strict=True))) for row in rows]
 
 
+@server.tool(annotations=READ_ONLY)
+def explain_decision(correlation_id: str, ctx: Context) -> ExplainedDecision:
+    """Everything behind one decision: the invoice, the checks, the rule and the quote.
+
+    Take the correlation_id from list_decisions.
+    """
+    names = list(DecidedInvoice.model_fields)
+    with _connect() as conn:
+        row = conn.execute(
+            """
+            SELECT correlation_id, invoice #>> '{invoice_number,value}', status, reason,
+                   section_id, document_number, quote, invoice
+            FROM processed_invoices WHERE correlation_id = %s AND (is_sample OR %s)
+            """,
+            [correlation_id, _visitor(ctx) is None],
+        ).fetchone()
+    if row is None:
+        raise ToolError(f"There is no decision {correlation_id}.")
+    *decided, quote, invoice = row
+    facts = compute_facts(Invoice.model_validate(invoice), REGISTERS, _today()) if invoice else None
+    return ExplainedDecision(
+        **dict(zip(names, decided, strict=True)),
+        quote=quote,
+        problems=[p.text for p in facts.problems] if facts else [],
+        in_order=facts.observations if facts else [],
+        invoice={name: field["value"] for name, field in invoice.items()} if invoice else None,
+        note=(
+            "The problems and in_order lists were checked again now, against today's registers. "
+            "A missing quote was not kept: get_policy_section reads the rule."
+        ),
+    )
+
+
+@server.tool(annotations=READ_ONLY)
+def summarize_decisions(ctx: Context) -> DecisionSummary:
+    """Count the decisions by outcome and by the policy section behind them."""
+    everything = _visitor(ctx) is None
+    with _connect() as conn:
+        outcomes = conn.execute(
+            """
+            SELECT count(*), count(DISTINCT invoice #>> '{invoice_number,value}'),
+                   count(*) FILTER (WHERE status = 'posted'),
+                   count(*) FILTER (WHERE status = 'rejected'),
+                   count(*) FILTER (WHERE status = 'human_review')
+            FROM processed_invoices WHERE is_sample OR %s
+            """,
+            [everything],
+        ).fetchone()
+        rules = conn.execute(
+            """
+            SELECT section_id, count(*) FROM processed_invoices
+            WHERE section_id IS NOT NULL AND (is_sample OR %s)
+            GROUP BY section_id ORDER BY count(*) DESC, section_id
+            """,
+            [everything],
+        ).fetchall()
+    names = ["runs", "different_invoices", "posted", "rejected", "human_review"]
+    return DecisionSummary(
+        **dict(zip(names, outcomes, strict=True)),
+        by_rule=[RuleCount(section_id=section, runs=count) for section, count in rules],
+        note="These count runs. An invoice that was run several times is counted each time.",
+    )
+
+
+@server.tool(annotations=READ_ONLY)
+def find_supplier(
+    query: Annotated[str, Field(min_length=2, max_length=120, description="A name or an ID")],
+) -> list[SupplierRecord]:
+    """Look up suppliers by name or ID, with their purchase orders and past invoices."""
+    text = query.strip().casefold()
+    found = [s for s in REGISTERS.suppliers if text in s.name.casefold() or text == s.supplier_id]
+    if not text or not found:
+        raise ToolError(f"No supplier in the register matches {query!r}.")
+    return [
+        SupplierRecord(
+            **supplier.model_dump(),
+            purchase_orders=[
+                o for o in REGISTERS.purchase_orders if o.supplier_id == supplier.supplier_id
+            ],
+            past_invoices=[
+                i for i in REGISTERS.invoice_history if i.supplier_id == supplier.supplier_id
+            ],
+        )
+        for supplier in found
+    ]
+
+
+@server.tool(annotations=READ_ONLY)
+def get_purchase_order(
+    po_number: Annotated[str, Field(max_length=120, description="For example: PO-70113")],
+) -> PurchaseOrderRecord:
+    """Read one purchase order: what it covers, its supplier, and how much is left on it."""
+    wanted = po_number.strip().upper()
+    order = next((o for o in REGISTERS.purchase_orders if o.po_number == wanted), None)
+    if order is None:
+        raise ToolError(f"There is no purchase order {po_number}.")
+    supplier = next((s for s in REGISTERS.suppliers if s.supplier_id == order.supplier_id), None)
+    return PurchaseOrderRecord(
+        **order.model_dump(), supplier_name=supplier.name if supplier else None
+    )
+
+
+@server.tool(annotations=READ_ONLY)
+def list_sample_invoices(
+    search: Annotated[
+        str, Field(max_length=120, description="Part of a case or supplier, such as vat")
+    ] = "",
+) -> list[SampleInvoice]:
+    """List the synthetic invoices that submit_sample_invoice can run, and what each one shows."""
+    text = search.strip().casefold().replace(" ", "_")
+    rows = []
+    for sample_id, sample in SAMPLES.items():
+        values = {name: field["value"] for name, field in sample["fields"].items()}
+        supplier = (values["supplier_name"] or "").casefold().replace(" ", "_")
+        if text in sample["case"] or text in supplier:
+            shown = {name: values[name] for name in SampleInvoice.model_fields if name in values}
+            rows.append(
+                SampleInvoice(
+                    sample_id=sample_id,
+                    shows=sample["case"].replace("_", " "),
+                    scanned=sample["scanned"],
+                    **shown,
+                )
+            )
+    return rows
+
+
+@server.tool(annotations=SUBMITS)
+def submit_sample_invoice(
+    sample_id: Annotated[str, Field(description="For example: invoice-008")],
+    live_code: LiveCode = None,
+    language: Language = "en",
+) -> Decided:
+    """Send one of the synthetic sample PDFs through the whole agent, live. Takes up to a minute.
+
+    The agent reads the PDF, finds the policy, decides, and posts to a mock ERP if it approves.
+    Show the user the link in live_page.
+    """
+    if sample_id not in SAMPLES:
+        raise ToolError(f"There is no sample {sample_id}. list_sample_invoices shows them all.")
+    pdf = (DATA / "samples" / f"{sample_id}.pdf").read_bytes()
+    return _submit(pdf, sample_id, live_code, language)
+
+
+@server.tool(annotations=SUBMITS)
+def submit_invoice(
+    supplier_name: Text,
+    line_items: Items,
+    subtotal: Decimal,
+    vat: Decimal,
+    total: Decimal,
+    supplier_id: Text | None = None,
+    invoice_number: Text | None = None,
+    invoice_date: date | None = None,
+    due_date: date | None = None,
+    po_number: Text | None = None,
+    currency: Text = "ILS",
+    live_code: LiveCode = None,
+    language: Language = "en",
+) -> Decided:
+    """Send an invoice through the agent, live. Takes up to a minute.
+
+    Synthetic invoices only, never a real one: the demo runs on a free AI tier. If the user attached
+    a file, read it and copy its values exactly. Leave out what the invoice does not show, and never
+    guess or correct a value. The agent finds the policy, decides, and posts to a mock ERP if it
+    approves. Show the user the link in live_page.
+    """
+    invoice = _as_invoice({k: v for k, v in locals().items() if k in Invoice.model_fields})
+    return _submit(invoice, "fields", live_code, language)
+
+
+def _submit(source: bytes | Invoice, origin: str, live_code: str | None, language: str) -> Decided:
+    code = live_code.strip().lower() if live_code else live_page.open_page()
+    try:
+        on_page = code is not None and live_page.show(code, {"state": "running"})
+        # Nothing is kept here: strangers can read the list of decisions.
+        run = describe(get_pipeline().process(source, "nothing"))
+        if run["decision"] is None:
+            # The pipeline hands an invoice to a person when the AI is unavailable. Right in a
+            # company, but here it would look like a decision about this invoice.
+            if on_page:
+                live_page.show(code, {"state": "error", "reason": "busy"})
+            raise ToolError("The AI service is busy, so nothing was decided. Try again later.")
+        if on_page:
+            on_page = live_page.show(code, {"state": "done", "run": run, "origin": origin})
+    except live_page.UnknownCode:
+        raise ToolError(
+            "This live code is unknown or has expired. Ask the user for a new one from the demo "
+            "page, or submit without a code."
+        ) from None
+    problems = run["problem_count"]
+    return Decided(
+        outcome=run["status"],
+        reason=run["reason"],
+        section_id=run["decision"]["section_id"],
+        quote=run["decision"]["quote"],
+        problems=run["checked_facts"][:problems],
+        in_order=run["checked_facts"][problems:],
+        document_number=run["document_number"],
+        live_page=live_page.address(code, language) if on_page else None,
+    )
+
+
 def public_app() -> Starlette:
     """The server over HTTP at /mcp, without sessions, so that any instance can answer."""
     return server.streamable_http_app(
@@ -248,4 +537,5 @@ def public_app() -> Starlette:
 
 
 if __name__ == "__main__":
+    os.environ.setdefault("ERP_URL", "mock")
     server.run()

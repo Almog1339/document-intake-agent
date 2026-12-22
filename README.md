@@ -23,8 +23,9 @@ flowchart TD
   ver -->|reject| sup["Back to the supplier"]
   ver -->|unsure| person["Human queue"]
   erp -->|business error| person
-  mcp["MCP server, read-only"] -.-> ret
-  mcp -.-> person
+  mcp["AI assistant<br/>MCP server"] -.->|submits| ext
+  mcp -.->|asks| ret
+  mcp -.->|asks| person
 ```
 
 The model reads, decides and quotes. Code computes the facts, checks the answer and talks to the ERP. Code can send an invoice to a person; it can never turn an answer into an approval.
@@ -73,7 +74,19 @@ curl -X PUT http://localhost:8001/simulation -H "Content-Type: application/json"
 
 ## Ask it from an AI assistant (MCP)
 
-A Model Context Protocol server gives an assistant four read-only tools: `search_policies`, `get_policy_section`, `check_invoice` and `list_decisions`. Try the public one, with no key and nothing to install:
+A Model Context Protocol server gives an assistant eleven tools:
+
+| Tool | What it does |
+|---|---|
+| `submit_sample_invoice` | Runs one of the 50 sample PDFs through the whole agent, live |
+| `submit_invoice` | Does the same with the values of an invoice that the assistant read or the user made up |
+| `check_invoice` | Reports the facts about an invoice, with no AI and no decision |
+| `search_policies`, `get_policy_section` | Finds the policy closest to a question, or reads one in full |
+| `find_supplier`, `get_purchase_order` | Looks up the registers |
+| `list_decisions`, `explain_decision`, `summarize_decisions` | Shows what was decided, why, and how often |
+| `list_sample_invoices` | Lists the samples and what each one shows |
+
+The two submitting tools return the decision and a link that shows the run on the [demo page](https://www.almogamos.com/document-intake#mcp) for an hour. With a code from that page, the run opens by itself on the page the user already has open. All the other tools only read. Try the public server, with no key and nothing to install:
 
 ```bash
 claude mcp add --transport http document-intake https://document-intake-agent.vercel.app/mcp
@@ -81,7 +94,7 @@ claude mcp add --transport http document-intake https://document-intake-agent.ve
 
 In ChatGPT on the web (Business, Enterprise and Edu plans), open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button, choose "Add custom MCP server", paste the address above, choose "No authentication" and create it as a plugin.
 
-Any other assistant that supports remote MCP servers can use the same address. It is open to anyone, so it shows only decisions about the synthetic samples, and searches are limited to 20 a day for each visitor and 200 in total.
+Any other assistant that supports remote MCP servers can use the same address. It is open to anyone, so it shows only decisions about the synthetic samples, keeps no submitted invoice, and limits searches to 20 a day for each visitor and 200 in total. Submissions have no limit of their own: they stop when the free daily Gemini quota runs out.
 
 To run it on your own data, with the database running and the policies indexed, connect it from this folder:
 
@@ -89,7 +102,7 @@ To run it on your own data, with the database running and the policies indexed, 
 claude mcp add document-intake -- uv run --env-file .env python -m app.mcp_server
 ```
 
-A question to `search_policies` is sent to Google to be embedded, so the free-tier data rule applies to it as well.
+A question to `search_policies` is sent to Google to be embedded, so the free-tier data rule applies to it as well. The same goes for a submitted invoice.
 
 ## Develop
 
@@ -177,7 +190,8 @@ uv run ruff check . && uv run ruff format --check .
 | `app/decision` | Computed facts, decision engine and verification |
 | `app/integrations` | ERP client with retries, and the mock ERP |
 | `app/pipeline.py` | Joins the stages, logs them and records the outcome |
-| `app/mcp_server.py` | Read-only tools for AI assistants |
+| `app/mcp_server.py` | Tools for AI assistants |
+| `app/live_page.py` | Shows an assistant's run on the demo page |
 | `app/models` | Shared Pydantic schemas |
 | `data/policies` | Synthetic internal policies |
 | `data/samples` | 50 synthetic invoices (PDF), each with its ground truth (JSON) |
@@ -230,7 +244,8 @@ The full report, with every table, six failures and what each one changed: **[do
 - **`POST /invoices` is open only on localhost.** When `INTAKE_API_KEY` is set, callers must send it in the `X-Api-Key` header. The website's server holds the key and sends the published samples, a sample with edited fields (`POST /invoices/fields`), or the one PDF a visitor emailed to a personal address that works once. An emailed invoice is not stored (`keep=nothing`).
 - **The demo repeats the fact checks in the browser,** so that an edited invoice is checked at once and without the service. The Python code stays the source: `scripts/export_demo.py` exports 150 random cases, and the website's tests fail if the two disagree.
 - **The demo page plays recorded runs by default.** They are exported from the saved measurements by `scripts/export_demo.py`, and only the ERP step runs during the export. A visitor always gets an answer, and the free quota is kept for live runs.
-- **The MCP server cannot act.** There is no tool to approve, reject or post, and its database connection is read-only as well. An assistant can be talked into things, so a decision always goes through the pipeline and its checks.
+- **An assistant can submit an invoice, never decide about it.** There is no tool to approve, reject or post. An assistant can be talked into things, so every invoice goes through the pipeline and its checks. The tools that look things up use a read-only database connection.
+- **`submit_invoice` trusts the values it is given.** The assistant read the document, not this agent, so the scan checks do not apply, and the demo page says so. In a company the assistant would hand over the file. The tool does not take a link to a file, because a public server that opens any address it is given can be aimed at private ones.
 - **A search result is not a rule that applies.** A vector search always finds the nearest text. Asked about paying in advance, it returns sections about dates, because no policy covers it. The tool's description tells the assistant to say so.
 - **uv with a lockfile.** The container and developer machines install the same versions.
 - **The container runs as an unprivileged user, and both ports bind to localhost.** The development database password is in the Compose file, so it must not be reachable from the network.

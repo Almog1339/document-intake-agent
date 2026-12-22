@@ -21,6 +21,7 @@ The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi)
    | `ERP_URL` | `mock` |
    | `MOCK_ERP_KEEP_SECONDS` | `60` |
    | `PROCESSING_DATE` | `2026-12-01` |
+   | `SITE_URL` | The website's address. MCP submissions show their run there. Without it they return only the decision |
 
    ```bash
    (umask 077; openssl rand -hex 32 | tr -d '\n' > ~/.intake-api-key) && pbcopy < ~/.intake-api-key

@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS processed_invoices (
 );
 -- Only the published synthetic samples may be shown to strangers, by the public MCP server.
 ALTER TABLE processed_invoices ADD COLUMN IF NOT EXISTS is_sample boolean NOT NULL DEFAULT false;
+ALTER TABLE processed_invoices ADD COLUMN IF NOT EXISTS quote text;
 """
 
 # What to keep of an invoice: a row for the queue, a row that anyone may see, or nothing at all.
@@ -154,8 +155,8 @@ class Pipeline:
                 """
                 INSERT INTO processed_invoices
                     (correlation_id, status, reason, section_id, document_number, invoice,
-                     is_sample)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                     is_sample, quote)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 [
                     result.correlation_id,
@@ -165,6 +166,7 @@ class Pipeline:
                     result.document_number,
                     Jsonb(result.invoice.model_dump(mode="json")) if result.invoice else None,
                     is_sample,
+                    result.decision.quote if result.decision else None,
                 ],
             )
 
