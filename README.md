@@ -4,7 +4,7 @@ Reads supplier invoices, extracts structured data, finds the internal policy tha
 
 All data is synthetic. See [docs/scope.md](docs/scope.md) for the problem, the schema, the decision rules and the success criteria.
 
-**Status:** complete as a prototype. The pipeline runs from a PDF to a document number in a mock ERP and is measured on 86 synthetic invoices. It is ready to deploy but not deployed; see [docs/deploy.md](docs/deploy.md).
+**Status:** complete as a prototype. The pipeline runs from a PDF to a document number in a mock ERP and is measured on 86 synthetic invoices. The service is deployed on Vercel and needs an access key; see [docs/deploy.md](docs/deploy.md).
 
 ## The problem
 

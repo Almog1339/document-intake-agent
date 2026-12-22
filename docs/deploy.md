@@ -1,11 +1,11 @@
 # Deploying the demo
 
-The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi), next to the website, as a project of its own. The database is [Neon](https://neon.com/pricing), added from Vercel's marketplace. This setup was tested locally but has not been deployed yet.
+The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi), next to the website, as a project of its own. The database is [Neon](https://neon.com/pricing), added from Vercel's marketplace. It was first deployed this way on 22 December 2026.
 
 | Limit | Effect |
 |---|---|
 | Vercel stops an idle service, and Neon pauses an idle database | The website wakes both when a visitor opens the demo |
-| One request may take 60 seconds, set in `vercel.json` | A run takes about 7 seconds |
+| One request may take 60 seconds, set in `vercel.json` | A run takes about 7 seconds. When Gemini is overloaded it answers 503 and the service waits and retries; the first live run met two of these and took 22 seconds |
 | Gemini's free tier allows 500 requests a day for this model | The website allows 60 live runs a day, 3 per visitor |
 
 ## Steps
@@ -17,13 +17,13 @@ The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi)
    | Name | Value |
    |---|---|
    | `GEMINI_API_KEY` | From Google AI Studio |
-   | `INTAKE_API_KEY` | A new random value, from the command below |
+   | `INTAKE_API_KEY` | A new random value. The command below (macOS) saves it to a private file and copies it, because Vercel does not show a secret again |
    | `ERP_URL` | `mock` |
    | `MOCK_ERP_KEEP_SECONDS` | `60` |
    | `PROCESSING_DATE` | `2026-12-01` |
 
    ```bash
-   openssl rand -hex 32
+   (umask 077; openssl rand -hex 32 | tr -d '\n' > ~/.intake-api-key) && pbcopy < ~/.intake-api-key
    ```
 
 4. **Redeploy.** The build creates the vector extension and indexes the policies. Later builds embed only the sections that changed.
