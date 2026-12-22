@@ -6,7 +6,7 @@ The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi)
 |---|---|
 | Vercel stops an idle service, and Neon pauses an idle database | The website wakes both when a visitor opens the demo |
 | One request may take 60 seconds, set in `vercel.json` | A run takes about 7 seconds. When Gemini is overloaded it answers 503 and the service waits and retries; the first live run met two of these and took 22 seconds |
-| Gemini's free tier allows 500 requests a day for this model | The website allows 60 live runs a day, 3 per visitor |
+| Gemini's free tier allows 500 requests a day for this model | When it runs out, the website says the service is busy and offers the recorded runs |
 
 ## Steps
 
