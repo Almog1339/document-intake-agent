@@ -1,6 +1,7 @@
 import os
 
 import anyio
+import httpx2
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
@@ -293,6 +294,26 @@ def test_nothing_runs_for_an_unknown_code_or_sample(page):
     assert call("submit_sample_invoice", sample_id="invoice-008", live_code="wrong").is_error
     assert call("submit_sample_invoice", sample_id="../registers/suppliers").is_error
     assert page["sources"] == []
+
+
+@pytest.mark.parametrize(
+    ("status", "state", "unknown"),
+    [
+        (404, "running", True),
+        (400, "running", True),  # The website's answer to a code of the wrong shape.
+        (400, "done", False),  # The report was refused, but the decision must still arrive.
+        (503, "running", False),
+    ],
+)
+def test_a_wrong_code_is_told_apart_from_a_website_problem(status, state, unknown, monkeypatch):
+    monkeypatch.setenv("SITE_URL", "https://site.example")
+    answer = httpx2.Response(status, request=httpx2.Request("PUT", "https://site.example"))
+    monkeypatch.setattr(live_page, "_send", lambda *_: answer)
+    if unknown:
+        with pytest.raises(live_page.UnknownCode):
+            live_page.show("abc", {"state": state})
+    else:
+        assert live_page.show("abc", {"state": state}) is False
 
 
 def test_a_busy_ai_is_an_error_and_not_a_decision(page):
