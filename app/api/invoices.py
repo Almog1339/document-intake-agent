@@ -42,7 +42,7 @@ def get_pipeline() -> Pipeline:
         registers=load_registers(REGISTERS),
         database_url=os.environ["DATABASE_URL"],
         # The synthetic registers belong to a fixed date; real use would leave this unset.
-        processing_date=date.fromisoformat(fixed_date) if fixed_date else date.today(),
+        processing_date=date.fromisoformat(fixed_date) if fixed_date else None,
     )
 
 

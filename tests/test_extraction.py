@@ -128,6 +128,13 @@ def test_malformed_value_is_unreadable_and_not_guessed(name, value):
     assert (field.value, field.status) == (None, "unreadable")
 
 
+def test_a_blank_value_is_unreadable_and_not_missing():
+    pdf, truth = load("invoice-003")
+    answer = perfect_answer(truth)
+    answer["invoice_number"].update(value=" ", source_text=" ")
+    assert extract(pdf, client_returning(answer)).invoice.invoice_number.status == "unreadable"
+
+
 def test_value_marked_absent_is_dropped():
     pdf, truth = load("invoice-003")
     answer = perfect_answer(truth)

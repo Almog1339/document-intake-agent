@@ -1,8 +1,8 @@
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Any, Literal, Self
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, field_validator, model_validator
 from pydantic import Field as Constraint
 
 KEY_FIELDS = (
@@ -26,6 +26,16 @@ class Field[T](BaseModel):
     status: Status
     confidence: float = Constraint(ge=0, le=1)
     issue: str | None = None  # Why a check rejected the extracted value.
+
+    @model_validator(mode="before")
+    @classmethod
+    def blank_is_not_a_value(cls, data: Any) -> Any:
+        if not isinstance(data, dict) or not isinstance(data.get("value"), str):
+            return data
+        data = data | {"value": data["value"].strip()}
+        if data["value"] or data.get("status") != "read":
+            return data
+        return data | {"value": None, "status": "unreadable", "issue": "the value is blank"}
 
     @model_validator(mode="after")
     def value_only_when_read(self) -> Self:
@@ -53,6 +63,11 @@ class Invoice(BaseModel):
     total: Field[Decimal]
     po_number: Field[str]
     line_items: Field[list[LineItem]]
+
+    @field_validator("currency", "po_number")
+    @classmethod
+    def codes_in_capitals(cls, field: Field[str]) -> Field[str]:
+        return field.model_copy(update={"value": field.value.upper()}) if field.value else field
 
     def uncertain_key_fields(self) -> list[str]:
         """Key fields a person has to look at (policy AP-10)."""

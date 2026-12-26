@@ -1,4 +1,5 @@
 import os
+from datetime import date
 
 import anyio
 import httpx2
@@ -281,6 +282,27 @@ def test_a_submitted_invoice_is_decided_and_shown_live(page):
     assert result["live_page"] == "https://site.example/he/document-intake#run-newcode234"
     assert page["states"] == [("newcode234", "running", None), ("newcode234", "done", "fields")]
     assert page["sources"][0] == invoice_from(by_case("wrong_vat"))
+
+
+def test_a_blank_number_is_missing_and_a_rewritten_duplicate_is_found(monkeypatch):
+    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    blank = invoice_arguments("clean") | {"invoice_number": " "}
+    problems = call("check_invoice", **blank).structured_content["problems"]
+    assert problems == ["The invoice does not show these mandatory details: invoice_number."]
+    duplicate = invoice_arguments("duplicate")
+    duplicate["invoice_number"] = duplicate["invoice_number"].lower()
+    problems = call("check_invoice", **duplicate).structured_content["problems"]
+    assert any("already has an invoice" in problem for problem in problems)
+
+
+def test_the_assistant_is_told_which_day_counts_as_today(page, monkeypatch):
+    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    for tool in ("check_invoice", "submit_invoice"):
+        result = call(tool, **invoice_arguments("future_date")).structured_content
+        assert result["processing_date"] == "2026-12-01"
+    monkeypatch.delenv("PROCESSING_DATE")
+    result = call("check_invoice", **invoice_arguments("clean")).structured_content
+    assert result["processing_date"] == date.today().isoformat()
 
 
 def test_a_sample_goes_to_the_page_that_is_open(page):
