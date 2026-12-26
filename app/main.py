@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import health, invoices
+from app.api import guide, health, invoices
 from app.logs import configure_logging
 from app.mcp_server import public_app
 
@@ -20,4 +20,5 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Enterprise Document Intake Agent", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(invoices.router)
+app.include_router(guide.router)
 app.mount("/", mcp_app)  # Serves /mcp. Last, because it matches every path.

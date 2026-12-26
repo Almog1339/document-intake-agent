@@ -193,6 +193,7 @@ uv run ruff check . && uv run ruff format --check .
 | `app/integrations` | ERP client with retries, and the mock ERP |
 | `app/pipeline.py` | Joins the stages, logs them and records the outcome |
 | `app/mcp_server.py` | Tools for AI assistants |
+| `app/guide.py` | Answers questions of the demo page's guide, with three read-only MCP tools |
 | `app/live_page.py` | Shows an assistant's run on the demo page |
 | `app/models` | Shared Pydantic schemas |
 | `data/policies` | Synthetic internal policies |
