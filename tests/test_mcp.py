@@ -1,6 +1,8 @@
 import os
+from datetime import date
 
 import anyio
+import httpx2
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
@@ -282,6 +284,27 @@ def test_a_submitted_invoice_is_decided_and_shown_live(page):
     assert page["sources"][0] == invoice_from(by_case("wrong_vat"))
 
 
+def test_a_blank_number_is_missing_and_a_rewritten_duplicate_is_found(monkeypatch):
+    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    blank = invoice_arguments("clean") | {"invoice_number": " "}
+    problems = call("check_invoice", **blank).structured_content["problems"]
+    assert problems == ["The invoice does not show these mandatory details: invoice_number."]
+    duplicate = invoice_arguments("duplicate")
+    duplicate["invoice_number"] = duplicate["invoice_number"].lower()
+    problems = call("check_invoice", **duplicate).structured_content["problems"]
+    assert any("already has an invoice" in problem for problem in problems)
+
+
+def test_the_assistant_is_told_which_day_counts_as_today(page, monkeypatch):
+    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    for tool in ("check_invoice", "submit_invoice"):
+        result = call(tool, **invoice_arguments("future_date")).structured_content
+        assert result["processing_date"] == "2026-12-01"
+    monkeypatch.delenv("PROCESSING_DATE")
+    result = call("check_invoice", **invoice_arguments("clean")).structured_content
+    assert result["processing_date"] == date.today().isoformat()
+
+
 def test_a_sample_goes_to_the_page_that_is_open(page):
     result = call("submit_sample_invoice", sample_id="invoice-008", live_code=" OPENCODE23 ")
     assert result.structured_content["live_page"].endswith("#run-opencode23")
@@ -293,6 +316,26 @@ def test_nothing_runs_for_an_unknown_code_or_sample(page):
     assert call("submit_sample_invoice", sample_id="invoice-008", live_code="wrong").is_error
     assert call("submit_sample_invoice", sample_id="../registers/suppliers").is_error
     assert page["sources"] == []
+
+
+@pytest.mark.parametrize(
+    ("status", "state", "unknown"),
+    [
+        (404, "running", True),
+        (400, "running", True),  # The website's answer to a code of the wrong shape.
+        (400, "done", False),  # The report was refused, but the decision must still arrive.
+        (503, "running", False),
+    ],
+)
+def test_a_wrong_code_is_told_apart_from_a_website_problem(status, state, unknown, monkeypatch):
+    monkeypatch.setenv("SITE_URL", "https://site.example")
+    answer = httpx2.Response(status, request=httpx2.Request("PUT", "https://site.example"))
+    monkeypatch.setattr(live_page, "_send", lambda *_: answer)
+    if unknown:
+        with pytest.raises(live_page.UnknownCode):
+            live_page.show("abc", {"state": state})
+    else:
+        assert live_page.show("abc", {"state": state}) is False
 
 
 def test_a_busy_ai_is_an_error_and_not_a_decision(page):

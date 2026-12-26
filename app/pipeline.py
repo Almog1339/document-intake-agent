@@ -65,7 +65,7 @@ class Pipeline:
     erp: ErpClient
     registers: Registers
     database_url: str
-    processing_date: date
+    processing_date: date | None  # None means the day on which each invoice is processed.
 
     def process(self, source: bytes | Invoice, keep: Keep = "private") -> Result:
         """Process a PDF, or an invoice whose fields are already known."""
@@ -99,6 +99,7 @@ class Pipeline:
             correlation_id.reset(token)
 
     def _run(self, source: bytes | Invoice, result: Result) -> None:
+        today = self.processing_date or date.today()
         # Logs carry statuses, rule IDs and counts, not the invoice's contents. An error message
         # from the ERP can name the supplier ID or the invoice number.
         if isinstance(source, Invoice):
@@ -114,17 +115,15 @@ class Pipeline:
                 log["tokens"] = extraction.input_tokens + extraction.output_tokens
 
         with _stage("retrieval") as log:
-            result.facts = compute_facts(result.invoice, self.registers, self.processing_date)
+            result.facts = compute_facts(result.invoice, self.registers, today)
             queries = policy_queries(result.invoice, result.facts)
             with psycopg.connect(self.database_url, connect_timeout=3) as conn:
-                result.sections = retrieve(conn, self.gemini, queries, self.processing_date)
+                result.sections = retrieve(conn, self.gemini, queries, today)
             log["problems_found"] = len(result.facts.problems)
             log["sections"] = [s.section_id for s in result.sections]
 
         with _stage("decision") as log:
-            decision = decide(
-                self.gemini, result.invoice, result.facts, result.sections, self.processing_date
-            )
+            decision = decide(self.gemini, result.invoice, result.facts, result.sections, today)
             result.decision, result.reason = decision, decision.reason
             log["decision"] = decision.decision
             log["section_id"] = decision.section_id

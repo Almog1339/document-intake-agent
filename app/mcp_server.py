@@ -60,7 +60,9 @@ server = MCPServer(
         "An accounts payable agent: search its policies, look up suppliers and purchase orders, "
         "check or submit an invoice, and see what was decided and why. You can submit an invoice, "
         "but only the agent decides about it. Use synthetic invoices only. When a tool returns "
-        "live_page, show that link to the user. Quote policy text exactly and name its section."
+        "live_page, show that link to the user. When an invoice is rejected as future-dated, tell "
+        "the user which processing_date it was checked against. Quote policy text exactly and "
+        "name its section."
     ),
     log_level="WARNING",
 )
@@ -79,6 +81,15 @@ Language = Annotated[
 ]
 
 
+ProcessingDate = Annotated[
+    date,
+    Field(
+        description="The day that counted as today. The demo fixes it, because its data belongs to "
+        "that day, so an invoice with a later date is rejected as future-dated"
+    ),
+]
+
+
 class PolicySection(BaseModel):
     section_id: str
     title: str
@@ -91,6 +102,7 @@ class InvoiceCheck(BaseModel):
     in_order: list[str]
     registered_supplier_name: str | None
     purchase_order_covers: str | None
+    processing_date: ProcessingDate
     note: str
 
 
@@ -111,6 +123,7 @@ class Decided(BaseModel):
     problems: list[str]
     in_order: list[str]
     document_number: str | None
+    processing_date: ProcessingDate
     live_page: str | None = Field(description="Shows the whole run, for one hour")
 
 
@@ -205,6 +218,8 @@ def _count_search(visitor: str) -> None:
 
 def _as_invoice(values: dict) -> Invoice:
     """An invoice as the assistant gave it. What it left out counts as missing on the document."""
+    blank = [name for name, value in values.items() if isinstance(value, str) and not value.strip()]
+    values = values | dict.fromkeys(blank)
     amounts = [values["subtotal"], values["vat"], values["total"]]
     for item in values["line_items"]:
         amounts += [item.quantity, item.unit_price, item.line_total]
@@ -291,6 +306,7 @@ def check_invoice(
         in_order=facts.observations,
         registered_supplier_name=facts.supplier.name if facts.supplier else None,
         purchase_order_covers=facts.order.description if facts.order else None,
+        processing_date=_today(),
         note=(
             "Not checked here: whether the billed items are what the order covers, and whether two "
             "different supplier names mean the same company."
@@ -521,6 +537,7 @@ def _submit(source: bytes | Invoice, origin: str, live_code: str | None, languag
         problems=run["checked_facts"][:problems],
         in_order=run["checked_facts"][problems:],
         document_number=run["document_number"],
+        processing_date=_today(),
         live_page=live_page.address(code, language) if on_page else None,
     )
 

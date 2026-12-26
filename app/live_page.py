@@ -46,7 +46,9 @@ def show(code: str, state: dict) -> bool:
         raise UnknownCode
     try:
         response = _send("PUT", {"code": code, "state": state})
-        if response.status_code == 404:
+        # A 400 to the first state means a malformed code. Later it means a refused report.
+        malformed = response.status_code == 400 and state["state"] == "running"
+        if response.status_code == 404 or malformed:
             raise UnknownCode
         response.raise_for_status()
     except httpx2.HTTPError:

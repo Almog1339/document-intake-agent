@@ -125,6 +125,8 @@ def _check_amounts(facts: Facts, invoice: Invoice) -> None:
     if total is not None and total <= 0:
         facts.review("The total is zero or negative.")
     if currency is None:
+        if invoice.currency.status == "absent":
+            facts.review("The invoice does not show a currency, so its amounts were not checked.")
         return
     if currency in limits.FOREIGN_CURRENCIES:
         facts.review(f"The invoice is in a foreign currency, {currency}.")
@@ -137,7 +139,16 @@ def _check_amounts(facts: Facts, invoice: Invoice) -> None:
     errors = amount_errors(invoice)
     for error in errors:
         facts.reject(f"The amounts do not add up: {error}.")
-    if not errors:
+    # Not here: a missing total and an unreadable key field are already problems of their own.
+    missing = [name for name in ("subtotal", "vat") if getattr(invoice, name).status == "absent"]
+    if invoice.line_items.value is None:
+        missing.append("line_items")
+    if missing:
+        facts.review(
+            f"The invoice has no readable {', '.join(missing)}, so not all amounts were checked."
+        )
+    all_read = None not in (subtotal, vat, total, invoice.line_items.value)
+    if not errors and all_read:
         facts.observations.append("The line items, subtotal, VAT and total add up.")
     if vat is not None and subtotal is not None:
         expected = subtotal * limits.VAT_PERCENT / 100
@@ -186,7 +197,7 @@ def _check_history(facts: Facts, invoice: Invoice, registers: Registers) -> None
     if supplier_id is None or number is None:
         return
     past = [p for p in registers.invoice_history if p.supplier_id == supplier_id]
-    if any(p.invoice_number == number for p in past):
+    if any(_plain(p.invoice_number) == _plain(number) for p in past):
         facts.reject(
             "The invoice history already has an invoice with the same supplier ID and the same "
             "invoice number."
@@ -199,3 +210,8 @@ def _check_history(facts: Facts, invoice: Invoice, registers: Registers) -> None
             "The invoice history has an invoice from the same supplier with a different number, "
             f"the same total and a date no more than {limits.DUPLICATE_WINDOW_DAYS} days apart."
         )
+
+
+def _plain(number: str) -> str:
+    """An invoice number without the differences that only come from how it was typed."""
+    return "".join(number.split()).casefold()

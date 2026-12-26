@@ -251,3 +251,26 @@ def test_invoice_given_as_fields_skips_extraction(run):
         app.dependency_overrides.clear()
     assert (body["status"], body["problem_count"]) == ("posted", 0)
     assert not [line for line in run.lines if line["event"].startswith("extraction")]
+
+
+def test_without_a_fixed_date_every_invoice_is_checked_against_its_own_day(run, monkeypatch):
+    # The service keeps one pipeline for as long as it runs, so the day must not be kept with it.
+    class Clock(date):
+        day = date(2026, 12, 1)
+
+        @classmethod
+        def today(cls):
+            return cls.day
+
+    monkeypatch.setattr(pipeline_module, "date", Clock)
+    invoice = invoice_from(by_case("future_date"))
+    gemini = ScriptedGemini(*[answer("human_review", None)] * 2)
+    pipeline = Pipeline(gemini, None, REGISTERS, os.environ["DATABASE_URL"], None)
+
+    def is_future():
+        problems = pipeline.process(invoice, "nothing").facts.problems
+        return any("later than the processing date" in p.text for p in problems)
+
+    assert is_future()
+    Clock.day = date(2026, 12, 21)
+    assert not is_future()
