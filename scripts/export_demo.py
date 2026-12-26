@@ -214,6 +214,15 @@ def random_facts(extraction, registers: Registers, count: int = 150) -> list[dic
             name = rng.choice(KEY_FIELDS)
             status = rng.choice(["absent", "unreadable"])
             fields[name] = {"value": None, "status": status, "confidence": 0.9, "issue": None}
+        # The slips that once got past the checks.
+        if rng.random() < 0.15:
+            past = rng.choice(registers.invoice_history)
+            put("supplier_id", past.supplier_id)
+            put("invoice_number", rng.choice([past.invoice_number.lower(), "", " "]))
+        if rng.random() < 0.1 and fields["po_number"]["value"]:
+            put("po_number", fields["po_number"]["value"].lower())
+        if rng.random() < 0.05:
+            fields["line_items"] = {"value": None, "status": "absent", "confidence": 1.0}
         facts = compute_facts(Invoice.model_validate(fields), registers, PROCESSING_DATE)
         cases.append(
             {

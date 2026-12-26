@@ -13,11 +13,13 @@ import hashlib
 import hmac
 import json
 import os
+import time
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Literal
 
+import httpx2
 import psycopg
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -27,12 +29,14 @@ from pydantic import BaseModel, Field
 from starlette.applications import Starlette
 
 from app import live_page
-from app.api.invoices import describe, get_pipeline
+from app.api.invoices import MAX_PDF_BYTES, describe, get_pipeline
+from app.attachments import AttachmentError, fetch_pdf
 from app.decision.facts import compute_facts
 from app.decision.registers import PastInvoice, PurchaseOrder, load_registers
 from app.gemini import create_client
 from app.models.invoice import Invoice, LineItem
 from app.rag.store import retrieve
+from app.today import SAMPLES_DATE, today
 
 DATA = Path(__file__).parent.parent / "data"
 REGISTERS = load_registers(DATA / "registers")
@@ -45,6 +49,12 @@ SUBMITS = ToolAnnotations(
 SEARCHES_PER_VISITOR = 20  # A day.
 SEARCHES_IN_TOTAL = 200
 LARGEST_AMOUNT = 10**12
+SCAN_WAIT_SECONDS = 40  # The host stops a request after 60.
+SCAN_ERRORS = {
+    "unreadable": "The agent could not read this document. Try another PDF.",
+    "noPdf": "What arrived was not a PDF. Try another file.",
+    "busy": "The AI service is busy, so nothing was decided. Try again later.",
+}
 SEARCHES = """
 CREATE TABLE IF NOT EXISTS mcp_searches (
     day date NOT NULL,
@@ -59,10 +69,11 @@ server = MCPServer(
     instructions=(
         "An accounts payable agent: search its policies, look up suppliers and purchase orders, "
         "check or submit an invoice, and see what was decided and why. You can submit an invoice, "
-        "but only the agent decides about it. Use synthetic invoices only. When a tool returns "
-        "live_page, show that link to the user. When an invoice is rejected as future-dated, tell "
-        "the user which processing_date it was checked against. Quote policy text exactly and "
-        "name its section."
+        "but only the agent decides about it. Use synthetic invoices only. When "
+        "the user has a PDF, use scan_document, so that the agent reads it itself. When a tool "
+        "returns live_page or upload_page, show that link to the user. When an invoice is rejected "
+        "as future-dated, tell the user which processing_date it was checked against. Quote policy "
+        "text exactly and name its section."
     ),
     log_level="WARNING",
 )
@@ -84,8 +95,8 @@ Language = Annotated[
 ProcessingDate = Annotated[
     date,
     Field(
-        description="The day that counted as today. The demo fixes it, because its data belongs to "
-        "that day, so an invoice with a later date is rejected as future-dated"
+        description="The day that counted as today. The published samples have fixed dates, so "
+        "they keep a fixed day; every other invoice is judged on the real day"
     ),
 ]
 
@@ -120,11 +131,31 @@ class Decided(BaseModel):
     reason: str
     section_id: str | None
     quote: str | None
+    extracted: dict = Field(description="The invoice, as the agent read it or was given it")
     problems: list[str]
     in_order: list[str]
     document_number: str | None
     processing_date: ProcessingDate
     live_page: str | None = Field(description="Shows the whole run, for one hour")
+
+
+class AttachedFile(BaseModel):
+    """The shape in which ChatGPT hands over an attachment. It checks that these fields exist."""
+
+    download_url: str
+    file_id: str
+    mime_type: str = ""
+    file_name: str = ""
+
+
+class ScanLink(BaseModel):
+    upload_page: str = Field(description="Give this link to the user. It works for an hour")
+    code: str = Field(description="For get_scan_result")
+
+
+class ScanResult(BaseModel):
+    state: Literal["waiting", "running", "done"]
+    decision: Decided | None = None
 
 
 class SampleInvoice(BaseModel):
@@ -238,11 +269,6 @@ def _as_invoice(values: dict) -> Invoice:
     )
 
 
-def _today() -> date:
-    fixed = os.environ.get("PROCESSING_DATE")
-    return date.fromisoformat(fixed) if fixed else date.today()
-
-
 @server.tool(annotations=READ_ONLY)
 def search_policies(
     question: Annotated[str, Field(min_length=3, max_length=500)],
@@ -257,7 +283,7 @@ def search_policies(
     if visitor := _visitor(ctx):
         _count_search(visitor)
     with _connect() as conn:
-        matches = retrieve(conn, create_client(attempts=3), [question], _today())
+        matches = retrieve(conn, create_client(attempts=3), [question], today())
     return [
         PolicySection(
             section_id=m.section_id, title=m.title, text=m.text, similarity=round(m.similarity, 3)
@@ -300,13 +326,13 @@ def check_invoice(
     Leave out what the invoice does not show. This reports facts and does not decide.
     """
     invoice = _as_invoice({k: v for k, v in locals().items() if k in Invoice.model_fields})
-    facts = compute_facts(invoice, REGISTERS, _today())
+    facts = compute_facts(invoice, REGISTERS, today())
     return InvoiceCheck(
         problems=[p.text for p in facts.problems],
         in_order=facts.observations,
         registered_supplier_name=facts.supplier.name if facts.supplier else None,
         purchase_order_covers=facts.order.description if facts.order else None,
-        processing_date=_today(),
+        processing_date=today(),
         note=(
             "Not checked here: whether the billed items are what the order covers, and whether two "
             "different supplier names mean the same company."
@@ -349,15 +375,16 @@ def explain_decision(correlation_id: str, ctx: Context) -> ExplainedDecision:
         row = conn.execute(
             """
             SELECT correlation_id, invoice #>> '{invoice_number,value}', status, reason,
-                   section_id, document_number, quote, invoice
+                   section_id, document_number, quote, invoice, is_sample
             FROM processed_invoices WHERE correlation_id = %s AND (is_sample OR %s)
             """,
             [correlation_id, _visitor(ctx) is None],
         ).fetchone()
     if row is None:
         raise ToolError(f"There is no decision {correlation_id}.")
-    *decided, quote, invoice = row
-    facts = compute_facts(Invoice.model_validate(invoice), REGISTERS, _today()) if invoice else None
+    *decided, quote, invoice, is_sample = row
+    day = SAMPLES_DATE if is_sample else today()
+    facts = compute_facts(Invoice.model_validate(invoice), REGISTERS, day) if invoice else None
     return ExplainedDecision(
         **dict(zip(names, decided, strict=True)),
         quote=quote,
@@ -479,7 +506,7 @@ def submit_sample_invoice(
     if sample_id not in SAMPLES:
         raise ToolError(f"There is no sample {sample_id}. list_sample_invoices shows them all.")
     pdf = (DATA / "samples" / f"{sample_id}.pdf").read_bytes()
-    return _submit(pdf, sample_id, live_code, language)
+    return _submit(pdf, sample_id, live_code, language, SAMPLES_DATE)
 
 
 @server.tool(annotations=SUBMITS)
@@ -498,29 +525,97 @@ def submit_invoice(
     live_code: LiveCode = None,
     language: Language = "en",
 ) -> Decided:
-    """Send an invoice through the agent, live. Takes up to a minute.
+    """Send an invoice through the agent as values, live. Takes up to a minute.
 
-    Synthetic invoices only, never a real one: the demo runs on a free AI tier. If the user attached
-    a file, read it and copy its values exactly. Leave out what the invoice does not show, and never
-    guess or correct a value. The agent finds the policy, decides, and posts to a mock ERP if it
-    approves. Show the user the link in live_page.
+    Synthetic invoices only, never a real one: the demo runs on a free AI tier. The agent sees only
+    the values; to have it read a PDF, use scan_document. If you copy the values from a file, copy
+    them exactly. Leave out what the invoice does not show, and never guess or correct a value.
+    The agent finds the policy, decides, and posts to a mock ERP if it approves. Show the user the
+    link in live_page.
     """
     invoice = _as_invoice({k: v for k, v in locals().items() if k in Invoice.model_fields})
-    return _submit(invoice, "fields", live_code, language)
+    return _submit(invoice, "fields", live_code, language, today())
 
 
-def _submit(source: bytes | Invoice, origin: str, live_code: str | None, language: str) -> Decided:
+@server.tool(annotations=SUBMITS, meta={"openai/fileParams": ["file"]})
+def scan_document(
+    file: AttachedFile, live_code: LiveCode = None, language: Language = "en"
+) -> Decided:
+    """Send an invoice PDF that the user attached to this chat, digital or scanned, to the agent.
+
+    The agent reads the document itself, then checks and decides. Takes up to a minute. Made-up
+    invoices only, never a real one. This works in ChatGPT, which fills in the file by itself. When
+    you cannot hand over the attachment, never invent a file: call open_upload_page.
+    """
+    try:
+        pdf = fetch_pdf(file.download_url, MAX_PDF_BYTES)
+    except AttachmentError as error:
+        raise ToolError(f"{error} open_upload_page gives the user another way.") from None
+    return _submit(pdf, "document", live_code, language, today())
+
+
+@server.tool(annotations=SUBMITS)
+def open_upload_page(language: Language = "en") -> ScanLink:
+    """A personal page where the user drops an invoice PDF, for a chat that cannot hand over files.
+
+    Use it when scan_document cannot take the attachment, as in Claude. Give the user the link in
+    upload_page and tell them to use a made-up invoice, never a real one. When they say that they
+    uploaded it, call get_scan_result with the code.
+    """
+    code = live_page.open_page()
+    if code is None:
+        raise ToolError("The upload page is not available now. Try again later.")
+    return ScanLink(upload_page=live_page.address(code, language, "upload"), code=code)
+
+
+@server.tool(annotations=READ_ONLY)
+def get_scan_result(
+    code: Annotated[str, Field(max_length=20, description="The code from open_upload_page")],
+    language: Language = "en",
+) -> ScanResult:
+    """What the agent read in the PDF the user uploaded, and what it decided.
+
+    Waits for a run that is under way. The state waiting means that no PDF has arrived yet.
+    """
+    code = code.strip().lower()
+    deadline = time.monotonic() + SCAN_WAIT_SECONDS
+    try:
+        seen = live_page.read(code)
+        while seen["state"] == "running" and time.monotonic() < deadline:
+            time.sleep(3)
+            seen = live_page.read(code)
+    except live_page.UnknownCode:
+        raise ToolError(
+            "This code is unknown or has expired. Start again with open_upload_page."
+        ) from None
+    except httpx2.HTTPError:
+        raise ToolError("The result cannot be read right now. Try again in a moment.") from None
+    if seen["state"] == "error":
+        raise ToolError(SCAN_ERRORS.get(seen["reason"], SCAN_ERRORS["busy"]))
+    if seen["state"] != "done":
+        return ScanResult(state=seen["state"])
+    return ScanResult(
+        state="done",
+        decision=_decided(seen["run"], today(), live_page.address(code, language)),
+    )
+
+
+def _submit(
+    source: bytes | Invoice, origin: str, live_code: str | None, language: str, day: date
+) -> Decided:
     code = live_code.strip().lower() if live_code else live_page.open_page()
     try:
         on_page = code is not None and live_page.show(code, {"state": "running"})
         # Nothing is kept here: strangers can read the list of decisions.
-        run = describe(get_pipeline().process(source, "nothing"))
+        run = describe(get_pipeline().process(source, "nothing", day))
         if run["decision"] is None:
             # The pipeline hands an invoice to a person when the AI is unavailable. Right in a
             # company, but here it would look like a decision about this invoice.
+            unreadable = run["reason"].startswith("The document could not be read")
+            problem = "unreadable" if unreadable else "busy"
             if on_page:
-                live_page.show(code, {"state": "error", "reason": "busy"})
-            raise ToolError("The AI service is busy, so nothing was decided. Try again later.")
+                live_page.show(code, {"state": "error", "reason": problem})
+            raise ToolError(SCAN_ERRORS[problem])
         if on_page:
             on_page = live_page.show(code, {"state": "done", "run": run, "origin": origin})
     except live_page.UnknownCode:
@@ -528,17 +623,25 @@ def _submit(source: bytes | Invoice, origin: str, live_code: str | None, languag
             "This live code is unknown or has expired. Ask the user for a new one from the demo "
             "page, or submit without a code."
         ) from None
+    return _decided(run, day, live_page.address(code, language) if on_page else None)
+
+
+def _decided(run: dict, day: date, link: str | None) -> Decided:
     problems = run["problem_count"]
     return Decided(
         outcome=run["status"],
         reason=run["reason"],
         section_id=run["decision"]["section_id"],
         quote=run["decision"]["quote"],
+        extracted={
+            name: field["value"] if field["status"] == "read" else f"({field['status']})"
+            for name, field in run["invoice"].items()
+        },
         problems=run["checked_facts"][:problems],
         in_order=run["checked_facts"][problems:],
         document_number=run["document_number"],
-        processing_date=_today(),
-        live_page=live_page.address(code, language) if on_page else None,
+        processing_date=day,
+        live_page=link,
     )
 
 

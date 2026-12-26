@@ -74,12 +74,14 @@ curl -X PUT http://localhost:8001/simulation -H "Content-Type: application/json"
 
 ## Ask it from an AI assistant (MCP)
 
-A Model Context Protocol server gives an assistant eleven tools:
+A Model Context Protocol server gives an assistant fourteen tools:
 
 | Tool | What it does |
 |---|---|
 | `submit_sample_invoice` | Runs one of the 50 sample PDFs through the whole agent, live |
 | `submit_invoice` | Does the same with the values of an invoice that the assistant read or the user made up |
+| `scan_document` | Takes a PDF attached in ChatGPT; the agent reads it and decides |
+| `open_upload_page`, `get_scan_result` | The same for an assistant that cannot hand over files: a personal upload page, then the result |
 | `check_invoice` | Reports the facts about an invoice, with no AI and no decision |
 | `search_policies`, `get_policy_section` | Finds the policy closest to a question, or reads one in full |
 | `find_supplier`, `get_purchase_order` | Looks up the registers |

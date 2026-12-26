@@ -20,7 +20,6 @@ The service runs on [Vercel](https://vercel.com/docs/frameworks/backend/fastapi)
    | `INTAKE_API_KEY` | A new random value. The command below (macOS) saves it to a private file and copies it, because Vercel does not show a secret again |
    | `ERP_URL` | `mock` |
    | `MOCK_ERP_KEEP_SECONDS` | `60` |
-   | `PROCESSING_DATE` | `2026-12-01` |
    | `SITE_URL` | The website's address. MCP submissions show their run there. Without it they return only the decision |
 
    ```bash
@@ -42,6 +41,6 @@ curl -i -X POST https://YOUR-SERVICE.vercel.app/invoices
 
 ## What is different from a company's deployment
 
-With `ERP_URL=mock` the mock ERP runs inside the service and forgets invoices after a minute, so that a sample can be posted again. Each running instance has its own mock, so a duplicate sent to two instances can be missed. A company sets `ERP_URL` to its own ERP. The processing date is fixed, because the synthetic data belongs to it. There is one shared key and no user accounts.
+With `ERP_URL=mock` the mock ERP runs inside the service and forgets invoices after a minute, so that a sample can be posted again. Each running instance has its own mock, so a duplicate sent to two instances can be missed. A company sets `ERP_URL` to its own ERP. The published samples are always judged as of 1 December 2026, because their dates are printed on them; every other invoice is judged on the real day. There is one shared key and no user accounts.
 
 The Docker image still runs anywhere that runs containers; `docker compose up` starts the same service with the mock ERP as a separate process.

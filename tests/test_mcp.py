@@ -9,11 +9,13 @@ from fastapi.testclient import TestClient
 from mcp import Client
 
 from app import live_page, mcp_server
+from app.api.invoices import describe
 from app.decision.decide import Decision
 from app.mcp_server import SEARCHES, public_app, server
 from app.pipeline import TABLE, Result
 from app.rag.store import TABLE as POLICY_TABLE
 from app.rag.store import Match
+from app.today import SAMPLES_DATE
 from tests.helpers import by_case, invoice_from
 
 
@@ -30,7 +32,7 @@ def invoice_arguments(case):
     return {name: field["value"] for name, field in fields.items() if field["value"] is not None}
 
 
-SUBMITTING = {"submit_invoice", "submit_sample_invoice"}
+SUBMITTING = {"submit_invoice", "submit_sample_invoice", "scan_document", "open_upload_page"}
 
 
 def test_only_submitting_is_not_read_only_and_no_tool_decides():
@@ -49,6 +51,7 @@ def test_only_submitting_is_not_read_only_and_no_tool_decides():
         "find_supplier",
         "get_purchase_order",
         "list_sample_invoices",
+        "get_scan_result",
     } | SUBMITTING
     assert {t.name for t in tools if not t.annotations.read_only_hint} == SUBMITTING
 
@@ -63,7 +66,7 @@ def test_only_submitting_is_not_read_only_and_no_tool_decides():
     ],
 )
 def test_check_invoice_reports_the_facts(case, problem, monkeypatch):
-    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    monkeypatch.setattr(mcp_server, "today", lambda: SAMPLES_DATE)
     result = call("check_invoice", **invoice_arguments(case)).structured_content
     assert bool(result["problems"]) == (problem is not None)
     if problem:
@@ -147,7 +150,7 @@ def ask():
 
 
 def test_public_server_checks_an_invoice_without_a_key(ask, monkeypatch):
-    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    monkeypatch.setattr(mcp_server, "today", lambda: SAMPLES_DATE)
     result = ask("check_invoice", **invoice_arguments("wrong_vat"))
     assert "is not 18 percent" in result["structuredContent"]["problems"][0]
 
@@ -254,13 +257,21 @@ def test_samples_are_listed_and_searched():
 @pytest.fixture
 def page(monkeypatch):
     """The website and the pipeline, replaced. Holds what each one was given."""
-    seen = {"states": [], "sources": [], "decision": Decision("reject", "VAT.", "AP-05 §1", "Q")}
+    seen = {
+        "reason": "VAT.",
+        "states": [],
+        "sources": [],
+        "days": [],
+        "decision": Decision("reject", "VAT.", "AP-05 §1", "Q"),
+    }
 
     class Pipeline:
-        def process(self, source, keep):
+        def process(self, source, keep, on):
             assert keep == "nothing"
+            seen["days"].append(on)
             seen["sources"].append(source)
-            return Result("id", "rejected", "VAT.", decision=seen["decision"])
+            invoice = invoice_from(by_case("wrong_vat"))
+            return Result("id", "rejected", seen["reason"], invoice, decision=seen["decision"])
 
     def show(code, state):
         if code not in ("newcode234", "opencode23"):
@@ -285,7 +296,7 @@ def test_a_submitted_invoice_is_decided_and_shown_live(page):
 
 
 def test_a_blank_number_is_missing_and_a_rewritten_duplicate_is_found(monkeypatch):
-    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
+    monkeypatch.setattr(mcp_server, "today", lambda: SAMPLES_DATE)
     blank = invoice_arguments("clean") | {"invoice_number": " "}
     problems = call("check_invoice", **blank).structured_content["problems"]
     assert problems == ["The invoice does not show these mandatory details: invoice_number."]
@@ -295,14 +306,81 @@ def test_a_blank_number_is_missing_and_a_rewritten_duplicate_is_found(monkeypatc
     assert any("already has an invoice" in problem for problem in problems)
 
 
-def test_the_assistant_is_told_which_day_counts_as_today(page, monkeypatch):
-    monkeypatch.setenv("PROCESSING_DATE", "2026-12-01")
-    for tool in ("check_invoice", "submit_invoice"):
-        result = call(tool, **invoice_arguments("future_date")).structured_content
-        assert result["processing_date"] == "2026-12-01"
-    monkeypatch.delenv("PROCESSING_DATE")
-    result = call("check_invoice", **invoice_arguments("clean")).structured_content
-    assert result["processing_date"] == date.today().isoformat()
+def test_only_samples_are_judged_on_a_fixed_day(page, monkeypatch):
+    monkeypatch.setattr(mcp_server, "today", lambda: date(2031, 5, 6))
+    typed = call("submit_invoice", **invoice_arguments("clean")).structured_content
+    sample = call("submit_sample_invoice", sample_id="invoice-008").structured_content
+    assert (typed["processing_date"], sample["processing_date"]) == ("2031-05-06", "2026-12-01")
+    assert page["days"] == [date(2031, 5, 6), SAMPLES_DATE]
+    checked = call("check_invoice", **invoice_arguments("clean")).structured_content
+    assert checked["processing_date"] == "2031-05-06"
+
+
+ATTACHED = {"download_url": "https://files.oaiusercontent.com/x?sig=secret", "file_id": "file_1"}
+
+
+def test_an_attached_pdf_is_read_by_the_agent(page, monkeypatch):
+    monkeypatch.setattr(mcp_server, "fetch_pdf", lambda url, _: b"%PDF-" + url[-6:].encode())
+    result = call("scan_document", file=ATTACHED).structured_content
+    assert page["sources"] == [b"%PDF-secret"]
+    assert result["outcome"] == "rejected"
+    assert result["extracted"]["total"] == by_case("wrong_vat")["fields"]["total"]["value"]
+    assert page["states"][-1] == ("newcode234", "done", "document")
+    page["decision"], page["reason"] = None, "The document could not be read: blurred."
+    failed = call("scan_document", file=ATTACHED)
+    assert failed.is_error and "could not read" in failed.content[0].text
+
+
+def test_a_file_from_elsewhere_is_refused_with_another_way(page):
+    result = call("scan_document", file=ATTACHED | {"download_url": "https://evil.example/a.pdf"})
+    assert result.is_error and "open_upload_page" in result.content[0].text
+    assert page["sources"] == []
+
+
+def test_chatgpt_accepts_the_shape_of_the_file():
+    async def run():
+        async with Client(server) as client:
+            return (await client.list_tools()).tools
+
+    tool = next(t for t in anyio.run(run) if t.name == "scan_document")
+    assert tool.meta["openai/fileParams"] == ["file"]
+    assert "file" in tool.input_schema["required"]
+    shape = tool.input_schema["$defs"]["AttachedFile"]
+    assert set(shape["properties"]) == {"download_url", "file_id", "mime_type", "file_name"}
+    assert set(shape["required"]) == {"download_url", "file_id"}
+
+
+def test_a_document_is_sent_by_link_and_its_result_comes_back(page, monkeypatch):
+    link = call("open_upload_page", language="he").structured_content
+    assert link["upload_page"] == "https://site.example/he/document-intake#upload-newcode234"
+    result = Result("id", "rejected", "VAT.", decision=page["decision"])
+    result.invoice = invoice_from(by_case("scan_field_lost"))
+    states = [
+        {"state": "waiting"},
+        {"state": "running"},
+        {"state": "done", "run": describe(result)},
+        {"state": "error", "reason": "unreadable"},
+    ]
+    monkeypatch.setattr(live_page, "read", lambda code: states.pop(0))
+    monkeypatch.setattr(mcp_server.time, "sleep", lambda _: None)
+    waiting = call("get_scan_result", code=link["code"]).structured_content
+    assert (waiting["state"], waiting["decision"]) == ("waiting", None)
+    done = call("get_scan_result", code=" NEWCODE234 ").structured_content
+    assert done["decision"]["extracted"]["total"] == "(unreadable)"
+    assert done["decision"]["extracted"]["supplier_name"] == result.invoice.supplier_name.value
+    assert (done["decision"]["outcome"], done["decision"]["section_id"]) == ("rejected", "AP-05 §1")
+    assert done["decision"]["live_page"].endswith("#run-newcode234")
+    failed = call("get_scan_result", code=link["code"])
+    assert failed.is_error and "could not read" in failed.content[0].text
+
+
+@pytest.mark.parametrize(("status", "text"), [(404, "expired"), (503, "cannot be read right now")])
+def test_a_scan_result_that_cannot_be_fetched_is_an_error(status, text, monkeypatch):
+    monkeypatch.setenv("SITE_URL", "https://site.example")
+    answer = httpx2.Response(status, request=httpx2.Request("GET", "https://site.example"))
+    monkeypatch.setattr(live_page, "_send", lambda *_, **__: answer)
+    result = call("get_scan_result", code="abc")
+    assert result.is_error and text in result.content[0].text
 
 
 def test_a_sample_goes_to_the_page_that_is_open(page):

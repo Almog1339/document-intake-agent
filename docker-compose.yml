@@ -26,7 +26,6 @@ services:
     environment:
       DATABASE_URL: postgresql://intake:intake@db:5432/intake
       ERP_URL: http://erp:8001
-      PROCESSING_DATE: "2026-12-01"  # The synthetic data belongs to this date.
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

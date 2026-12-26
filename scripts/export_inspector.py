@@ -60,7 +60,7 @@ def fill(url: str) -> None:
         json.loads(path.read_text())
         for path in (EXTRACTIONS, DECISIONS, ROOT / "docs/results/retrieval.json")
     ]
-    pipeline = Pipeline(None, None, registers, url, PROCESSING_DATE)
+    pipeline = Pipeline(None, None, registers, url)
     for sample, run in recorded_runs(*results, registers).items():
         if run["decision"]:
             decision = Decision(
@@ -171,7 +171,7 @@ async def conversation(url: str) -> dict:
         command=sys.executable,
         args=["-m", "app.mcp_server"],
         cwd=str(ROOT),
-        env={**os.environ, "DATABASE_URL": url, "PROCESSING_DATE": PROCESSING_DATE.isoformat()},
+        env={**os.environ, "DATABASE_URL": url},
     )
     async with Client(parameters) as client:
         tools = (await client.list_tools()).tools

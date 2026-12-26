@@ -1,6 +1,5 @@
 import os
 import secrets
-from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -15,6 +14,7 @@ from app.integrations.erp import TIMEOUT_SECONDS, ErpClient
 from app.integrations.mock_erp import app as mock_erp
 from app.models.invoice import Invoice
 from app.pipeline import Keep, Pipeline, Result
+from app.today import SAMPLES_DATE
 
 MAX_PDF_BYTES = 5 * 1024 * 1024
 REGISTERS = Path(__file__).parent.parent.parent / "data/registers"
@@ -34,15 +34,12 @@ def connect_erp(url: str) -> httpx2.Client:
 
 @lru_cache
 def get_pipeline() -> Pipeline:
-    fixed_date = os.environ.get("PROCESSING_DATE")
     return Pipeline(
         # Someone is waiting: about 15 seconds of retries, where a batch run can afford minutes.
         gemini=create_client(attempts=3),
         erp=ErpClient(connect_erp(os.environ["ERP_URL"])),
         registers=load_registers(REGISTERS),
         database_url=os.environ["DATABASE_URL"],
-        # The synthetic registers belong to a fixed date; real use would leave this unset.
-        processing_date=date.fromisoformat(fixed_date) if fixed_date else None,
     )
 
 
@@ -61,7 +58,7 @@ def process_invoice(
 ) -> dict:
     if len(pdf) > MAX_PDF_BYTES:
         raise HTTPException(413, "The file is larger than 5 MB.")
-    return describe(pipeline.process(pdf, keep))
+    return describe(pipeline.process(pdf, keep, SAMPLES_DATE if keep == "sample" else None))
 
 
 @router.post("/invoices/fields", dependencies=[Depends(check_api_key)])

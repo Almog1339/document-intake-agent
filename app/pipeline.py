@@ -20,6 +20,7 @@ from app.logs import correlation_id
 from app.models.invoice import KEY_FIELDS, Invoice
 from app.rag.query import policy_queries
 from app.rag.store import Match, retrieve
+from app.today import today
 
 logger = logging.getLogger(__name__)
 
@@ -65,17 +66,18 @@ class Pipeline:
     erp: ErpClient
     registers: Registers
     database_url: str
-    processing_date: date | None  # None means the day on which each invoice is processed.
 
-    def process(self, source: bytes | Invoice, keep: Keep = "private") -> Result:
-        """Process a PDF, or an invoice whose fields are already known."""
+    def process(
+        self, source: bytes | Invoice, keep: Keep = "private", on: date | None = None
+    ) -> Result:
+        """Process a PDF, or an invoice whose fields are already known, as of today or of `on`."""
         result = Result(correlation_id=str(uuid.uuid4()))
         token = correlation_id.set(result.correlation_id)
         try:
             size = len(source) if isinstance(source, bytes) else None
             logger.info("invoice_received", extra={"size_bytes": size})
             try:
-                self._run(source, result)
+                self._run(source, result, on or today())
             except ExtractionError as error:
                 result.reason = f"The document could not be read: {error}."
             except ErpError as error:
@@ -98,8 +100,7 @@ class Pipeline:
         finally:
             correlation_id.reset(token)
 
-    def _run(self, source: bytes | Invoice, result: Result) -> None:
-        today = self.processing_date or date.today()
+    def _run(self, source: bytes | Invoice, result: Result, day: date) -> None:
         # Logs carry statuses, rule IDs and counts, not the invoice's contents. An error message
         # from the ERP can name the supplier ID or the invoice number.
         if isinstance(source, Invoice):
@@ -115,15 +116,15 @@ class Pipeline:
                 log["tokens"] = extraction.input_tokens + extraction.output_tokens
 
         with _stage("retrieval") as log:
-            result.facts = compute_facts(result.invoice, self.registers, today)
+            result.facts = compute_facts(result.invoice, self.registers, day)
             queries = policy_queries(result.invoice, result.facts)
             with psycopg.connect(self.database_url, connect_timeout=3) as conn:
-                result.sections = retrieve(conn, self.gemini, queries, today)
+                result.sections = retrieve(conn, self.gemini, queries, day)
             log["problems_found"] = len(result.facts.problems)
             log["sections"] = [s.section_id for s in result.sections]
 
         with _stage("decision") as log:
-            decision = decide(self.gemini, result.invoice, result.facts, result.sections, today)
+            decision = decide(self.gemini, result.invoice, result.facts, result.sections, day)
             result.decision, result.reason = decision, decision.reason
             log["decision"] = decision.decision
             log["section_id"] = decision.section_id
