@@ -16,6 +16,7 @@ from app.integrations.mock_erp import create_app
 from app.logs import JsonFormatter
 from app.main import app
 from app.pipeline import Pipeline
+from app.today import SAMPLES_DATE
 from tests.helpers import REGISTERS, ROOT, by_case, invoice_from
 from tests.test_decision import SECTIONS, answer
 from tests.test_extraction import client_returning, perfect_answer
@@ -55,7 +56,6 @@ class Run:
             erp=ErpClient(self.erp_http, sleep=lambda _: None),
             registers=REGISTERS,
             database_url=os.environ["DATABASE_URL"],
-            processing_date=date(2026, 12, 1),
         )
         result = self.pipeline.process(pdf or (ROOT / f"data/samples/{truth['file']}").read_bytes())
         self.ids.append(result.correlation_id)
@@ -76,6 +76,7 @@ class Run:
 @pytest.fixture
 def run(monkeypatch):
     runner = Run(monkeypatch)
+    monkeypatch.setattr(pipeline_module, "today", lambda: SAMPLES_DATE)
     handler = logging.Handler()
     handler.setFormatter(JsonFormatter())
     handler.emit = lambda record: runner.lines.append(json.loads(handler.format(record)))
@@ -199,7 +200,6 @@ def test_endpoint_returns_every_stage(run):
         ErpClient(run.erp_http),
         REGISTERS,
         os.environ["DATABASE_URL"],
-        date(2026, 12, 1),
     )
     app.dependency_overrides[get_pipeline] = lambda: pipeline
     try:
@@ -240,7 +240,6 @@ def test_invoice_given_as_fields_skips_extraction(run):
         ErpClient(run.erp_http),
         REGISTERS,
         os.environ["DATABASE_URL"],
-        date(2026, 12, 1),
     )
     app.dependency_overrides[get_pipeline] = lambda: pipeline
     try:
@@ -253,24 +252,35 @@ def test_invoice_given_as_fields_skips_extraction(run):
     assert not [line for line in run.lines if line["event"].startswith("extraction")]
 
 
-def test_without_a_fixed_date_every_invoice_is_checked_against_its_own_day(run, monkeypatch):
-    # The service keeps one pipeline for as long as it runs, so the day must not be kept with it.
-    class Clock(date):
-        day = date(2026, 12, 1)
-
-        @classmethod
-        def today(cls):
-            return cls.day
-
-    monkeypatch.setattr(pipeline_module, "date", Clock)
+def test_every_invoice_is_judged_on_its_own_day_and_a_sample_on_its_fixed_one(run, monkeypatch):
     invoice = invoice_from(by_case("future_date"))
-    gemini = ScriptedGemini(*[answer("human_review", None)] * 2)
-    pipeline = Pipeline(gemini, None, REGISTERS, os.environ["DATABASE_URL"], None)
+    gemini = ScriptedGemini(*[answer("human_review", None)] * 3)
+    pipeline = Pipeline(gemini, None, REGISTERS, os.environ["DATABASE_URL"])
 
-    def is_future():
-        problems = pipeline.process(invoice, "nothing").facts.problems
+    def is_future(on=None):
+        problems = pipeline.process(invoice, "nothing", on).facts.problems
         return any("later than the processing date" in p.text for p in problems)
 
     assert is_future()
-    Clock.day = date(2026, 12, 21)
+    # The service keeps one pipeline for as long as it runs, so the day must not be kept with it.
+    monkeypatch.setattr(pipeline_module, "today", lambda: date(2026, 12, 21))
     assert not is_future()
+    assert is_future(SAMPLES_DATE)
+
+
+@pytest.mark.parametrize(("keep", "day"), [("sample", SAMPLES_DATE), ("nothing", None)])
+def test_the_endpoint_fixes_the_day_only_for_a_sample(keep, day):
+    asked = []
+
+    class Pipeline:
+        def process(self, _pdf, _keep, on):
+            asked.append(on)
+            return pipeline_module.Result("id")
+
+    app.dependency_overrides[get_pipeline] = Pipeline
+    try:
+        headers = {"Content-Type": "application/pdf"}
+        TestClient(app).post(f"/invoices?keep={keep}", content=b"%PDF-", headers=headers)
+    finally:
+        app.dependency_overrides.clear()
+    assert asked == [day]
